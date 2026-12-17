@@ -1,0 +1,35 @@
+# Unity caches and local editor state
+/2026AiBigDataProject/[Ll]ibrary/
+/2026AiBigDataProject/[Tt]emp/
+/2026AiBigDataProject/[Oo]bj/
+/2026AiBigDataProject/[Ll]ogs/
+/2026AiBigDataProject/[Uu]ser[Ss]ettings/
+/2026AiBigDataProject/[Bb]uild*/
+/2026AiBigDataProject/MemoryCaptures/
+/2026AiBigDataProject/Recordings/
+/2026AiBigDataProject/Assets/AssetStoreTools*
+
+# IDE and OS files
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.log
+.DS_Store
+Thumbs.db
+
+# Local credentials and signing keys
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+*.key
+*.ulf
