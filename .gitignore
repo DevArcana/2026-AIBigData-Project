@@ -1,0 +1,41 @@
+# Unity generated folders and build output
+/AIBigDataProject/[Ll]ibrary/
+/AIBigDataProject/[Tt]emp/
+/AIBigDataProject/[Oo]bj/
+/AIBigDataProject/[Ll]ogs/
+/AIBigDataProject/[Uu]ser[Ss]ettings/
+/AIBigDataProject/[Bb]uild*/
+/AIBigDataProject/MemoryCaptures/
+/AIBigDataProject/Recordings/
+/AIBigDataProject/Assets/AssetStoreTools*
+*.apk
+*.aab
+*.unitypackage
+
+# Local IDE and OS files
+.vs/
+.idea/
+.vscode/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.log
+.DS_Store
+Thumbs.db
+
+# Local secrets and signing keys
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+*.key
+*.ulf
+.upmconfig.toml
+credentials.json
+*service-account*.json
