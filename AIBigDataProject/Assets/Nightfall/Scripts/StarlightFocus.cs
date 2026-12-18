@@ -1,0 +1,154 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Nightfall
+{
+    public sealed partial class NightGame
+    {
+        const float FocusDuration=.65f, ComboWindow=1.5f;
+        int focusMode=2; // off, time only, time and lens
+        float focusLeft,lens,worldScale=1,focusStrength;
+        bool drawWorld;
+        Vector2 worldOffset,viewShake;
+        public int totalDamage {get;private set;}
+        public int bestStreak {get;private set;}
+        public int completedFigures {get;private set;}
+        int streak,streakDamage;
+        float streakLeft,realPlay;
+
+        struct DamageNumber
+        {
+            public Vector2 pos;
+            public float life;
+            public int lane,amount;
+            public bool player;
+        }
+        readonly List<DamageNumber> numbers=new List<DamageNumber>(24);
+
+        void ResetScore()
+        {
+            totalDamage=bestStreak=completedFigures=0;
+            realPlay=0;
+            ClearCombatDisplay();
+        }
+        void ClearCombatDisplay()
+        {
+            numbers.Clear();streak=streakDamage=0;streakLeft=0;
+            EndFocus();worldScale=1;worldOffset=viewShake=Vector2.zero;
+        }
+        void RecordHit(Vector2 p,int amount)
+        {
+            totalDamage+=amount;
+            if(streakLeft<=0){streakDamage=0;streak=0;}
+            streak++;streakDamage+=amount;streakLeft=ComboWindow;
+            bestStreak=Mathf.Max(bestStreak,streak);
+            AddNumber(p,amount,false);
+        }
+        void PlayerHit()
+        {
+            streakLeft=0;
+            AddNumber(hero+V(0,42),1,true);
+        }
+        void AddNumber(Vector2 p,int amount,bool player)
+        {
+            if(numbers.Count>=24)numbers.RemoveAt(0);
+            int lane=0;
+            foreach(var n in numbers)if((n.pos-p).sqrMagnitude<28*28&&n.life>.19f)lane++;
+            numbers.Add(new DamageNumber{pos=p,amount=amount,lane=lane%5,life=.67f,player=player});
+        }
+        // Keep input, hit labels and the lens on real gameplay time even during a hit-stop.
+        void UpdateNumbers(float dt)
+        {
+            realPlay+=dt;
+            streakLeft=Mathf.Max(0,streakLeft-dt);
+            for(int i=numbers.Count-1;i>=0;i--){
+                var n=numbers[i];n.life-=dt;
+                if(n.life<=0)numbers.RemoveAt(i);else numbers[i]=n;
+            }
+        }
+        void DrawNumbers()
+        {
+            if(!showDamage)return;
+            foreach(var n in numbers){
+                float t=1-n.life/.67f,a=Mathf.Clamp01(n.life*6);
+                float side=n.lane==0?0:(n.lane%2==0?-1:1)*((n.lane+1)/2);
+                float x=n.pos.x+side*(11+t*5);
+                float y=Mathf.Max(55-lift,220-n.pos.y-22*t*(2-t)-Mathf.Abs(side)*3);
+                float size=(n.amount>=3?.86f:.69f)+.25f*Mathf.Clamp01(1-t*4);
+                Color c=n.player?Pink:n.amount>=3?Gold:White;
+                string number=(n.player?"-":"")+n.amount;
+                Label(number,x-1,y,Tint(Ink,a),size);
+                Label(number,x+1,y,Tint(Ink,a),size);
+                Label(number,x,y+1,Tint(Ink,a),size);
+                Label(number,x,y,Tint(c,a),size);
+            }
+        }
+        void DamageCounter()
+        {
+            if(streakLeft<=0||!showDamage)return;
+            float a=Mathf.Clamp01(streakLeft*4);
+            float x=424,y=68;
+            for(int i=0;i<tips.Length;i++)if(GuideOpen(i)){
+                var p=V(tips[i].x-scroll+viewShake.x,220-tips[i].y+lift-viewShake.y)*worldScale+worldOffset;
+                if(p.x>368&&p.y<95){x=240;y=220;break;}
+            }
+            Veil(x,y,108,37,.89f*a);
+            Label(streak+" HIT",x,y-7,Tint(streak>=5?Gold:Text,a),.68f);
+            Label("피해  "+streakDamage,x,y+6,Tint(Teal,a),.54f);
+            Rect(x-33,y+13,66*streakLeft/ComboWindow,1,Tint(Teal,a));
+        }
+
+        void BeginFocus()
+        {
+            if(focusMode!=0)focusLeft=FocusDuration;
+        }
+        void EndFocus(){focusLeft=lens=focusStrength=0;}
+        void ApplyFocus(float dt,ref float step,Command c)
+        {
+            // Only a real second landing starts this clock. Hovering or cycling never renews it.
+            if(!CanFinish||!Middle||c.dash||c.free||c.special||hurt>0)focusLeft=0;
+            focusStrength=Mathf.SmoothStep(0,1,Mathf.Clamp01(focusLeft/.19f));
+            step*=Mathf.Lerp(1,.50f,focusStrength);
+            focusLeft=Mathf.Max(0,focusLeft-dt);
+            lens=Mathf.MoveTowards(lens,focusMode==2?focusStrength:0,dt*(focusLeft>0?9:12));
+        }
+        // Scene and pointer share the same last rendered affine transform. UI stays at 480x270.
+        Vector2 WorldPointer(Vector2 native)
+        {
+            var p=(native-worldOffset)/worldScale;
+            return V(scroll+p.x-viewShake.x,lift+220-p.y-viewShake.y);
+        }
+        void BeginWorldView()
+        {
+            drawWorld=true;
+            worldScale=1;worldOffset=viewShake=Vector2.zero;
+            if(lens<=0)return;
+            var at=V(hero.x-scroll,204-hero.y+lift);
+            Vector2 lo=at,hi=at;
+            for(int i=0;i<tips.Length;i++)if(GuideOpen(i)){
+                var p=V(tips[i].x-scroll,220-tips[i].y+lift);
+                lo=Vector2.Min(lo,p);hi=Vector2.Max(hi,p);
+            }
+            var span=hi-lo;
+            worldScale=Mathf.Clamp(Mathf.Min(1+.07f*Mathf.SmoothStep(0,1,lens),
+                452/Mathf.Max(1,span.x),174/Mathf.Max(1,span.y)),1,1.07f);
+            float add=worldScale-1;
+            var pivot=Vector2.Lerp(at,(lo+hi)*.5f,.42f);
+            float Pan(float middle,float low,float high,float min,float max,float extent)
+            {
+                float shift=Mathf.Clamp(-middle*add,min-low*worldScale,max-high*worldScale);
+                return Mathf.Clamp(shift,-extent*add,0);
+            }
+            worldOffset=V(Pan(pivot.x,lo.x,hi.x,14,466,480),Pan(pivot.y,lo.y,hi.y,51,225,270));
+        }
+        void FocusBorder()
+        {
+            if(focusLeft<=0||!CanFinish)return;
+            float remain=focusLeft/FocusDuration;
+            Color tint=Tint(Teal,focusStrength*.8f);
+            Rect(240-remain*48,233,96*remain,.9f,tint);
+            Spark(240-remain*48,233,.49f,tint);
+            Spark(240+remain*48,233,.49f,tint);
+        }
+    }
+}

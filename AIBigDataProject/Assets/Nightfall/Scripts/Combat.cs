@@ -7,13 +7,14 @@ namespace Nightfall
     {
         public sealed class Foe
         {
-            public float x, wind, charge, rest, bind, flash, rise, home, altitude, y;
-            public int lastDash=-1, max;
+            public float x, wind, charge, rest, bind, flash, rise, home, altitude, y, mark,burnDelay;
+            public int burn;
+            public int lastDash=-1, lastCut=-1, max;
             public int dir=-1, hp;
             public bool ranged,follow,locked;
             public Vector2 aim;
         }
-        sealed class Bolt {public Vector2 pos,velocity;public Foe seek;public float ttl;public bool friendly;}
+        sealed class Bolt {public Vector2 pos,velocity;public Foe seek;public float ttl;public bool friendly, lance, arrow;}
         public readonly List<Foe> foes=new List<Foe>();
         readonly List<Bolt> bolts=new List<Bolt>();
         public readonly Vector2[] points=new Vector2[3];
@@ -30,11 +31,12 @@ namespace Nightfall
         Vector2 approach,burst;
         bool bonusJump, extraJump, airDash, aerial, applied, waveLeft;
         public bool Boss => stage==2;
-        const float SlashTime=.285f;
+        const float SlashTime=.247f;
         static Vector2 V(float x,float y)=>new Vector2(x,y);
         static float Sign(float n)=>n<0?-1:1;
         void ResetRoom()
         {
+            ClearCombatDisplay();
             facing=1;hero=V(42,0);grounded=true;target=-1;
             frame=combo=stars=released=strikes=0;
             vy=buffer=grace=cooldown=rush=immune=hurt=land=slash=comboTime=pulse=0;
@@ -42,7 +44,7 @@ namespace Nightfall
             runTime=attackQueue=dashQueue=vx=stride=trailClock=shake=0;foes.Clear();bolts.Clear();effects.Clear();
             bossX=380;bossLife=MaxLife;pattern=0;bossDir=-1;extraRush=0;
             core=tell=chargeTime=wave=rain=bossFlash=0;recovery=.98f;
-            JourneyStart();Plot();ArrayClear();nextFall=2.35f;fallClock=glide=passThrough=0;
+            JourneyStart();ResetSkyCombat();if(Boss)Plot();ArrayClear();nextFall=2.35f;fallClock=glide=passThrough=0;
         }
         const float DashLength=.158f;
         float glide,passThrough;
@@ -50,7 +52,11 @@ namespace Nightfall
         // Preserve a tap through a hit pause. Cap integration steps for narrow collisions.
         void Simulate(float dt,Command c)
         {
+            UpdateNumbers(dt);
             if(EnterPassage(dt,c))return;
+            float realStep=dt;
+            ReadSkyInput(ref dt,c);
+            ApplyFocus(realStep,ref dt,c);
             if(c.jump && c.drop && grounded && hero.y>0 && rush<=0 && target<0){
                 passThrough=.18f;vy=-82;grace=buffer=0;grounded=false;
             }else if(c.jump)buffer=.135f;
@@ -69,10 +75,14 @@ namespace Nightfall
         void Battle(float dt,Command c)
         {
             StepFX(dt);passThrough-=dt;glide-=dt;
+            BurnTick(dt);
+            if(page!=Phase.Action)return;
             runTime+=dt;cooldown-=dt;immune-=dt;hurt-=dt;land-=dt;rush-=dt;pulse-=dt;comboTime-=dt;slash-=dt;
             grace=grounded?.103f:grace-dt;
             TravelTimers(dt,c);
-            if(!Riding && hurt<=0 && rush<=0 && launch<=0 && target<0){
+            StepSkyCombat(dt);
+            if(page!=Phase.Action)return;
+            if(hurt<=0 && rush<=0 && target<0){
                 if(c.move!=0 && (slash<=.145f || dashQueue>0))facing=c.move;
                 if(dashQueue>0 && cooldown<=0 && (grounded||(Boss?airDash:airStock>0))){
                     if(!grounded){if(Boss)airDash=false;else airStock--;}
@@ -85,26 +95,20 @@ namespace Nightfall
                         Kick(grounded?.73f:1.14f);
                         vy=310;grace=buffer=land=0;grounded=false;Sound(jumpTone);
                     }
-                    if(attackQueue>0||c.swing){
-                        int rail=grounded?-1:NearRail();
-                        if(rail>=0)Mount(rail,c.move);
-                        else if(slash<=0){Attack(c.move==0);attackQueue=0;}
-                    }
+                    if(cutQueue>=0){
+                        StartCut(cutQueue);cutQueue=-1;
+                    }else if(attackQueue>0 && slash<=0){Attack(c.move==0);attackQueue=0;}
                 }
             }
             buffer-=dt;dashQueue-=dt;attackQueue-=dt;
-            if(Riding)Ride(dt,c);
-            else if(target>=0){
-                float u=Mathf.Clamp01((SlashTime-slash)/.108f);
-                hero=Vector2.Lerp(approach,points[target]-V(facing*10,16),u*u*(3-2*u));
-                if(u>=1)Link(target);
-            }else{
-                float acceleration=(c.move==0?2600:c.move*vx<0?4100:2800)*(grounded?1:.79f);
+            if(target>=0)FlyToStar(dt);
+            else{
+                float acceleration=(c.move==0?3100:c.move*vx<0?5000:3600)*(grounded?1:.79f);
                 float desired=TargetSpeed(c.move);
                 if(hurt>0)vx=-facing*94;
                 else if(rush<=0)vx=Mathf.MoveTowards(vx,desired,acceleration*dt);
-                float dx=rush>0?facing*((Boss?238:367)+(Boss?222:284)*rush/DashLength):vx;
-                hero.x=Mathf.Clamp(hero.x+dx*dt,11,Width-11);
+                float dx=rush>0?facing*((Boss?238:427)+(Boss?222:333)*rush/DashLength):vx;
+                hero.x=BoundX(hero.x+dx*dt);
                 float old=hero.y;
                 if(rush<=0){
                     if(!c.held&&windLock<=0&&vy>165)vy=Mathf.MoveTowards(vy,165,3500*dt);
@@ -122,7 +126,7 @@ namespace Nightfall
                     vy=0;bonusJump=false;extraJump=airDash=Has(Gift.Pegasus);airStock=AirStock;
                 }
                 grounded=contact;
-                if(!Boss&&(rush>0||launch>0))DashHit();
+                if(!Boss&&rush>0)DashHit();
                 if(!applied && slash>0 && slash<=SlashTime-.079f)Strike();
             }
             if(page!=Phase.Action)return;
@@ -133,7 +137,7 @@ namespace Nightfall
             if(page!=Phase.Action)return;
             if(!Boss)FieldInteractions(dt);
             float prev=stride;stride+=Mathf.Abs(vx)*dt/9.6f;
-            if(Riding||launch>0)frame=56+(int)(runTime*32)%6;
+            if(Riding)frame=56+(int)(runTime*32)%6;
             else if(hurt>0)frame=hurt>.07f?62:63;
             else if(rush>0)frame=56+Mathf.Clamp((int)((1-rush/DashLength)*6),0,5);
             else if(slash>0)frame=(aerial?48:24+8*combo)+Mathf.Clamp((int)((1-slash/SlashTime)*8),0,7);
@@ -142,11 +146,11 @@ namespace Nightfall
             else frame=Mathf.Abs(vx)<16?(int)(runTime*8)%8:8+(int)stride%8;
             if(grounded && rush<=0 && hurt<=0 && (int)(stride/4)!=(int)(prev/4))Footfall();
             trailClock-=dt;
-            if((rush>0 || target>=0 || Riding || launch>0) && trailClock<=0){Afterimage();trailClock=.026f;}
+            if((rush>0 || target>=0) && trailClock<=0){Afterimage();trailClock=Riding?.016f:.023f;}
         }
         int Nearest()
         {
-            if(!Boss || stars>=released)return -1;
+            if(!Sealed || stars>=released)return -1;
             var d=points[stars]-(hero+V(0,16));
             return d.sqrMagnitude<LinkRange*LinkRange?stars:-1;
         }
@@ -165,32 +169,8 @@ namespace Nightfall
             combo=comboTime>0?(combo+1)%3:0;comboTime=.61f;
             aerial=!grounded;slash=SlashTime;applied=false;
             Sound(cutTone,.94f+combo*.1f);
-            target=aerial?Nearest():-1;
-            if(target>=0){approach=hero;facing=(int)Sign(points[target].x-hero.x);applied=true;}
-        }
-        void Link(int i)
-        {
-            target=-1;lit[i]=true;order[stars++]=i;
-            vy=139;grace=0;bonusJump=true;vx=facing*52;
-            Flash(points[i],Gold,1.2f);freeze=.025f;
-            Sound(chime,stars==1?1:stars==2?1.26f:1.5f);
-            if(stars!=3)return;
-            pulse=.65f;freeze=.043f;burst=points[i];
-            Power();
-        }
-        void Power()
-        {
-            if(equipped==Gift.Pegasus){extraJump=airDash=true;glide=2.5f;}
-            if(Boss){
-                core=CoreLength;
-                chargeTime=wave=tell=rain=0;bossFlash=.25f;
-            }
-            if(equipped==Gift.Orion){for(int j=0;j<3;j++)Fire(burst,j);}
-            else foreach(Foe f in foes){
-                if(Mathf.Abs(f.x-hero.x)>155)continue;
-                if(equipped==Gift.Andromeda)f.bind=2;
-                else {f.rise=.85f;f.bind=.9f;}
-            }
+            int near=aerial?Nearest():-1;
+            if(near>=0)StartCut(near);
         }
         void Fire(Vector2 start,int index)
         {
@@ -201,13 +181,17 @@ namespace Nightfall
         }
         void Wound(Foe f,float amount=1)
         {
+            int appliedDamage=Mathf.Min(f==null?bossLife:f.hp,(int)amount);
+            if(appliedDamage<=0)return;
             if(f==null){
                 if(core<=0)return;
-                bossLife=Mathf.Max(0,bossLife-(int)amount);bossFlash=.104f;
+                RecordHit(V(bossX,86),appliedDamage);
+                bossLife-=appliedDamage;bossFlash=.104f;
                 Flash(V(bossX,Mathf.Clamp(hero.y+18,22,67)),Gold,1.14f);
                 if(bossLife==0){Set(Phase.Truth);Sound(chime,1.5f);}
             }else{
-                f.hp-=(int)amount;f.flash=.096f;
+                RecordHit(V(f.x,Rise(f)+66),appliedDamage);
+                f.hp-=appliedDamage;f.flash=.096f;
                 Flash(V(f.x,Rise(f)+19),f.hp<=0?Gold:Teal,f.hp<=0?1.4f:.88f);
                 if(f.charge<=0&&f.wind<=0)f.x=Mathf.Clamp(f.x+Sign(f.x-hero.x)*3,20,Width-20);
                 if(f.hp<=0){foes.Remove(f);defeated++;flow=1.17f;}
@@ -218,21 +202,34 @@ namespace Nightfall
         {
             applied=true;bool hit=false;
             if(Boss && core>0 && Mathf.Abs(bossX-hero.x)<57 && hero.y<83){
-                Wound(null,SwordPower);hit=true;
+                Wound(null,SwordPower+(coreMarked?(Own(Loot.Needle)?4:2):0)+(coreFire>0&&Own(Loot.Scale)?2:0));coreMarked=false;hit=true;
             }
             for(int j=foes.Count-1;j>=0;j--){
                 var f=foes[j];float d=f.x-hero.x;
                 if(Mathf.Abs(d)>41 || d*facing< -10 || Mathf.Abs(hero.y-Rise(f))>35) continue;
-                Wound(f,SwordPower);hit=true;
+                int damage=SwordPower;
+                if(f.burn>0&&Own(Loot.Scale))damage+=2;
+                if(f.mark>0){
+                    f.mark=0;Flash(V(f.x,Rise(f)+16),ChainColor,1.3f);damage+=Own(Loot.Needle)?4:2;
+                    if(Own(Loot.Knot)){cooldown=0;airStock=AirStock;airDash=true;}
+                }
+                Wound(f,damage);
+                hit=true;
             }
-            if(hit){freeze=combo==2?.036f:.019f;shake=combo==2?1.15f:.54f;}
+            if(hit){
+                if(combo==2)GainStarlight();
+                chartWait=aerial?0:Mathf.Max(0,chartWait-1);
+                freeze=combo==2?.036f:.019f;shake=combo==2?1.15f:.54f;}
+            if(hit&&aerial&&Own(Loot.Bow))Fire(hero+V(0,16),1);
             if(hit&&Has(Gift.Orion)&&++strikes%3==0)Fire(hero+V(0,16),1);
         }
         void Damage(int dir)
         {
-            if(immune>0||target>=0||Riding||page!=Phase.Action)return;
+            if(page!=Phase.Action)return;
+            if(rush>0){PerfectEvade();return;}
+            if(immune>0||target>=0)return;
             if(wards>0){wards--;immune=.85f;Flash(hero+V(0,16),Gold,1.32f);Sound(chime,.73f);return;}
-            wounds++;health--;hurt=.143f;immune=.78f;vy=138;grounded=false;slash=0;
+            PlayerHit();wounds++;health--;hurt=.143f;immune=.78f;vy=138;grounded=false;slash=0;
             shake=2.25f;freeze=.047f;Flash(hero+V(0,17),Pink,1.28f);
             facing=-dir;Sound(hitTone,.66f);
             if(health<=0)Set(Phase.Lost);
@@ -244,7 +241,7 @@ namespace Nightfall
         void Patrol(float dt)
         {
             foreach(Foe f in foes){
-                f.bind-=dt;f.flash-=dt;f.rise-=dt;
+                f.bind-=dt;f.flash-=dt;f.rise-=dt;f.mark-=dt;
                 float gap=hero.x-f.x;
                 if(Mathf.Abs(gap)>325 || (!Visible(f.x,5)&&f.charge<=0)){
                     f.wind=0;f.follow=false;f.rest=Mathf.Max(f.rest,.12f);continue;
@@ -254,7 +251,7 @@ namespace Nightfall
                     if(f.wind<=0 && f.bind<=0)f.x=f.home+Mathf.Sin(runTime*1.45f+f.home)*32;
                 }
                 if(rush>0&&Has(Gift.Andromeda)&&Mathf.Abs(gap)<22&&Mathf.Abs(hero.y-Rise(f))<28){
-                    f.bind=.85f;
+                    f.bind=Mathf.Max(f.bind,.85f);
                     f.charge=f.wind=0;f.follow=false;f.rest=.12f;
                 }
                 if(f.bind>0)continue;
@@ -300,11 +297,24 @@ namespace Nightfall
         {
             for(int i=bolts.Count-1;i>=0;i--){
                 var a=bolts[i];a.ttl-=dt;
-                if(a.friendly){
-                    if(!Boss&&!foes.Contains(a.seek))a.seek=foes.Count>0?foes[0]:null;
+                if(a.lance){
+                    a.pos+=a.velocity*dt;
+                    if(Boss){
+                        if(core>0 && Mathf.Abs(a.pos.x-bossX)<28 && Mathf.Abs(a.pos.y-42)<49){Wound(null);a.ttl=0;}
+                    }else{
+                        for(int j=foes.Count-1;j>=0;j--){
+                            Foe f=foes[j];
+                            if(Mathf.Abs(a.pos.x-f.x)<17&&Mathf.Abs(a.pos.y-17-Rise(f))<19){
+                                Wound(f,2);a.ttl=0;break;
+                            }
+                        }
+                    }
+                }else if(a.friendly){
+                    if(!Boss&&!foes.Contains(a.seek))a.seek=ArrowTarget(a.pos);
                     if(!Boss&&a.seek==null){bolts.RemoveAt(i);continue;}
                     var dest=Boss?V(bossX,42):V(a.seek.x,19+Rise(a.seek));
-                    a.pos=Vector2.MoveTowards(a.pos,dest,380*dt);
+                    if(a.arrow)a.velocity=(dest-a.pos).normalized*507;
+                    a.pos=Vector2.MoveTowards(a.pos,dest,(a.arrow?507:380)*dt);
                     if((dest-a.pos).sqrMagnitude<9){Wound(a.seek);a.ttl=0;}
                 }else{
                     a.pos+=a.velocity*dt;
@@ -313,10 +323,12 @@ namespace Nightfall
                     }
                 }
                 if(a.ttl<=0)bolts.RemoveAt(i);
+                if(page!=Phase.Action)return;
             }
         }
         float CoreLength=>3.14f+(Has(Gift.Pegasus)?.34f:0)+(Has(Gift.Andromeda)?.34f:0);
-        int SwordPower=>Rule==SkyRule.Full && combo==2?2:1;
+        int SwordPower=>(Rule==SkyRule.Full&&combo==2?2:1)+(aerial&&Own(Loot.Gale)?1:0)+
+            (!aerial&&combo==2&&Own(Loot.Blade)?2:0);
         bool Furious=>bossLife*2<=MaxLife;
         float WaveTime=>WaveCount==2?1.83f:1.41f;
         float WavePosition(int n)=>waveStart+(waveLeft?-1:1)*(WaveTime-wave-n*.62f)*(Furious?380:350);
@@ -329,7 +341,9 @@ namespace Nightfall
                 core-=dt;
                 if(core<=0){
                     stars=released=pattern=extraRush=0;ArrayClear();recovery=.52f;
-                    equipped=equipped==first?second:first;Plot();
+                    equipped=equipped==first?second:first;
+                    // No free star or delayed hit may leak into the next shield.
+                    EndCoreFlight();Plot();bolts.RemoveAll(b=>b.friendly);
                 }
                 return;
             }

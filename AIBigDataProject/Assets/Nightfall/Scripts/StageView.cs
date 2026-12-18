@@ -28,14 +28,12 @@ namespace Nightfall
                     Shine(x,208,.92f,Tint(Rose,.55f));
                 }
             }
-            if(chargeTime>0)ChargeView(bossX,2,bossDir,"Guardian1",169);
-            float sy=chargeTime>0?1:tell>0?1-.064f*(1-tell/Windup):1+.012f*Mathf.Sin(runTime*3);
-            Draw(art[core>0?"Guardian2":chargeTime>0?"Guardian1":"Guardian0"],bossX,220-51*sy,
-                bossFlash>0?Teal:tell>0?Pink:White,-bossDir,sy);
+            CrownBearer();
             if(core>0){
                 float spot=bossX+bossDir*15;
                 Shine(spot,183,.9f+.4f*Beat,Teal);Spark(spot,183,1.5f,Text);
                 Icon("Diamond",spot,183,1.85f,Teal);
+                if(coreMarked)ChainMark(spot,160);
             }else{
                 for(int j=released;j<3;j++)Spark(bossX+bossDir*(18+j*9),130+5*Mathf.Sin(clock+j),.85f,Gold);
             }
@@ -50,15 +48,13 @@ namespace Nightfall
                     if(f.ranged){
                         var a=V(x,y+2);var b=a+V(f.aim.x,-f.aim.y)*Mathf.Min(290,Mathf.Abs(hero.x-x)+54);
                         LinkLine(a.x,a.y,b.x,b.y,Tint(Pink,.24f+.48f*t),.84f);
-                        Shine(x,y+2,.55f+t,Tint(Rose,.65f));Spark(x,y+2,1.5f*t,Text);
+                        Shine(x,y+2,.42f+t*.45f,Tint(Rose,.43f));Spark(x,y+2,1.5f*t,Text);
                     }else Telegraph(x,Mathf.Clamp(x+f.dir*Reach,0,Width),22,t);
                 }
-                string key=f.altitude>0?wings[(int)(runTime*13)%4]:f.wind>0||f.charge>0?"12_Thorn":"11_Thorn";
-                if(f.charge>0&&f.bind<=0)ChargeView(x,1,f.dir,key,y);
-                float squash=f.wind>0?1-.13f*t:1+.024f*Mathf.Sin(runTime*5+x*.042f);
-                Draw(art[key],x,y+24*(1-squash),f.flash>0?Pink:f.bind>0?Teal:f.ranged?Hex(0xffb7ff):White,-f.dir,squash);
+                Spirit(f,x,y,t);
                 if(f.bind>0){Rect(x-17,y+8,34,2,Teal);Spark(x,y+8,1,Teal);}
-                if(f.ranged&&f.altitude<=0)Icon("Thorn",x+f.dir*6,y-21,.57f);
+                if(f.burn>0)Spark(x,y-18-3*Beat,.88f,RouteColor(Gift.Draco));
+                if(f.mark>0)ChainMark(x,y-19);
                 if(f.charge<=0){
                     int max=f.max;
                     Rect(x-max*2.5f-1,y-34,5*max+1,3,Tint(Ink,.76f));
@@ -94,7 +90,7 @@ namespace Nightfall
                 Shine(x,y,1.16f,Tint(Gold,.48f+.11f*Beat));
                 Icon("07_Star",x,y,.84f);
                 if(!grounded&&j==nearest){
-                    Icon("Mark",x,y-17-2*Beat,.65f,Teal);Label("J",x,y-27,Text,.6f);
+                    Icon("Mark",x,y-17-2*Beat,.65f,Teal);AttackMark(x,y-30);
                 }else{
                     var p=Vector2.Lerp(hero+V(0,24),a,.47f);
                     Icon("Guide",p.x,214-p.y-3*Beat,.66f);
@@ -126,26 +122,41 @@ namespace Nightfall
             if(Has(first))Icon(icons[(int)first],73,15,.37f);
             if(Boss||stage==1)Icon(icons[(int)second],93,15,.37f);
             bool nearDoorLabel=!Boss && !inside && Mathf.Abs(Door.x-scroll-240)<98;
-            if(inside)Label(stage==0?"고래의 샘":"달빛 금고",240,16,Gold,.6f);
+            if(InWave){
+                Veil(234,16,140,26,.96f);
+                LitLabel("구역 "+(cleared+1)+"   웨이브 "+waveIndex+"/2   "+(spawning?"준비":foes.Count+"마리"),234,16,Gold,.49f);
+            }
+            else if(inside)Label(stage==0?"고래의 샘":"달빛 금고",240,16,Gold,.6f);
             else if(!nearDoorLabel && (runTime<2.9f || page==Phase.Pause)){
                 float a=page==Phase.Pause?1:Mathf.Clamp01((2.9f-runTime)*1.55f);
                 Label(zones[stage],240,17,Tint(Text,a),.61f);
             }
             for(int k=0;k<wards;k++){Icon("Diamond",109+12*k,15,.82f,Gold);Spark(109+12*k,15,.4f,Teal);}
-            int g=(int)equipped;
+            if(!Cooling&&(!HasTrail||CanFinish))MiniChart();
+            if(Shower){
+                Icon("Gem0",147,16,.56f);Label((fragments%2)+"/2",163,16,Gold,.52f);
+            }
+            SkyHud();
+            DrawRoomHints(nearDoorLabel);
+        }
+        void MiniChart()
+        {
+            int g=(int)route;
             for(int i=1;i<3;i++){
-                var a=MapPoint(g,i-1,451,19,.21f);var b=MapPoint(g,i,451,19,.21f);
-                LinkLine(a.x,a.y,b.x,b.y,i<stars?Gold:Sky,.65f);
+                bool drawn=i<stars;
+                var a=MapPoint(g,drawn?order[i-1]:i-1,451,19,.21f);
+                var b=MapPoint(g,drawn?order[i]:i,451,19,.21f);
+                LinkLine(a.x,a.y,b.x,b.y,drawn?Teal:Sky,.65f);
             }
             for(int i=0;i<3;i++){
                 var p=MapPoint(g,i,451,19,.21f);
-                Icon(i<stars?"Gem1":"Diamond",p.x,p.y,i<stars?.43f:.58f,i<released?Gold:Sky);
-                if(i==stars&&i<released)Spark(p.x,p.y,.55f,White);
+                Icon(lit[i]?"Gem1":"Diamond",p.x,p.y,lit[i]?.43f:.58f,lit[i]?Teal:i<released?Gold:Sky);
+                if(!lit[i] && (Sealed?i==stars&&i<released:i==2&&stars==2&&goldGuide==g))Spark(p.x,p.y,.55f,Gold);
             }
-            if(Shower){
-                Icon("Gem0",391,16,.56f);Label((fragments%2)+"/2",407,16,Gold,.52f);
-            }
-            if(!nearDoorLabel && runTime<3.1f)Label(Shower?"유성우   /   공중 검격으로 유성을 베세요":TodayTitle,240,32,Teal,.49f);
+        }
+        void DrawRoomHints(bool nearDoorLabel)
+        {
+            if(!InWave && noticeTime<=0 && !nearDoorLabel && runTime<3.1f)Label(Shower?"유성우   /   공중 검격으로 유성을 베세요":TodayTitle,240,32,Teal,.49f);
             if(Boss){
                 float w=202;
                 Rect(138,247,w+2,4,Tint(Ink,.79f));
@@ -154,34 +165,51 @@ namespace Nightfall
                 Rect(239.7f,247,.6f,4,Text);
                 Icon("Diamond",133,249,.66f,Pink);Icon("Diamond",347,249,.66f,Pink);
                 if(core>0){
-                    Rect(139,252,w*core/CoreLength,.73f,Teal);
-                    Label("별핵 노출    J",240,261,Teal,.5f);
+                    Rect(139,252,w*Mathf.Clamp01(core/CoreLength),.73f,Teal);
+                    string prompt=coreRoute&&stars==3?"검격":"마우스 오른쪽   별길 공격";
+                    Label(prompt+(energy==3?"    F   "+arts[(int)equipped]:""),240,261,Teal,.5f);
                 }else if(pattern==1&&tell>0 && WaveCount==2)Label("뿌리 파동 두 번    발판 위로!",240,260,Gold,.51f);
-                else if(stars==0 && released>0 && runTime<7.5f)Label("공격 뒤에 풀린 별을 공중에서 베세요",240,260,Text,.5f);
+                else if(stars<released)Label("풀린 별로 점프   /   마우스 오른쪽",240,260,Text,.5f);
             }else if(inside || UnderDoor || wardTime>0)VaultHud();else TravelHud();
         }
         void RoomView()
         {
+            BeginWorldView();
             if(Boss)Back(stage);else if(inside)VaultSky();else Landscape();
             recoil=V(Mathf.Sin(runTime*131),Mathf.Cos(runTime*107))*shake;
             Atmosphere();
+            viewShake=recoil;
             recoil-=V(scroll,lift);
             if(Boss){
                 foreach(var p in ledges)Icon("04_Ledge",p.x,229-p.y);
             }else Road();
             DrawFX(false);
             if(Boss)Shrine();else Enemies();
-            if(Boss)StarEffects();else if(inside)VaultView();else RailView();
+            if(Sealed||Boss&&!coreRoute&&!aiming)StarEffects();
+            else{if(inside)VaultView();ChartView();}
+            RouteView();FinisherView();
             foreach(var a in bolts){
                 if(!a.friendly){
                     var back=a.pos-a.velocity*.08f;
                     LinkLine(a.pos.x,220-a.pos.y,back.x,220-back.y,Pink,1.44f);
                     Shine(a.pos.x,220-a.pos.y,.69f,Tint(Rose,.63f));
+                    AnimateNeedle(a,a.pos.x,220-a.pos.y);
+                }else if(a.lance){
+                    var tail=a.pos-a.velocity*.053f;
+                    LinkLine(tail.x,220-tail.y,a.pos.x,220-a.pos.y,Gold,1.6f);
+                    LinkLine(tail.x,220-tail.y,a.pos.x,220-a.pos.y,White,.62f);
+                    Shine(a.pos.x,220-a.pos.y,.87f,Gold);
+                }else if(a.arrow){
+                    var tail=a.pos-a.velocity*.054f;
+                    LinkLine(tail.x,220-tail.y,a.pos.x,220-a.pos.y,RouteColor(Gift.Orion),2.3f);
+                    LinkLine(tail.x,220-tail.y,a.pos.x,220-a.pos.y,White,.75f);
+                    Shine(a.pos.x,220-a.pos.y,.81f,Gold);
                 }else Shine(a.pos.x,220-a.pos.y,.5f,Gold);
                 Spark(a.pos.x,220-a.pos.y,.9f,a.friendly?Text:Pink);
             }
-            MeteorView();KeeperView();DrawFX(true);recoil=Vector2.zero;
-            Hud();
+            MeteorView();KeeperView();DrawFX(true);DrawNumbers();
+            recoil=Vector2.zero;drawWorld=false;
+            if(page==Phase.Action){FocusBorder();Hud();DamageCounter();}
             if(crossing>0)Rect(0,0,480,270,Tint(Ink,.71f*crossing/.29f));
         }
     }

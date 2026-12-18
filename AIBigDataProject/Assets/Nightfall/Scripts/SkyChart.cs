@@ -19,7 +19,7 @@ namespace Nightfall
             public float ra, dec;
             public Vector2 offset;
         }
-        public readonly StarRecord[,] chart=new StarRecord[3,3];
+        public readonly StarRecord[,] chart=new StarRecord[6,3];
         readonly SkyEvent[] eventsByDay=new SkyEvent[31];
         public SkyEvent EventToday=>eventsByDay[day];
         public bool Shower=>EventToday.zhr>0;
@@ -40,7 +40,7 @@ namespace Nightfall
         }
         public int MaxLife=>Rule==SkyRule.Full?22:18;
         float LinkRange=>Rule==SkyRule.Link?67:49;
-        float DashPeriod=>Boss?(Rule==SkyRule.Wind?.49f:.68f):(Rule==SkyRule.Wind?.34f:.47f);
+        float DashPeriod=>(Boss?(Rule==SkyRule.Wind?.49f:.68f):(Rule==SkyRule.Wind?.34f:.47f))*(Own(Loot.Boots)?.75f:1);
         int WaveCount=>Furious||Rule==SkyRule.Echo?2:1;
         float CometPeriod=>EventToday.zhr>=100?4.6f:7.2f;
         static readonly string[] nightNames={"빛을 잃은 숲","바람의 밤","별의 인력","붉은 만월","메아리"};
@@ -58,7 +58,7 @@ namespace Nightfall
         string DateStamp=>Current.date+"    월령 "+Current.age.ToString("0.0",Inv)+"일";
         public bool ledger;
         int column;
-        int CalendarGift=>(Band(Current.age)+column)%3;
+        int CalendarGift=>(Band(Current.age)+column)%6;
         void ReadStars()
         {
             Array.Clear(eventsByDay,0,eventsByDay.Length);
@@ -74,8 +74,8 @@ namespace Nightfall
                 eventsByDay[d.Day-1]=new SkyEvent{name=a[1],at=a[2],zhr=z};
             }
             rows=catalog.text.Trim().Split('\n');
-            if(rows.Length!=10)throw new FormatException("Nine HR stars required");
-            for(int g=0;g<3;g++){
+            if(rows.Length!=19)throw new FormatException("Expected 18 HR stars");
+            for(int g=0;g<6;g++){
                 float mean=0;
                 for(int i=0;i<3;i++){
                     var a=rows[g*3+i+1].Trim().Split(',');
@@ -100,17 +100,18 @@ namespace Nightfall
         }
         void Plot()
         {
-            var center=Boss?V(240,77):pathsAt[0];
-            for(int i=0;i<3;i++)points[i]=center+chart[(int)equipped,i].offset;
+            var center=V(240,77);
+            for(int i=0;i<3;i++)points[i]=center+chart[(int)route,i].offset;
         }
         void CalendarInput(Command c)
         {
             if(c.escape||c.data){if(ledger)ledger=false;else Set(Phase.Title);return;}
-            if(c.skip){ledger=!ledger;column=0;}
+            if(c.tab){ledger=!ledger;column=0;}
             if(ledger){
-                if(c.select!=0)column=1-column;
+                if(c.select!=0)column=(column+c.select+6)%6;
             }else{
-                day=(day+c.select+31)%31;
+                if(c.restart)day=(day+UnityEngine.Random.Range(1,nights.Count))%nights.Count;
+                else day=(day+c.select+31)%31;
                 if(c.vertical!=0){
                     for(int i=0;i<31;i++){
                         day=(day+c.vertical+31)%31;
@@ -145,8 +146,9 @@ namespace Nightfall
             fallClock-=dt;
             if(fallClock>Fall)return;
             var pos=CometPos;
-            if(!grounded && slash>0 && (pos-hero-V(0,17)).sqrMagnitude<36*36){
+            if(!grounded && (slash>0 || Riding) && (pos-hero-V(0,17)).sqrMagnitude<36*36){
                 fallClock=0;fragments++;bonusJump=true;
+                energy=3;chartWait=0;Notice("유성   /   F  별빛 3");
                 Flash(pos,Teal,1.25f);Sound(chime,1.62f);
                 if(fragments%2==0)health=Mathf.Min(health+1,5);
             }else if(!Falling){

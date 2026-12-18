@@ -10,7 +10,7 @@ namespace Nightfall
     public sealed partial class NightGame
     {
         readonly Dictionary<string,Sprite> art=new Dictionary<string,Sprite>();
-        readonly Dictionary<char,Sprite> type=new Dictionary<char,Sprite>();
+        readonly StarFont font=new StarFont();
         readonly List<SpriteRenderer> pool=new List<SpriteRenderer>();
         int cursor;
         Vector2 recoil;
@@ -32,8 +32,6 @@ namespace Nightfall
             if(!calendar)calendar=AssetDatabase.LoadAssetAtPath<TextAsset>(data+"KASI_2026_12.csv");
             if(!skyEvents)skyEvents=AssetDatabase.LoadAssetAtPath<TextAsset>(data+"KASI_Events_2026_12.csv");
             if(!catalog)catalog=AssetDatabase.LoadAssetAtPath<TextAsset>(data+"IAU_J2000.csv");
-            if(glyphs==null || !alphabet || glyphs.Length!=alphabet.text.Trim().Length || glyphs.Any(s=>!s))
-                glyphs=Sprites("Byeolssi").OrderBy(s=>s.name,System.StringComparer.Ordinal).ToArray();
             if(world==null || world.Any(s=>!s) || !world.Any(s=>s.name=="Sky0"))
                 world=new[]{"Moonwood","Nightwind","Astral","Wilds"}.SelectMany(Sprites).ToArray();
         }
@@ -43,16 +41,12 @@ namespace Nightfall
 #if UNITY_EDITOR
             RefreshStaleReferences();
 #endif
-            if(!alphabet || !calendar || !skyEvents || !catalog)
-                throw new System.InvalidOperationException("Nightfall is missing text assets. Check Alphabet, Calendar, Sky Events and Catalog in the scene.");
-            string chars=alphabet.text.Trim();
-            if(glyphs==null || glyphs.Length!=chars.Length || System.Array.Exists(glyphs,s=>!s))
-                throw new System.InvalidOperationException(
-                    $"Nightfall needs {chars.Length} Byeolssi sprites in Alphabet.txt order. Check the sheet and scene bindings.");
-            art.Clear();type.Clear();pool.Clear();
+            if(!calendar||!skyEvents||!catalog)
+                throw new System.InvalidOperationException("Nightfall is missing its calendar or star catalogue.");
+            art.Clear();pool.Clear();
             foreach(var s in world)art.Add(s.name,s);
-            for(int i=0;i<chars.Length;i++)type.Add(chars[i],glyphs[i]);
             ReadLobbySheets();
+            ReadNightArt();
             foreach(Transform t in canvasRoot)pool.Add(t.GetComponent<SpriteRenderer>());
         }
         SpriteRenderer Draw(Sprite s,float x,float y,Color color,float sx=1,float sy=1,float angle=0)
@@ -64,7 +58,12 @@ namespace Nightfall
                 pool.Add(renderer);
             }
             var r=pool[cursor++];if(!r.enabled)r.enabled=true;if(r.sprite!=s)r.sprite=s;r.color=color;
-            r.transform.SetPositionAndRotation(new Vector3(x-240+recoil.x,135-y+recoil.y,0)/16,Quaternion.Euler(0,0,angle));
+            var screen=V(x+recoil.x,y-recoil.y);
+            if(drawWorld){
+                screen=screen*worldScale+worldOffset;
+                sx*=worldScale;sy*=worldScale;
+            }
+            r.transform.SetPositionAndRotation(new Vector3(screen.x-240,135-screen.y,0)/16,Quaternion.Euler(0,0,angle));
             r.transform.localScale=new Vector3(sx,sy,1);
             return r;
         }
@@ -82,6 +81,17 @@ namespace Nightfall
         void Shine(float x,float y,float size,Color tint)=>Icon("10_Light",x,y,size,tint);
         void Spark(float x,float y,float size,Color color)=>Icon("Flare",x,y,size,color);
         static float Advance(char c)=>c==' '?8:c>127&&c!='·'?17:c=='.'||c==','||c=='!'?7:12;
+        const string AttackKey="마우스 왼쪽";
+        void OnDestroy()=>font.Dispose();
+        // Compact left-button prompt for stars and meteors, drawn in world pixels.
+        void AttackMark(float x,float y)
+        {
+            Rect(x-5,y-5,10,10,Ink);Rect(x-3,y-7,6,14,Ink);
+            Rect(x-4,y-4,8,8,Text);Rect(x-3,y-6,6,12,Text);
+            Rect(x-3,y-5,6,10,Blue);
+            Rect(x-3,y-5,3,5,Gold);
+            Rect(x-3,y,6,1,Text);Rect(x,y-5,1,5,Text);
+        }
         void Label(string message,float x,float y,Color ink,float size=1,bool center=true)
         {
             float width=0;
@@ -90,11 +100,15 @@ namespace Nightfall
             foreach(char c in message){
                 float advance=Advance(c)*size;
                 if(c!=' '){
-                    if(!type.TryGetValue(c,out var symbol))throw new System.Exception("Glyph "+c);
-                    Draw(symbol,x+advance/2,y,ink,size,size);
+                    Draw(font.Glyph(c),x+advance/2,y,ink,size,size);
                 }
                 x+=advance;
             }
+        }
+        void LitLabel(string message,float x,float y,Color color,float size)
+        {
+            Label(message,x+1,y+1,Ink,size);
+            Label(message,x,y,color,size);
         }
         void Box(int x,int y,int w,int h,Color edge)
         {
@@ -110,7 +124,7 @@ namespace Nightfall
             int m=Mathf.RoundToInt(Current.age/29.53f*16)%16;
             if(page!=Phase.Choose && Rule==SkyRule.Full)Icon("MoonCrown",mx,my,.76f,Tint(Pink,.73f));
             if(page!=Phase.Choose)Icon("Moon"+m,mx,my,level==1?.9f:1,level==2||Rule==SkyRule.Full?Pink:Text);
-            if(level==2)Icon("Tree",232,138,1.25f);
+            if(level==2){Sway("Tree",232,138,1.25f,85,.62f*Mathf.Sin(clock),White);NightBreeze(runTime,0,false);}
             if(level!=2 && page!=Phase.Intro && page!=Phase.Mural)Icon("02_Whale",175+7*Mathf.Sin(clock*.28f),65+Mathf.Sin(clock)*3,1,Tint(White,level==0?.96f:.5f));
             int total=full?115:level*27;
             for(int i=0;i<total;i++){
@@ -166,13 +180,13 @@ namespace Nightfall
             Veil(240,233,584,87,.95f);
             if(seed){
                 Label("마지막 별을 땅에 돌려주자.",240,218,Text,.7f);
-                Label("J   별을 심는다",240,244,Gold,.7f);Thread(240,256,94,Gold);return;
+                Label(AttackKey+" / SPACE   별을 심는다",240,244,Gold,.7f);Thread(240,256,148,Gold);return;
             }
             var p=Story[chapter];
             Spark(75,215,.6f,Gold);Label(p[0],85,215,Gold,2f/3,false);
             Label(p[1],75,233,Text,2f/3,false);Label(p[2],75,250,Text,2f/3,false);
-            Label((end&&chapter==2?"ENTER  처음으로":"ENTER  다음")+"   "+(chapter+1)+"/"+Story.Length,351,215,Teal,.52f);
-            if(!end)Label("TAB   건너뛰기",432,16,Sky,.52f);
+            Label((end&&chapter==2?"SPACE  처음으로":"SPACE  다음")+"   "+(chapter+1)+"/"+Story.Length,351,215,Teal,.52f);
+            if(!end)Label("TAB   건너뛰기",421,16,Sky,.52f);
         }
         public void RenderFrame()
         {
@@ -181,25 +195,34 @@ namespace Nightfall
                 float W=Mathf.Min(1,(16f/9)/aspect),H=Mathf.Min(1,aspect/(16f/9));
                 gameCamera.rect=new UnityEngine.Rect((1-W)/2,(1-H)/2,W,H);
             }
-            cursor=0;
+            font.Fit(gameCamera.pixelWidth);cursor=0;
             switch(page){
-                case Phase.Title:Title();break;
+                case Phase.Title:Opening();break;
+                case Phase.Lobby:ObservatoryLobby();break;
                 case Phase.Almanac:CalendarScreen();break;
                 case Phase.Choose:Choices();break;
                 case Phase.Action:RoomView();break;
-                case Phase.Lost:
+                case Phase.Map:Atlas();break;
+                case Phase.Reward:RewardView();break;
+                case Phase.Pack:PackView();break;
+                case Phase.Lost:NightResult();break;
                 case Phase.Pause:
-                    RoomView();Rect(0,0,480,270,Tint(Ink,.74f));Thread(240,120,136,Gold);
-                    Label(page==Phase.Lost?"별빛이 꺼졌다":"잠시 쉬어 가기",240,54,Gold,.8f);
-                    Label(DateStamp+"   /   "+TodayTitle,240,80,Text,.58f);
-                    Label(TodayRule,240,99,Teal,.57f);
-                    Label(page==Phase.Lost?"ENTER  같은 밤 재도전     R  다른 밤으로":"ESC  계속하기    R  새로운 밤    M  소리",240,147,Text,.62f);
-                    Label(page==Phase.Lost?"C  달력     ESC  처음으로":"S + SPACE   발판 아래로     TAB  처음으로",240,172,Sky,.55f);
-                    if(Shower)Label(EventLine+"    유성 조각 "+fragments+"개",240,201,Gold,.55f);
-                    Label("처치 "+defeated+"     회복 꽃 "+blooms+"     보호막 "+wards,240,225,Teal,.52f);
+                    RoomView();Rect(0,0,480,270,Tint(Ink,.77f));
+                    Box(46,24,388,229,Hex(0x526486));Thread(240,102,136,Gold);
+                    Label("잠시 쉬어 가기",240,43,Gold,.8f);
+                    Label(DateStamp+"   /   "+TodayTitle,240,65,Text,.58f);
+                    Label(TodayRule,240,84,Teal,.57f);
+                    Label("TAB  계속   M  지도   I  장비   V  소리   Q  처음으로",240,119,Text,.54f);
+                    Label(AttackKey+" / J   검격      SHIFT / K   대시      SPACE / E   문",240,136,Sky,.5f);
+                    Label("A D  이동     SPACE  점프     S + SPACE  발판 아래로",240,152,Sky,.5f);
+                    Label("우클릭 / L   별 베기     Q / 휠   끝별 전환     F   "+arts[(int)equipped],240,170,Gold,.51f);
+                    Label(names[(int)route]+"    "+skillTips[(int)route],240,188,RouteColor(route),.56f);
+                    if(Shower)Label(EventLine+"    유성 조각 "+fragments+"개",240,207,Gold,.55f);
+                    Label("처치 "+defeated+"     회복 꽃 "+blooms+"     보호막 "+wards,240,230,Teal,.52f);
                     break;
                 default:Tale();break;
             }
+            font.Flush();
             for(int i=cursor;i<pool.Count;i++)if(pool[i].enabled)pool[i].enabled=false;
         }
     }

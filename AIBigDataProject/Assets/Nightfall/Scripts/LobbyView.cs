@@ -82,7 +82,7 @@ namespace Nightfall
         }
         void LobbyTerrace()
         {
-            Stamp("Woods",320,180);Stamp("SideTree",556,148);
+            Stamp("Woods",320,180);Sway("SideTree",556*S,148*S,S,88,.9f*Mathf.Sin(clock*1.29f),White);
             Stamp("LookoutTower",39,159);
             Stamp("Terrace",320,288);
             foreach(var p in lights){
@@ -126,7 +126,7 @@ namespace Nightfall
             Stamp("DuskFade",320,180);
         }
 
-        void Title()
+        void ObservatoryLobby()
         {
             hotspots.Clear();
             LobbySky();LobbyTerrace();
