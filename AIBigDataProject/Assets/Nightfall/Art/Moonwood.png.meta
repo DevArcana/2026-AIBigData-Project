@@ -1,0 +1,1373 @@
+fileFormatVersion: 2
+guid: 96919913420e53742856ddf74032dffd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8127534178385593862
+    second: Moonwood_0
+  - first:
+      213: 4944479009614085315
+    second: Moonwood_1
+  - first:
+      213: 6368307973142022044
+    second: Moonwood_2
+  - first:
+      213: -9221530105031363170
+    second: Moonwood_3
+  - first:
+      213: 317001299333788699
+    second: Moonwood_4
+  - first:
+      213: -2167393488764537875
+    second: Moonwood_5
+  - first:
+      213: 5703886899787047640
+    second: Moonwood_6
+  - first:
+      213: -798199990829611268
+    second: Moonwood_7
+  - first:
+      213: 1449580429476515647
+    second: Moonwood_8
+  - first:
+      213: -3419417243230011888
+    second: Moonwood_9
+  - first:
+      213: 6534577507085649531
+    second: Moonwood_10
+  - first:
+      213: -644095395679431923
+    second: Moonwood_11
+  - first:
+      213: 7585229824257189755
+    second: Moonwood_12
+  - first:
+      213: 3707004244223463389
+    second: Moonwood_13
+  - first:
+      213: -2180503494194833534
+    second: Moonwood_14
+  - first:
+      213: -5128138311729710773
+    second: Moonwood_15
+  - first:
+      213: -4710721648142384871
+    second: Moonwood_16
+  - first:
+      213: -620024553906545757
+    second: Moonwood_17
+  - first:
+      213: -8954370611118134532
+    second: Moonwood_18
+  - first:
+      213: 4826101048414471105
+    second: Moonwood_19
+  - first:
+      213: 8048176506838892722
+    second: Moonwood_20
+  - first:
+      213: 6991931935287661223
+    second: Moonwood_21
+  - first:
+      213: 5841581744336657074
+    second: Moonwood_22
+  - first:
+      213: 8189980765237885903
+    second: Moonwood_23
+  - first:
+      213: -2304154006209548774
+    second: Moonwood_24
+  - first:
+      213: -62735985262463455
+    second: Moonwood_25
+  - first:
+      213: -8161391547536229821
+    second: Moonwood_26
+  - first:
+      213: -7544039166641320561
+    second: Moonwood_27
+  - first:
+      213: 5716440304385807140
+    second: Moonwood_28
+  - first:
+      213: 4496265093805075751
+    second: Moonwood_29
+  - first:
+      213: -2593636605858903043
+    second: Moonwood_30
+  - first:
+      213: 3190122089137451422
+    second: Moonwood_31
+  - first:
+      213: 6047525204463768002
+    second: Moonwood_32
+  - first:
+      213: -3085360248578921186
+    second: Moonwood_33
+  - first:
+      213: 3702767133441394408
+    second: Moonwood_34
+  - first:
+      213: 5809983347975488942
+    second: Moonwood_35
+  - first:
+      213: 6486011344565762013
+    second: Moonwood_36
+  - first:
+      213: 7903438008568164708
+    second: Moonwood_37
+  - first:
+      213: -700794241503156217
+    second: Moonwood_38
+  - first:
+      213: -3437155060554704698
+    second: Moonwood_39
+  - first:
+      213: -7252541186292892885
+    second: Moonwood_40
+  - first:
+      213: -2994457515730887694
+    second: Moonwood_41
+  - first:
+      213: -1988646673630175805
+    second: Moonwood_42
+  - first:
+      213: 5250606294131723308
+    second: Moonwood_43
+  - first:
+      213: 9154445090755128544
+    second: Moonwood_44
+  - first:
+      213: 4474473909904502369
+    second: Moonwood_45
+  - first:
+      213: -8496709690063882217
+    second: Moonwood_46
+  - first:
+      213: 2779859501926252880
+    second: Moonwood_47
+  - first:
+      213: -1089993248574960803
+    second: Moonwood_48
+  - first:
+      213: -2786251865360770865
+    second: Moonwood_49
+  - first:
+      213: 5542731886898163782
+    second: Moonwood_50
+  - first:
+      213: -7194992686694980533
+    second: Moonwood_51
+  - first:
+      213: 7481498180857745151
+    second: Moonwood_52
+  - first:
+      213: 8278374521297900723
+    second: Moonwood_53
+  - first:
+      213: 6728953947376577211
+    second: Moonwood_54
+  - first:
+      213: 4074156034889255002
+    second: Moonwood_55
+  - first:
+      213: 6310683492008261599
+    second: Moonwood_56
+  - first:
+      213: -5829061985837650529
+    second: Moonwood_57
+  - first:
+      213: 5030129330829640919
+    second: Moonwood_58
+  - first:
+      213: -3772982774022872660
+    second: Moonwood_59
+  - first:
+      213: 6765110177452045850
+    second: Moonwood_60
+  - first:
+      213: -93214680514572215
+    second: Moonwood_61
+  - first:
+      213: 6242514858259914326
+    second: Moonwood_62
+  - first:
+      213: 5726978909067309627
+    second: Moonwood_63
+  - first:
+      213: 8872905283696422453
+    second: Moonwood_64
+  - first:
+      213: 6942879793483750377
+    second: Moonwood_65
+  - first:
+      213: -2669426217655132554
+    second: Moonwood_66
+  - first:
+      213: -8688336048959793432
+    second: Moonwood_67
+  - first:
+      213: 4401314146751910055
+    second: Moonwood_68
+  - first:
+      213: -9151352179978642515
+    second: Moonwood_69
+  - first:
+      213: -3713656934581582519
+    second: Moonwood_70
+  - first:
+      213: -7017029612777780709
+    second: Moonwood_71
+  - first:
+      213: 2238150519724615646
+    second: Moonwood_72
+  - first:
+      213: 5036817493996584322
+    second: Moonwood_73
+  - first:
+      213: 6707111916211341286
+    second: Moonwood_74
+  - first:
+      213: -4633775776217765523
+    second: Moonwood_75
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 01_Moonwood
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 752
+        width: 480
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53fb3b262547be44790ecb49f2ec50a6
+      internalID: -1418880769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ruins
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 752
+        width: 480
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb83661ec2ef6bd4b95ab827fc91db14
+      internalID: -1809687158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sanctum
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 752
+        width: 480
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460bc32ebba27af40bf139e9e0342cd1
+      internalID: 733171001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tree
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 858
+        width: 210
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c288e917246cbd47a75fcf9a29d7400
+      internalID: -692673670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 858
+        width: 210
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a6dcc4640e226449bfa074957ce491e
+      internalID: 1893473587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Guardian0
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 920
+        width: 112
+        height: 102
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d851d3a7cf8310f44bdce122cbe79b9b
+      internalID: -667100899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Guardian1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 646
+        width: 112
+        height: 102
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f5936c7a91f9b7419d12f4c34adb698
+      internalID: -1140021599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Guardian2
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 646
+        width: 112
+        height: 102
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e4f4a1582747347aaaf58ce54240f4
+      internalID: -1834992523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 02_Whale
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 674
+        width: 138
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f294abfe27f1a614398a53c9670752e3
+      internalID: 279720576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 06_Gate
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 674
+        width: 60
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00e6119363950534bbccba502377c10d
+      internalID: 1683336947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 10_Light
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 684
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e403952f9ce2bcc45bd713edf40537a5
+      internalID: 814392065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Logo
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 684
+        width: 340
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d13af2d1d25eca468dc3bc5f6577e01
+      internalID: 1020309025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon0
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f32d88ba36300484ca3fe9fe5fe59dc1
+      internalID: 1643789561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon1
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b72d351e9e11d4b42ac11a9422b1938a
+      internalID: 994533358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon2
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 845c36a684e6c83469f7d03e291f355b
+      internalID: 269021932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon3
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9963c0f4e269a94ca9b01fa2684ee07
+      internalID: 141634005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon4
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3402592227be5fc4c88798b9ed5b5bae
+      internalID: 132638631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon5
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bdc0e5ca282b1b469d2fdbbf78704b0
+      internalID: 1811204042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon6
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03fbecc0be0990f458a2c145988c3187
+      internalID: 2010038683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon7
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 891938831fb09c44fa08cfc41cf83715
+      internalID: -1063786221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon8
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfa9e703ac6ce614e9f57c6217377d77
+      internalID: 1378361825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon9
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4614a74c1c95e448a6fc215b6e8d438
+      internalID: -1826914696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon10
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3adfdb32b720394a8b94fd6f482b652
+      internalID: -1063221816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon11
+      rect:
+        serializedVersion: 2
+        x: 1512
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ef041ed2faaac44fb00401cefa48438
+      internalID: -621056477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon12
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5203c9f9b427e9f4fb54774e3e975adc
+      internalID: 521776538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon13
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 924b4262efb915d4ba451d617a0a65ab
+      internalID: 957062867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon14
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fdbd5f9735c7fa459388ee834c17afd
+      internalID: 755617439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moon15
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 692
+        width: 56
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90aa8732ca08e8441a86cd23debc9f45
+      internalID: -398232391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 03_Path
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 592
+        width: 480
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6a2d3d78c0006344b71e0e65b399e35
+      internalID: 1205917482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 11_Thorn
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 594
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ca028b4afb919c459370ba56c848c35
+      internalID: 1623704122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 12_Thorn
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 594
+        width: 56
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73e2fc84ff6c1ab49808fbcd3336e35b
+      internalID: 1952010106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Orion
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 594
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46d0ac0d7e80fdc4d94f345200284a59
+      internalID: 424382658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pegasus
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 594
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f70d3878b15e854b9f24d09183efdf8
+      internalID: -555128557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Andromeda
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 594
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24acbf9a9ec14084294ae2fe3de65fca
+      internalID: -1304367598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 05_Garden
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 604
+        width: 480
+        height: 38
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2430b0809b1967245a9fef83a7ab652c
+      internalID: -1010428352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 07_Star
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 610
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f152a79c017333c46a4ed29a924b8d39
+      internalID: 1123298212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pin
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 610
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1614eff330c6da24bae1225c9a79bd80
+      internalID: -646995408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thorn
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 614
+        width: 14
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0af2e61e5be9c1942a00b84b4b796628
+      internalID: -922007005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 04_Ledge
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 624
+        width: 80
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6dd9a764bf9d6845b3d0f307cfd45f9
+      internalID: 753896571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Guide
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 624
+        width: 20
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab9d4e075f1c8814989fa32316a07058
+      internalID: -1707754549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flare
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 630
+        width: 12
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e266939cde7896048be91aa643fb3c74
+      internalID: 989388847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mark
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 630
+        width: 12
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e64d16d4c9cc1f54ab641a22cbbbb33d
+      internalID: -1764154780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 09_Heart
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 632
+        width: 12
+        height: 10
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b44928c6f5b474489c9340a8a98476e
+      internalID: 1475551468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 08_Pixel
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 641
+        width: 1
+        height: 1
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 967c40425c36ad3468cbc0288e155ff0
+      internalID: 463023798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d3f566b8bf6d44c44b83b3dd73da35cc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      01_Moonwood: -1418880769
+      02_Whale: 279720576
+      03_Path: 1205917482
+      04_Ledge: 753896571
+      05_Garden: -1010428352
+      06_Gate: 1683336947
+      07_Star: 1123298212
+      08_Pixel: 463023798
+      09_Heart: 1475551468
+      10_Light: 814392065
+      11_Thorn: 1623704122
+      12_Thorn: 1952010106
+      Andromeda: -1304367598
+      Bloom: 1893473587
+      Flare: 989388847
+      Guardian0: -667100899
+      Guardian1: -1140021599
+      Guardian2: -1834992523
+      Guide: -1707754549
+      Logo: 1020309025
+      Mark: -1764154780
+      Moon0: 1643789561
+      Moon1: 994533358
+      Moon10: -1063221816
+      Moon11: -621056477
+      Moon12: 521776538
+      Moon13: 957062867
+      Moon14: 755617439
+      Moon15: -398232391
+      Moon2: 269021932
+      Moon3: 141634005
+      Moon4: 132638631
+      Moon5: 1811204042
+      Moon6: 2010038683
+      Moon7: -1063786221
+      Moon8: 1378361825
+      Moon9: -1826914696
+      Orion: 424382658
+      Pegasus: -555128557
+      Pin: -646995408
+      Ruins: -1809687158
+      Sanctum: 733171001
+      Thorn: -922007005
+      Tree: -692673670
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
