@@ -24,6 +24,8 @@ namespace Nightfall
         {
             public int move, select, vertical;
             public bool drop, enter, skip, escape, restart, data, jump, held, attack, dash, mute, swing, up;
+            public bool interact, book, talk, fullscreen, pointer, click;
+            public Vector2 pointerPosition;
         }
         public readonly List<Night> nights = new List<Night>();
         public Phase page;
@@ -34,7 +36,6 @@ namespace Nightfall
         public int wounds;
         float clock, elapsed, freeze;
         bool secondLayout;
-        int menu;
         Night Current => nights[day];
         static readonly string[] names={"오리온","페가수스","안드로메다"};
         static readonly string[] icons={"Orion","Pegasus","Andromeda"};
@@ -100,7 +101,11 @@ namespace Nightfall
             if(!Application.isPlaying || muted)return;
             sfx.pitch=pitch; sfx.PlayOneShot(clip,.67f);
         }
-        void Set(Phase next){page=next;if(next==Phase.Title)menu=0;chapter=0;elapsed=0;StartMusic();}
+        void Set(Phase next)
+        {
+            if(next==Phase.Title)ResetLobby();
+            page=next;chapter=0;elapsed=0;StartMusic();
+        }
         public void Begin(int index)
         {
             ledger=false;fragments=defeated=blooms=wards=0;day=index;stage=0;health=5;stars=0;played=0;wounds=0;freeze=0;
@@ -150,20 +155,17 @@ namespace Nightfall
                 c.escape=k.escapeKey.wasPressedThisFrame;c.restart=k.rKey.wasPressedThisFrame;
                 c.data=k.cKey.wasPressedThisFrame;c.skip=k.tabKey.wasPressedThisFrame;c.mute=k.mKey.wasPressedThisFrame;
             }
+            if(page==Phase.Title)ReadLobbyInput(k,ref c);
             Tick(Mathf.Min(Time.unscaledDeltaTime,.05f),c);RenderFrame();
         }
         public void Tick(float dt,Command c)
         {
             clock+=dt;elapsed+=dt;
-            if(c.mute){muted=!muted;music.mute=muted;sfx.mute=muted;}
+            if(c.mute)ToggleSound();
             if(c.enter||c.select!=0 && page!=Phase.Action)Sound(chime,c.select==0?1:.8f);
             switch(page){
                 case Phase.Title:
-                    if(c.vertical!=0){menu=(menu+c.vertical+4)%4;Sound(chime,.82f);}
-                    if(c.data || c.enter&&menu==1){ledger=false;column=0;Set(Phase.Almanac);}
-                    else if(c.escape || c.enter&&menu==3)Application.Quit();
-                    else if(c.enter && menu==2){muted=!muted;music.mute=muted;sfx.mute=muted;}
-                    else if(c.enter)Begin(day);
+                    LobbyTick(dt,c);
                     break;
                 case Phase.Almanac:
                     CalendarInput(c);
