@@ -5,7 +5,6 @@ namespace Nightfall
     {
         static readonly string[] meteors={"Meteor0","Meteor1","Meteor2","Meteor3"};
         static readonly string[] nodes={"Gem0","Gem1","Gem2"};
-        static readonly string[] stepNames={"1","2","3"};
         Vector2 MapPoint(int g,int i,float x,float y,float size)
         {
             var p=chart[g,i].offset;
@@ -24,15 +23,17 @@ namespace Nightfall
             for(int i=0;i<3;i++){
                 var p=MapPoint(g,i,x,y,size);
                 Shine(p.x,p.y,.44f,Tint(Teal,.53f));
-                Icon(nodes[i],p.x,p.y,.48f,active?White:Sky);
-                Label(stepNames[i],p.x+(p.x>x?9:-9),p.y,active?Text:Sky,.48f);
+                if(i==MoonIndex(g)){
+                    Shine(p.x,p.y,.72f,Tint(Gold,.72f));
+                    Icon("07_Star",p.x,p.y,.73f,Gold);
+                }else Icon("Gem1",p.x,p.y,.56f,active?White:Sky);
             }
         }
         void StarLedger()
         {
             int g=CalendarGift;
             Label("관측 수첩   /   "+names[g],240,26,Gold,.77f);
-            Label("A D   별자리 전환      ·      대표 별 세 개의 연결 순서는 게임 규칙",240,47,Sky,.49f);
+            Label("A D   별자리 전환      ·      월령에 따라 금빛 별이 달라집니다",240,47,Sky,.49f);
             Icon("Compass",121,124,1.34f,Tint(White,.57f));
             Constellation(g,121,124,.89f,true);
             Label("이름",212,77,Sky,.55f,false);Label("적경",324,77,Sky,.55f);Label("적위",405,77,Sky,.55f);
@@ -45,11 +46,10 @@ namespace Nightfall
                 Label(s.ra.ToString("0.000",Inv),324,y,Teal,.58f);
                 Label(s.dec.ToString("0.000",Inv),405,y,Teal,.58f);
             }
-            Label("국제천문연맹   IAU WGSN  1   /   J2000   단위는 도",319,180,Sky,.47f);
+            Label("국제천문연맹   IAU   /   J2000   단위는 도",319,180,Sky,.47f);
             Label("동쪽은 왼쪽 · 북쪽은 위",121,198,Sky,.49f);
             Label("한국천문연구원  월별천문현상    /    "+DateStamp,240,219,Text,.54f);
-            Label(page==Phase.Title?"TAB  달력으로      ENTER  이 밤으로 정하기":
-                "TAB  달력으로      ENTER  이 밤에 출발",240,249,Gold,.59f);
+            Label(page==Phase.Lobby?"TAB  달력으로      SPACE  이 밤으로 정하기":"TAB  달력으로      SPACE  이 밤에 출발",240,249,Gold,.59f);
         }
         void CalendarScreen()
         {
@@ -66,7 +66,7 @@ namespace Nightfall
             Label(EventLine,182,98,Text,.64f,false);
             Label(TodayTitle+"   /   "+TodayRule,182,121,Teal,.53f,false);
             if(Shower){
-                Label("ZHR "+EventToday.zhr+"    공중에서 유성 두 개를 베면 체력 회복",182,144,Gold,.5f,false);
+                Label("ZHR "+EventToday.zhr+"    유성 검격 +3    두 개마다 체력 회복",182,144,Gold,.5f,false);
             }else{
                 int a=Band(Current.age);
                 Label("첫 축복    "+names[a]+"   /   "+names[(a+1)%3],182,144,Sky,.55f,false);
@@ -81,13 +81,13 @@ namespace Nightfall
                 if(i%5==0||i==day&&i%5>1&&i%5<4)Label((i+1).ToString(),x,200,i==day?Gold:Sky,.46f);
             }
             Label("A D   날짜 이동       W S   천문현상 이동       TAB   관측 수첩",240,222,Sky,.53f);
-            Label("ENTER   이 밤에 출발       ESC   돌아가기",240,247,Text,.62f);
+            Label("SPACE   이 밤에 출발     R   다른 밤     ESC   돌아가기",240,247,Text,.58f);
         }
         void Choices()
         {
             Back(stage,true);Rect(0,0,480,270,Tint(Ink,.85f));
             Veil(240,51,416,103,.66f);
-            Label(stage==0?"첫 별자리를 고르세요":"두 번째 별자리를 고르세요",240,22,Text,.74f);
+            Label(stage==0?"한 별자리로 시작합니다":"두 번째 축복을 고르세요",240,22,Text,.74f);
             Label(DateStamp+"   /   "+TodayTitle,240,43,Gold,.54f);
             Label(Shower?EventLine+"    공중 검격으로 유성을 베세요":TodayRule,240,60,Teal,.54f);
             for(int i=0;i<2;i++){
@@ -97,21 +97,23 @@ namespace Nightfall
                 if(active){
                     Shine(x,117,2,Tint(Teal,.27f));Thread(x,207,110,Gold);
                 }
-                Icon(icons[g],x-42,90,.43f,active?White:Sky);
-                Label(names[g],x+9,90,active?Gold:Sky,.73f);
-                Constellation(g,x,134,.52f,active);
-                Label(powers[g],x,173,active?Teal:Sky,.6f);
-                Label(talents[g],x,190,active?Text:Sky,.56f);
+                Icon(icons[g],x-42,87,.43f,active?White:Sky);
+                Label((i+1)+"   "+names[g],x+14,87,active?Gold:Sky,.68f);
+                Constellation(g,x,122,.49f,active);
+                Label("별길   "+skills[g],x,155,RouteColor((Gift)g),.57f);
+                Label("F  "+powers[g],x,174,active?Teal:Sky,.58f);
+                Label(talents[g],x,191,active?Text:Sky,.55f);
             }
-            Label("금빛 별로 점프한 뒤 J로 별길을 타세요",240,224,Text,.54f);
-            Label("A D   선택      ENTER   확정",240,248,Gold,.63f);
+            Label("우클릭으로 두 점을 자유롭게 찍고   >   끝별을 골라 기술 발동",240,224,Text,.54f);
+            Label("1 / 2   바로 선택      A D   이동      SPACE   확정",240,248,Gold,.59f);
         }
         void Atmosphere()
         {
             if(Rule==SkyRule.Dark){
                 // Only the scenery dims. Keep combat cues and silhouettes readable.
-                float x=hero.x-scroll,y=220-hero.y+lift-16,r=151+stars*29;
-                Color shadow=Tint(Ink,.85f-stars*.13f);
+                int light=Boss?stars:Mathf.Min(3,paths+stars);
+                float x=hero.x-scroll,y=220-hero.y+lift-16,r=151+light*29;
+                Color shadow=Tint(Ink,.85f-light*.13f);
                 Icon("Umbra",x,y,r/192,shadow);
                 Rect(0,0,x-r,270,shadow);Rect(x+r,0,480-x-r,270,shadow);
                 Rect(x-r,0,2*r,y-r,shadow);Rect(x-r,y+r,2*r,270-y-r,shadow);
@@ -139,7 +141,7 @@ namespace Nightfall
                 Icon("Gem0",p.x,y,.88f);Spark(p.x,y,.46f+Beat,Text);
             }else{
                 Draw(art[meteors[(int)(runTime*16)%4]],p.x+8,y-24,White,.78f,.78f,-19);
-                if(!grounded&&Vector2.Distance(hero+V(0,16),p)<40)Label("J",p.x+14,y,Text,.62f);
+                if(!grounded&&Vector2.Distance(hero+V(0,16),p)<40)AttackMark(p.x+14,y);
             }
         }
     }

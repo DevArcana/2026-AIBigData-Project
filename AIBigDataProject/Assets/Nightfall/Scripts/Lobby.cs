@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Nightfall
 {
@@ -38,9 +37,7 @@ namespace Nightfall
             // Keep lobby assets outside the serialized combat arrays, even for an already open scene.
             foreach(var sprite in Resources.LoadAll<Sprite>("Nightfall/Watchtower"))art.Add(sprite.name,sprite);
             foreach(var sprite in Resources.LoadAll<Sprite>("Nightfall/LobbyUI")){
-                if(sprite.name.StartsWith("Glyph_"))
-                    type[(char)System.Convert.ToInt32(sprite.name.Substring(6),16)]=sprite;
-                else art.Add(sprite.name,sprite);
+                if(!sprite.name.StartsWith("Glyph_"))art.Add(sprite.name,sprite);
             }
         }
 
@@ -60,26 +57,7 @@ namespace Nightfall
             music.mute=muted;sfx.mute=muted;
         }
 
-        void ReadLobbyInput(Keyboard k,ref Command input)
-        {
-            if(k!=null){
-                input.interact=k.eKey.wasPressedThisFrame;
-                input.book=k.bKey.wasPressedThisFrame;
-                input.talk=k.hKey.wasPressedThisFrame;
-                input.fullscreen=k.fKey.wasPressedThisFrame;
-            }
-
-            var device=Pointer.current;
-            if(device==null)return;
-            Vector2 pos=device.position.ReadValue();
-            var area=gameCamera.pixelRect;
-            if(!area.Contains(pos))return;
-            input.pointer=true;
-            input.pointerPosition=V(640*(pos.x-area.x)/area.width,360*(area.yMax-pos.y)/area.height);
-            input.click=device.press.wasPressedThisFrame;
-        }
-
-        void Notice(string text)
+        void LobbyToast(string text)
         {
             toast=text;toastLeft=2.1f;
         }
@@ -117,7 +95,7 @@ namespace Nightfall
         void ReturnToLobby(bool accept)
         {
             if(accept){
-                savedNight=day;Notice(NightDate(day)+"   ·   "+NightName(day));
+                savedNight=day;LobbyToast(NightDate(day)+"   ·   "+NightName(day));
             }else day=savedNight;
             panel=Panel.Home;column=0;
         }
@@ -146,10 +124,10 @@ namespace Nightfall
                 case Target.Whale:panel=Panel.Whale;break;
                 case Target.Book:panel=Panel.Book;column=0;break;
                 case Target.Coordinates:panel=Panel.Coordinates;column=0;break;
-                case Target.Cycle:column=1-column;break;
+                case Target.Cycle:column=(column+1)%6;break;
                 case Target.Sound:ToggleSound();return;
                 case Target.Screen:
-                    if(Application.isEditor)Notice("전체 화면은 게임 실행 파일에서 사용할 수 있어요");
+                    if(Application.isEditor)LobbyToast("전체 화면은 게임 실행 파일에서 사용할 수 있어요");
                     else Screen.fullScreen=!Screen.fullScreen;
                     return;
                 case Target.Close:ReturnToLobby(false);break;
@@ -158,7 +136,7 @@ namespace Nightfall
                 case Target.Date:day=date;break;
                 case Target.Earlier:ScrollNights(-1);break;
                 case Target.Later:ScrollNights(1);break;
-                case Target.Quit:Application.Quit();return;
+                case Target.Quit:Set(Phase.Title);return;
             }
             Sound(chime,1.08f);
         }
@@ -190,19 +168,19 @@ namespace Nightfall
             switch(panel){
                 case Panel.Scope:
                     if(c.select!=0)ScrollNights(c.select);
-                    if(c.book||c.skip)Activate(Target.Book);
+                    if(c.book||c.tab)Activate(Target.Book);
                     else if(accept)Activate(Target.Accept);
                     else if(c.data)ReturnToLobby(false);
                     break;
                 case Panel.Book:
                     day=WrapNight(day+c.select+7*c.vertical);
-                    if(c.skip)Activate(Target.Coordinates);
+                    if(c.tab)Activate(Target.Coordinates);
                     else if(c.book)ReturnToLobby(false);
                     else if(accept)Activate(Target.Accept);
                     break;
                 case Panel.Coordinates:
-                    if(c.select!=0)column=1-column;
-                    if(c.skip||c.book)Activate(Target.Book);
+                    if(c.select!=0)column=(column+c.select+6)%6;
+                    if(c.tab||c.book)Activate(Target.Book);
                     else if(accept)Activate(Target.Accept);
                     break;
                 case Panel.Camp:if(accept)Activate(Target.Rest);break;
@@ -213,22 +191,22 @@ namespace Nightfall
 
         void LobbyTick(float dt,Command c)
         {
-            pointer=c.pointer?c.pointerPosition:V(-1,-1);
+            pointer=c.pointerValid?c.pointer:V(-1,-1);
             toastLeft-=dt;
-            if(c.fullscreen){Activate(Target.Screen);return;}
-            if(c.click&&c.pointer){LobbyClick();return;}
+            if(c.special){Activate(Target.Screen);return;}
+            if(c.attack&&c.pointerValid){LobbyClick();return;}
             if(panel!=Panel.Home){PanelKeys(c);return;}
             if(c.escape){
                 if(autoWalk){autoWalk=false;return;}
                 savedNight=day;panel=Panel.Quit;return;
             }
             if(c.data){Activate(Target.Scope);return;}
-            if(c.book||c.skip){Activate(Target.Book);return;}
+            if(c.book||c.tab){Activate(Target.Book);return;}
             if(c.talk){Activate(Target.Whale);return;}
             if(c.enter){Begin(day);return;}
-            if(c.interact){
+            if(c.interact||c.jump&&Nearby()!=Target.None){
                 var target=Nearby();
-                if(target==Target.None)Notice("망원경이나 모닥불, 숲의 문에 다가가세요");
+                if(target==Target.None)LobbyToast("망원경이나 모닥불, 숲의 문에 다가가세요");
                 else Activate(target);
                 return;
             }

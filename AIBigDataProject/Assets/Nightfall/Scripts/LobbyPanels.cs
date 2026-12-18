@@ -78,8 +78,8 @@ namespace Nightfall
             Flag(128,164,"망원경",Target.Scope);
             Flag(349,202,"모닥불",Target.Fire);
             Flag(547,130,"숲으로",Target.Gate);
-            KeyCap(134,"A","");KeyCap(151,"D","이동");KeyCap(201,"SPACE","점프",35);
-            KeyCap(275,"E","상호작용");KeyCap(357,"K","돌진");KeyCap(413,"C","밤 고르기");
+            KeyCap(58,"A","");KeyCap(75,"D","이동");KeyCap(120,"SPACE","점프 / 상호작용",35);
+            KeyCap(240,"SHIFT","대시",34);KeyCap(315,"C","밤 고르기");KeyCap(397,"B","수첩");KeyCap(458,"ENTER","바로 출발",35);
             if(toastLeft>0){
                 Veil(240,223,295,26,1);LText(toast,320,297,Honey,.58f);
             }
@@ -177,14 +177,14 @@ namespace Nightfall
                 first="불을 쬐며 다음 밤까지 쉴까?";
                 second=NightDate(day)+"   >   "+NightDate(next)+(next==0?"    첫날로 돌아가":"");
             }else if(quit){
-                first="관측소를 떠날까요?";second="ESC   돌아가기";
+                first="타이틀로 돌아갈까요?";second="ESC   돌아가기";
             }else{
                 first=Shower?"별지기야, 오늘은 별비가 쏟아지는 밤이야.":"별지기야, 오늘은 "+TodayTitle+".";
                 second=Shower?"떨어지는 유성 두 개를 베면 체력을 회복할 수 있어.":TodayRule;
             }
             LText(first,129,250,Text,.64f,false);LText(second,129,271,Text,.6f,false);
             Button(329,300,89,"돌아가기",Target.Close);
-            Button(450,300,127,camp?"다음 밤까지 쉬기":quit?"종료":"망원경 보기",
+            Button(450,300,127,camp?"다음 밤까지 쉬기":quit?"타이틀로":"망원경 보기",
                    camp?Target.Rest:quit?Target.Quit:Target.Scope,true);
         }
     }

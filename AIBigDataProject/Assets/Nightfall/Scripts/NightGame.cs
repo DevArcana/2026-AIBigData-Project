@@ -17,15 +17,16 @@ namespace Nightfall
         public AudioClip lullaby, roots, jumpTone, hitTone, dashTone, cutTone, chime;
         public Transform canvasRoot;
 
-        public enum Phase { Title, Almanac, Intro, Choose, Action, Mural, Guardian, Truth, Seed, End, Lost, Pause }
-        public enum Gift { Orion, Pegasus, Andromeda }
+        public enum Phase { Title, Almanac, Intro, Choose, Action, Mural, Guardian, Truth, Seed, End, Lost, Pause, Map, Reward, Pack, Lobby }
+        public enum Gift { Orion, Pegasus, Andromeda, Leo, Cygnus, Draco }
         [Serializable] public struct Night { public string date; public float age; }
         public struct Command
         {
-            public int move, select, vertical;
-            public bool drop, enter, skip, escape, restart, data, jump, held, attack, dash, mute, swing, up;
-            public bool interact, book, talk, fullscreen, pointer, click;
-            public Vector2 pointerPosition;
+            public int move, select, vertical, number, cycleRoute;
+            public bool drop, enter, tab, escape, restart, data, jump, held, attack, dash, mute, up, interact, quit, fullscreen;
+            public bool map, special, cast, aimHeld, release, keyboardAim, pointerValid;
+            public bool book,talk,bag,free;
+            public Vector2 pointer;
         }
         public readonly List<Night> nights = new List<Night>();
         public Phase page;
@@ -35,13 +36,12 @@ namespace Nightfall
         public float played;
         public int wounds;
         float clock, elapsed, freeze;
-        bool secondLayout;
         Night Current => nights[day];
-        static readonly string[] names={"오리온","페가수스","안드로메다"};
-        static readonly string[] icons={"Orion","Pegasus","Andromeda"};
+        static readonly string[] names={"오리온","페가수스","안드로메다","사자","백조","용"};
+        static readonly string[] icons={"Orion","Pegasus","Andromeda","Leo","Cygnus","Draco"};
         static readonly string[] zones={"별 없는 숲","무너진 회랑","수호자의 제단"};
         static readonly string[] talents={"검격 세 번마다 화살","추가 점프와 대시 한 번 더","대시로 적을 묶는다"};
-        static readonly string[] powers={"추적 화살 세 발","기류와 짧은 활공","사슬로 2초간 구속"};
+        static readonly string[] powers={"빛의 화살 5발","상승 기류와 활공","별빛 사슬과 구속"};
         static readonly string[][] intro={
             new[]{"하늘고래","작은 별아, 눈을 떠 보렴.","저 검은 하늘이 한때는 눈부셨단다."},
             new[]{"하늘고래","숲의 사슴이 별을 모두 빼앗아 갔어.","내 마지막 빛으로 너를 만들었단다."},
@@ -72,6 +72,21 @@ namespace Nightfall
         public bool Has(Gift g) => first==g || (stage>=1 && second==g);
 
         void Awake() { Prepare(); StartMusic(); }
+#if UNITY_EDITOR
+        // Play-mode script reload drops the readonly sprite/sky caches and combat lists.
+        // Awake is not repeated. Rebuild them before Update can render the previous page.
+        void OnEnable()
+        {
+            if(!Application.isPlaying||art.Count>0||!gameCamera)return;
+            var priorPage=page;
+            int priorDay=day,priorLine=chapter;
+            Prepare();
+            if(priorPage==Phase.Intro){
+                Begin(priorDay);chapter=Mathf.Clamp(priorLine,0,intro.Length-1);
+            }
+            StartMusic();
+        }
+#endif
         public void Prepare()
         {
             ReadSheets();
@@ -93,7 +108,7 @@ namespace Nightfall
         void StartMusic()
         {
             if(!Application.isPlaying)return;
-            var clip = stage==2 && (page==Phase.Action || page==Phase.Guardian || page==Phase.Pause)?roots:lullaby;
+            var clip = stage==2 && (page==Phase.Action || page==Phase.Guardian || page==Phase.Pause || page==Phase.Map || page==Phase.Pack)?roots:lullaby;
             if(music.clip!=clip){music.clip=clip;music.loop=true;music.volume=.45f;music.Play();}
         }
         void Sound(AudioClip clip,float pitch=1)
@@ -103,15 +118,16 @@ namespace Nightfall
         }
         void Set(Phase next)
         {
-            if(next==Phase.Title)ResetLobby();
+            if(next==Phase.Lobby)ResetLobby();
+            if(next==Phase.Title||next==Phase.Lost)ResetMenu();
+            if(next!=Phase.Action)EndFocus();
             page=next;chapter=0;elapsed=0;StartMusic();
         }
         public void Begin(int index)
         {
             ledger=false;fragments=defeated=blooms=wards=0;day=index;stage=0;health=5;stars=0;played=0;wounds=0;freeze=0;
-            secondLayout=day%2==0;
             first=second=equipped=Gift.Orion;
-            ResetRoom(); Set(Phase.Intro);
+            ResetScore();StartRun();ResetRoom(); Set(Phase.Intro);
         }
         void Offer()
         {
@@ -125,6 +141,7 @@ namespace Nightfall
                 equipped=choice==0?candidate:alternate;
                 if(stage==0)first=equipped;else second=equipped;
             }
+            if(stage<2)routes|=1<<(int)equipped;
             ResetRoom(); Set(Phase.Action);
         }
         void StoryNext(bool skip)
@@ -135,14 +152,25 @@ namespace Nightfall
                 case Phase.Mural: stage=1;Offer();break;
                 case Phase.Guardian: stage=2; EnterRoom();break;
                 case Phase.Truth: Set(Phase.Seed);break;
-                case Phase.End: stage=0; Set(Phase.Title);break;
+                case Phase.End: stage=0; Set(Phase.Lobby);break;
             }
         }
         void Retry(){Begin((day+Random.Range(1,nights.Count))%nights.Count);}
-        void Update()
+        internal static Command ReadCommand(Keyboard k, Mouse mouse, Phase page)
         {
-            var k=Keyboard.current;
             Command c=default;
+            if(mouse!=null){
+                c.attack=mouse.leftButton.wasPressedThisFrame;
+                c.cast=mouse.rightButton.wasPressedThisFrame;
+                c.aimHeld=mouse.rightButton.isPressed;
+                c.release=mouse.rightButton.wasReleasedThisFrame;
+                if(page==Phase.Action){
+                    float wheel=mouse.scroll.ReadValue().y;
+                    if(wheel!=0)c.cycleRoute=wheel>0?-1:1;
+                }
+                c.pointer=mouse.position.ReadValue();
+                c.pointerValid=true;
+            }
             if(k!=null){
                 c.move=(k.dKey.isPressed||k.rightArrowKey.isPressed?1:0)-(k.aKey.isPressed||k.leftArrowKey.isPressed?1:0);
                 c.select=(k.dKey.wasPressedThisFrame||k.rightArrowKey.wasPressedThisFrame?1:0)-(k.aKey.wasPressedThisFrame||k.leftArrowKey.wasPressedThisFrame?1:0);
@@ -150,45 +178,105 @@ namespace Nightfall
                 c.up=k.wKey.isPressed||k.upArrowKey.isPressed;
                 c.drop=k.sKey.isPressed||k.downArrowKey.isPressed;
                 c.jump=k.spaceKey.wasPressedThisFrame;c.held=k.spaceKey.isPressed;
-                c.attack=k.jKey.wasPressedThisFrame;c.swing=k.jKey.isPressed;c.dash=k.kKey.wasPressedThisFrame;
+                c.attack|=k.jKey.wasPressedThisFrame;
+                c.dash=k.leftShiftKey.wasPressedThisFrame||k.rightShiftKey.wasPressedThisFrame||k.kKey.wasPressedThisFrame;
                 c.enter=k.enterKey.wasPressedThisFrame||k.numpadEnterKey.wasPressedThisFrame;
+                // J can confirm menus, but a sword strike must never activate a door.
+                c.interact=k.eKey.wasPressedThisFrame||c.enter;
+                if(page!=Phase.Action && page!=Phase.Seed)c.enter|=k.jKey.wasPressedThisFrame;
+                if(k.digit1Key.wasPressedThisFrame||k.numpad1Key.wasPressedThisFrame)c.number=1;
+                else if(k.digit2Key.wasPressedThisFrame||k.numpad2Key.wasPressedThisFrame)c.number=2;
+                else if(k.digit3Key.wasPressedThisFrame||k.numpad3Key.wasPressedThisFrame)c.number=3;
+                c.bag=k.iKey.wasPressedThisFrame;
+                c.free=k.leftCtrlKey.isPressed||k.rightCtrlKey.isPressed;
                 c.escape=k.escapeKey.wasPressedThisFrame;c.restart=k.rKey.wasPressedThisFrame;
-                c.data=k.cKey.wasPressedThisFrame;c.skip=k.tabKey.wasPressedThisFrame;c.mute=k.mKey.wasPressedThisFrame;
+                c.book=k.bKey.wasPressedThisFrame;c.talk=k.hKey.wasPressedThisFrame;
+                c.data=k.cKey.wasPressedThisFrame;c.tab=k.tabKey.wasPressedThisFrame;c.mute=k.vKey.wasPressedThisFrame;
+                c.map=k.mKey.wasPressedThisFrame;c.special=k.fKey.wasPressedThisFrame;
+                c.keyboardAim=k.lKey.isPressed||k.lKey.wasReleasedThisFrame||k.lKey.wasPressedThisFrame;
+                if(c.keyboardAim){
+                    c.cast=k.lKey.wasPressedThisFrame;c.aimHeld=k.lKey.isPressed;c.release=k.lKey.wasReleasedThisFrame;
+                }
+                if(k.qKey.wasPressedThisFrame){
+                    if(page==Phase.Action)c.cycleRoute=1;
+                    else if(page==Phase.Pause)c.quit=true;
+                }
+                c.fullscreen=k.f11Key.wasPressedThisFrame;
             }
-            if(page==Phase.Title)ReadLobbyInput(k,ref c);
+            return c;
+        }
+        internal void ProjectPointer(ref Command c)
+        {
+            if(c.pointerValid && (page==Phase.Action||page==Phase.Title||page==Phase.Lobby||page==Phase.Reward||page==Phase.Lost)){
+                var view=gameCamera.pixelRect;
+                c.pointerValid=view.Contains(c.pointer);
+                if(c.pointerValid){
+                    Vector2 uv=UnityEngine.Rect.PointToNormalized(view,c.pointer);
+                    var native=V(480*uv.x,270*(1-uv.y));
+                    c.pointer=page==Phase.Action?WorldPointer(native):page==Phase.Lobby?native/LobbyScale:native;
+                }
+            }
+        }
+        void Update()
+        {
+            var c=ReadCommand(Keyboard.current,Mouse.current,page);
+            if(c.fullscreen)Screen.fullScreen=!Screen.fullScreen;
+            ProjectPointer(ref c);
             Tick(Mathf.Min(Time.unscaledDeltaTime,.05f),c);RenderFrame();
         }
         public void Tick(float dt,Command c)
         {
             clock+=dt;elapsed+=dt;
-            if(c.mute)ToggleSound();
-            if(c.enter||c.select!=0 && page!=Phase.Action)Sound(chime,c.select==0?1:.8f);
+            if(c.mute){muted=!muted;music.mute=muted;sfx.mute=muted;}
+            if(page==Phase.Title||page==Phase.Lost){MenuInput(c);return;}
+            if(page==Phase.Lobby){
+                if(c.jump&&panel!=Panel.Home)c.enter=true;
+                LobbyTick(dt,c);return;
+            }
+            // Consume Space once in the current context. An interactable takes priority over a jump.
+            if(c.jump && page!=Phase.Map){
+                if(page!=Phase.Action)c.enter=true;
+                else if(!c.drop && CanInteract){c.interact=true;c.jump=false;}
+            }
+            int direction=c.vertical!=0?c.vertical:c.select;
+            if(page!=Phase.Action && page!=Phase.Seed && (c.enter||page==Phase.Choose&&c.number!=0))Sound(chime);
+            else if(page==Phase.Almanac && c.select!=0 || page==Phase.Choose && direction!=0)Sound(chime,.8f);
             switch(page){
-                case Phase.Title:
-                    LobbyTick(dt,c);
-                    break;
                 case Phase.Almanac:
                     CalendarInput(c);
                     break;
                 case Phase.Choose:
-                    if(c.select!=0)choice=1-choice;
+                    if(c.number==1||c.number==2){choice=c.number-1;EnterRoom();break;}
+                    if(direction!=0)choice=1-choice;
                     if(c.enter)EnterRoom();break;
+                case Phase.Reward:RewardInput(c);break;
+                case Phase.Pack:
+                    if(c.map){OpenMap();break;}
+                    if(c.bag||c.escape||c.enter||c.tab)Set(Phase.Action);
+                    break;
                 case Phase.Action:
-                    if(c.escape){Set(Phase.Pause);break;}
+                    if(c.bag){CancelPendingInputs();Set(Phase.Pack);break;}
+                    if(c.map||c.escape||c.tab){
+                        CancelPendingInputs();
+                        if(c.map)OpenMap();else Set(Phase.Pause);
+                        break;
+                    }
                     Simulate(dt,c);break;
+                case Phase.Map:
+                    MapInput(dt,c);break;
                 case Phase.Pause:
-                    if(c.escape||c.enter)Set(Phase.Action);
-                    else if(c.restart)Retry();else if(c.skip){stage=0;Set(Phase.Title);}
+                    if(c.bag){Set(Phase.Pack);break;}
+                    if(c.map){OpenMap();break;}
+                    if(c.escape||c.tab||c.enter)Set(Phase.Action);
+                    else if(c.quit){stage=0;Set(Phase.Title);}
                     break;
                 case Phase.Seed:
-                    if(c.attack){Sound(chime,1.5f);Set(Phase.End);}
-                    break;
-                case Phase.Lost:
-                    if(c.enter)Begin(day);else if(c.restart)Retry();else if(c.data){ledger=false;Set(Phase.Almanac);}else if(c.escape){stage=0;Set(Phase.Title);}
+                    if(c.attack||c.jump){Sound(chime,1.5f);Set(Phase.End);}
                     break;
                 default:
                     if(c.restart&&page==Phase.End)Retry();
-                    else if(c.enter||c.skip)StoryNext(c.skip);
+                    else if(c.escape||c.tab)StoryNext(true);
+                    else if(c.enter)StoryNext(false);
                     break;
             }
         }
