@@ -1,0 +1,1329 @@
+fileFormatVersion: 2
+guid: 598af8e31dc03c7eebbdbdd71eb41f06
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 43839787
+    second: Dusk
+  - first:
+      213: 206802814
+    second: Valley
+  - first:
+      213: 67927975
+    second: LookoutTower
+  - first:
+      213: 171367499
+    second: Woods
+  - first:
+      213: 140054246
+    second: SideTree
+  - first:
+      213: 899395
+    second: Terrace
+  - first:
+      213: 217703391
+    second: StarGate
+  - first:
+      213: 215941013
+    second: Telescope
+  - first:
+      213: 82295900
+    second: Hearth0
+  - first:
+      213: 62251751
+    second: Hearth1
+  - first:
+      213: 215306390
+    second: Hearth2
+  - first:
+      213: 198857429
+    second: Hearth3
+  - first:
+      213: 14016827
+    second: Hearth4
+  - first:
+      213: 12695933
+    second: Hearth5
+  - first:
+      213: 14318748
+    second: Luna0
+  - first:
+      213: 18150758
+    second: Luna1
+  - first:
+      213: 78769601
+    second: Luna2
+  - first:
+      213: 113811964
+    second: Luna3
+  - first:
+      213: 184046864
+    second: Luna4
+  - first:
+      213: 240848353
+    second: Luna5
+  - first:
+      213: 167580313
+    second: Luna6
+  - first:
+      213: 123637461
+    second: Luna7
+  - first:
+      213: 64427878
+    second: Luna8
+  - first:
+      213: 82562497
+    second: Luna9
+  - first:
+      213: 260708208
+    second: Luna10
+  - first:
+      213: 215874192
+    second: Luna11
+  - first:
+      213: 206438049
+    second: Luna12
+  - first:
+      213: 153160017
+    second: Luna13
+  - first:
+      213: 112172157
+    second: Luna14
+  - first:
+      213: 189095383
+    second: Luna15
+  - first:
+      213: 49835773
+    second: Luna16
+  - first:
+      213: 125605644
+    second: Luna17
+  - first:
+      213: 132126207
+    second: Luna18
+  - first:
+      213: 203183294
+    second: Luna19
+  - first:
+      213: 99157730
+    second: Luna20
+  - first:
+      213: 29735032
+    second: Luna21
+  - first:
+      213: 71175273
+    second: Luna22
+  - first:
+      213: 232461253
+    second: Luna23
+  - first:
+      213: 56525521
+    second: Luna24
+  - first:
+      213: 59984667
+    second: Luna25
+  - first:
+      213: 222998868
+    second: Luna26
+  - first:
+      213: 101910931
+    second: Luna27
+  - first:
+      213: 41027700
+    second: Luna28
+  - first:
+      213: 188779287
+    second: Luna29
+  - first:
+      213: 30572966
+    second: Luna30
+  - first:
+      213: 167028744
+    second: Luna31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dusk
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 662
+        width: 640
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29cf12b022e8fe7bbb08c156fe1d81d3
+      internalID: 43839787
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Valley
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 662
+        width: 640
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c538f7e235915265a2258e805b04bbd8
+      internalID: 206802814
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LookoutTower
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 778
+        width: 138
+        height: 244
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40c7fa7d01db7132913a7c0c252f878d
+      internalID: 67927975
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Woods
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 298
+        width: 640
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a36dc4bf0dec1dd78e771fddee8849f1
+      internalID: 171367499
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideTree
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 362
+        width: 168
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8590ee6914c8a24497f3452b968f7802
+      internalID: 140054246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Terrace
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 514
+        width: 640
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00db9434f73e30b816d5ca2c91ac0f51
+      internalID: 899395
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StarGate
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 537
+        width: 106
+        height: 121
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf9e3df0be74a9874e60118203505d22
+      internalID: 217703391
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Telescope
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 568
+        width: 92
+        height: 90
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdeff952b666e775e65cf7769945a7f1
+      internalID: 215941013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth0
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 610
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e7bc5c12536cf1d9f269493de945f5b
+      internalID: 82295900
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth1
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 610
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b5e2e7cdcad6a52589adc0ed2ea2d67
+      internalID: 62251751
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth2
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 610
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd550964e97326e813b6304a3bf20254
+      internalID: 215306390
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth3
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 610
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda52d53de387b9ec193e77700f989e8
+      internalID: 198857429
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth4
+      rect:
+        serializedVersion: 2
+        x: 1876
+        y: 610
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d5e13b0ef5de040c6a49a4cbd9c9424
+      internalID: 14016827
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hearth5
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 610
+        width: 48
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c1b97d911ecef04ddfea550480641bd
+      internalID: 12695933
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0da7c9c5e00bbaced54d5086b6a2e352
+      internalID: 14318748
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna1
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 114f5669b1c839637946e1638c9eae7c
+      internalID: 18150758
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna2
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b1edc1b17a377d6ad98432b85c2b632
+      internalID: 78769601
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna3
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c8a1fc0055a481fa70e2b89f18ad274
+      internalID: 113811964
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna4
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af85510fb401d5edb26a6c778463e4d3
+      internalID: 184046864
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna5
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5b0de11032b34183e7a84ec2ccde80f
+      internalID: 240848353
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna6
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fd1299a2ae233f827fa177234e3334d
+      internalID: 167580313
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna7
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75e8ed5647ed8eebea339e7373bac55e
+      internalID: 123637461
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna8
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d717663c6759d02cb8c2471eb44aa13
+      internalID: 64427878
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna9
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ebcdc125412d25b55d92eb6a08ae4a2
+      internalID: 82562497
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna10
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8a1770bd5f68b459dedd40de083e902
+      internalID: 260708208
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna11
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cddfa90a28c35074ffab653ee6909b09
+      internalID: 215874192
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna12
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4dfea1bf411bef98e5a70627ae9cef1
+      internalID: 206438049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna13
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 921095189995a7f4bf1089afd5cc6a86
+      internalID: 153160017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna14
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6af9c7d97b071f4607804a86e617e9b8
+      internalID: 112172157
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna15
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b455dd748ffbccd752eb673c667cdc6d
+      internalID: 189095383
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna16
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f86efdf33d9657303d7b888580d7216
+      internalID: 49835773
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna17
+      rect:
+        serializedVersion: 2
+        x: 1498
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77c970cf06d6b67f3c5b3b3d929a275f
+      internalID: 125605644
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna18
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e015ff22cf47e8e80439059233bce70
+      internalID: 132126207
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna19
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1c54be0ea6221b19efdb7e4165e32f9
+      internalID: 203183294
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna20
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e906e2b4d745b87c1ad1989a42c69dc
+      internalID: 99157730
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna21
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c5b8787bcdb93449698a503ccbd08f9
+      internalID: 29735032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna22
+      rect:
+        serializedVersion: 2
+        x: 1938
+        y: 210
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43e0c696843bb10d72ea9e92882113b2
+      internalID: 71175273
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna23
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb13c55cd581a4a2aad71095eff8540
+      internalID: 232461253
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna24
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35e82d1b7c93b77066990b80eb8b69a0
+      internalID: 56525521
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna25
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3934b1b76a487336bdee4a2b41825773
+      internalID: 59984667
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna26
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4ab154bdb01b7a0975085be56cf4dee
+      internalID: 222998868
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna27
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 613099321eb8ce4c421a92b09166d797
+      internalID: 101910931
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna28
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2720874ab7536ad1643f4907184f7b26
+      internalID: 41027700
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna29
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b408b173e57b4a104736202fe9313946
+      internalID: 188779287
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna30
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d281a610f0b22e1b1bc6afdaee52ba8
+      internalID: 30572966
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Luna31
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 122
+        width: 84
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f4a808987008bca56b7acb01fef60ac
+      internalID: 167028744
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 57561efdc5945a50e118b907955d9f5f
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dusk: 43839787
+      Valley: 206802814
+      LookoutTower: 67927975
+      Woods: 171367499
+      SideTree: 140054246
+      Terrace: 899395
+      StarGate: 217703391
+      Telescope: 215941013
+      Hearth0: 82295900
+      Hearth1: 62251751
+      Hearth2: 215306390
+      Hearth3: 198857429
+      Hearth4: 14016827
+      Hearth5: 12695933
+      Luna0: 14318748
+      Luna1: 18150758
+      Luna2: 78769601
+      Luna3: 113811964
+      Luna4: 184046864
+      Luna5: 240848353
+      Luna6: 167580313
+      Luna7: 123637461
+      Luna8: 64427878
+      Luna9: 82562497
+      Luna10: 260708208
+      Luna11: 215874192
+      Luna12: 206438049
+      Luna13: 153160017
+      Luna14: 112172157
+      Luna15: 189095383
+      Luna16: 49835773
+      Luna17: 125605644
+      Luna18: 132126207
+      Luna19: 203183294
+      Luna20: 99157730
+      Luna21: 29735032
+      Luna22: 71175273
+      Luna23: 232461253
+      Luna24: 56525521
+      Luna25: 59984667
+      Luna26: 222998868
+      Luna27: 101910931
+      Luna28: 41027700
+      Luna29: 188779287
+      Luna30: 30572966
+      Luna31: 167028744
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

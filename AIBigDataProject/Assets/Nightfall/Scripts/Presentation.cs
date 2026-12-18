@@ -52,6 +52,7 @@ namespace Nightfall
             art.Clear();type.Clear();pool.Clear();
             foreach(var s in world)art.Add(s.name,s);
             for(int i=0;i<chars.Length;i++)type.Add(chars[i],glyphs[i]);
+            ReadLobbySheets();
             foreach(Transform t in canvasRoot)pool.Add(t.GetComponent<SpriteRenderer>());
         }
         SpriteRenderer Draw(Sprite s,float x,float y,Color color,float sx=1,float sy=1,float angle=0)
@@ -131,52 +132,6 @@ namespace Nightfall
             Rect(x-width/2,y,width/2-5,.45f,Tint(tint,.6f));
             Rect(x+5,y,width/2-5,.45f,Tint(tint,.6f));
             Spark(x,y,.64f,tint);
-        }
-        void Title()
-        {
-            Icon("Fjord",240,135);
-            for(int i=0;i<26;i++){
-                float u=(clock*(.8f+i%4*.3f)+i*3.4f)%30;
-                Rect(287+Mathf.Sin(u+i)*12+i%7*2,183+u*1.94f,2+i%5,.6f,
-                    Tint(Text,.57f*Mathf.Sin(u*Mathf.PI/30)));
-            }
-            for(int i=0;i<59;i++){
-                float x=7+i*151%464,y=5+i*97%121;
-                if(x<209&&y>38)continue;
-                float a=.5f+.5f*Mathf.Sin(clock*(1+i%4*.4f)+i*1.9f);
-                if(i%4==1)Spark(x,y,.23f+.46f*a,Tint(Text,a));else Rect(x,y,.8f,.8f,Tint(Sky,a));
-            }
-            for(int i=0;i<2;i++){
-                float t=(clock+i*3.2f)%8;
-                if(t<1.55f)Icon("Comet",320+i*136-t*114,12+t*33,.85f,Tint(White,.9f*Mathf.Sin(t*2)));
-            }
-            Icon("02_Whale",259+Mathf.Sin(clock*.23f)*6,85+Mathf.Sin(clock*.7f)*4,.81f,Tint(White,.83f),true);
-            Icon("Lookout",384,202.5f);
-            Draw(keeper[(int)(clock*8)%8],345,202,White,-1.25f,1.25f);
-            float guideX=321+Mathf.Sin(clock*.85f)*5,guideY=163+Mathf.Sin(clock*1.64f)*3;
-            Shine(guideX,guideY,.9f,Tint(Gold,.57f));Icon("Guide",guideX,guideY,.75f);
-            for(int i=0;i<23;i++){
-                float t=(i*3.39f+clock*(.62f+i%3*.17f))%8;
-                float x=306+i*73%165-1.8f*t,y=204-t*7;
-                Spark(x+Mathf.Sin(t+i)*4,y,.17f+.21f*Beat,Tint(i%2==1?Gold:Teal,Mathf.Sin(t*.3927f)));
-            }
-            Veil(115,90,254,142,.39f);
-            Icon("Starlit",119,80,1,Tint(Ink,.82f));
-            Icon("Starlit",119,79);
-            Label("W H E R E   T H E   S T A R S   S L E E P",119,108,Sky,.35f);
-            Label("12 / "+(day+1).ToString("00")+"   "+(Shower?"유성우":TodayTitle),52,237,Teal,.53f,false);
-            for(int i=0;i<4;i++){
-                bool focus=i==menu;
-                float y=144+20*i;
-                string text=i==0?"여행 시작":i==1?"천문 달력":i==2?(muted?"소리 켜기":"소리 끄기"):"종료";
-                if(focus){
-                    Shine(49,y,.72f,Tint(Gold,.32f));
-                    Icon("Diamond",49,y,.88f,Gold);Spark(49,y,.38f+.11f*Beat,Text);
-                    Rect(61,y+8,106,.36f,Tint(Gold,.47f));
-                }
-                Label(text,62,y,focus?Text:Sky,2f/3,false);
-                Label(i==0?"ENTER":i==1?"C":i==2?"M":"ESC",153,y,focus?Gold:Hex(0x7a91b6),.46f);
-            }
         }
         void Tale()
         {

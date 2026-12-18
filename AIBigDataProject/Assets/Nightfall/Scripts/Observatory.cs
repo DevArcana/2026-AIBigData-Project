@@ -48,7 +48,8 @@ namespace Nightfall
             Label("국제천문연맹   IAU WGSN  1   /   J2000   단위는 도",319,180,Sky,.47f);
             Label("동쪽은 왼쪽 · 북쪽은 위",121,198,Sky,.49f);
             Label("한국천문연구원  월별천문현상    /    "+DateStamp,240,219,Text,.54f);
-            Label("TAB  달력으로      ENTER  이 밤에 출발",240,249,Gold,.59f);
+            Label(page==Phase.Title?"TAB  달력으로      ENTER  이 밤으로 정하기":
+                "TAB  달력으로      ENTER  이 밤에 출발",240,249,Gold,.59f);
         }
         void CalendarScreen()
         {
