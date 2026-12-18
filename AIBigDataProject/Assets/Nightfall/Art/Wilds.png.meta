@@ -1,0 +1,746 @@
+fileFormatVersion: 2
+guid: 21e88130398ee2b4899b574191ed6cd6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7445149925163479156
+    second: Wilds_0
+  - first:
+      213: -2455763702744465590
+    second: Wilds_1
+  - first:
+      213: -6562736368837004907
+    second: Wilds_2
+  - first:
+      213: 3905319644969002800
+    second: Wilds_3
+  - first:
+      213: 1847927079251602507
+    second: Wilds_4
+  - first:
+      213: 8296177963609719527
+    second: Wilds_5
+  - first:
+      213: 8125351466528906178
+    second: Wilds_6
+  - first:
+      213: 6086332327310076817
+    second: Wilds_7
+  - first:
+      213: -844547774651601818
+    second: Wilds_8
+  - first:
+      213: 8690073447641686122
+    second: Wilds_9
+  - first:
+      213: -3655454337333014525
+    second: Wilds_10
+  - first:
+      213: -4911479639399732425
+    second: Wilds_11
+  - first:
+      213: 8832210354557877515
+    second: Wilds_12
+  - first:
+      213: -2559759055690392542
+    second: Wilds_13
+  - first:
+      213: -1409104005092698981
+    second: Wilds_14
+  - first:
+      213: 4441916540353366880
+    second: Wilds_15
+  - first:
+      213: 5645139000092503571
+    second: Wilds_16
+  - first:
+      213: -8179126697985365136
+    second: Wilds_17
+  - first:
+      213: 6142764815836757896
+    second: Wilds_18
+  - first:
+      213: 9112084596674603987
+    second: Wilds_19
+  - first:
+      213: 5218313268708592818
+    second: Wilds_20
+  - first:
+      213: -8856149684058074512
+    second: Wilds_21
+  - first:
+      213: -8844144604460681210
+    second: Wilds_22
+  - first:
+      213: -1155255028783963310
+    second: Wilds_23
+  - first:
+      213: -2827778636223079558
+    second: Wilds_24
+  - first:
+      213: 3655287898531514529
+    second: Wilds_25
+  - first:
+      213: 7369263615343031142
+    second: Wilds_26
+  - first:
+      213: 6266670077611132334
+    second: Wilds_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sky0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 752
+        width: 480
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2230bc7ab189c814fb29a37f27e62469
+      internalID: -553677928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sky1
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 752
+        width: 480
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c33641452c6f0646ad90ebf7bc201dc
+      internalID: -1123967543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cedar
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 768
+        width: 184
+        height: 254
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df5f99f7b98cfd540bbc02ba9fd48d07
+      internalID: -1458777189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vista0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 510
+        width: 960
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b55a89d89414bd4a993f7f1826d6876
+      internalID: 428975329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vista1
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 510
+        width: 960
+        height: 238
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1b4d914f4e863c4f90624013f9b33e1
+      internalID: 511796208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Falls
+      rect:
+        serializedVersion: 2
+        x: 1930
+        y: 522
+        width: 94
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c338fd4b8770654b8594e0ce9a28a21
+      internalID: -725953402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Archivolt
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 282
+        width: 228
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a66c966bf1eb5f74fbac104871d2568b
+      internalID: -1969822663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ridge0
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 298
+        width: 768
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aecc56d2f6132f24c8c17e2294d2b981
+      internalID: 397767464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ridge1
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 298
+        width: 768
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40013f226d9b9084cb14bb3dd1d43c81
+      internalID: -934691309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Belfry
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 310
+        width: 114
+        height: 196
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55963165b060df64ba0860c64ddc13b3
+      internalID: -534439119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Beacon
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 430
+        width: 42
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: def6edabc94020d4391cf4805b4c481f
+      internalID: 19018415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Slipstream
+      rect:
+        serializedVersion: 2
+        x: 1942
+        y: 436
+        width: 76
+        height: 70
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2549414d5eb04641b44fc5b1586d668
+      internalID: 314826592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Road0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 220
+        width: 160
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52c3aa33b1b22704fae4e184655644b9
+      internalID: 1554745647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Road1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 220
+        width: 160
+        height: 58
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf52fc80e5222c44a1741a288991907
+      internalID: -767118221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flora
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 230
+        width: 124
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f615f5a1ec544d41825172355b73aeb
+      internalID: -714096174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wisp0
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 234
+        width: 48
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a56f293e1ecd704ea9ce9ed20f25d8e
+      internalID: 1340901223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wisp1
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 234
+        width: 48
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 768d0c937a34c9b4abf10223e6cfda44
+      internalID: 723879856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wisp2
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 234
+        width: 48
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 776f1d46074a86f4aa008783c4e5322b
+      internalID: 594465885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wisp3
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 234
+        width: 48
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50bc1d9ee3eb353488e95e28dee69e5d
+      internalID: -1855553326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeartBud
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 244
+        width: 30
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10053949d97c5144e8c4cdffda95abf6
+      internalID: -1162323349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Step0
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 250
+        width: 88
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d21956d7a9828148a2208fe2bb3d2eb
+      internalID: 485163478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Step1
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 250
+        width: 88
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbe8163b65f89294fbea18d4e7fcf270
+      internalID: -1319935374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thicket
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 252
+        width: 54
+        height: 26
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d8ff08528813d44d9cfe95e33a360fd
+      internalID: 1162188728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 09764e41dbb247a4590abc91241fa6ed
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Archivolt: -1969822663
+      Beacon: 19018415
+      Belfry: -534439119
+      Cedar: -1458777189
+      Falls: -725953402
+      Flora: -714096174
+      HeartBud: -1162323349
+      Ridge0: 397767464
+      Ridge1: -934691309
+      Road0: 1554745647
+      Road1: -767118221
+      Sky0: -553677928
+      Sky1: -1123967543
+      Slipstream: 314826592
+      Step0: 485163478
+      Step1: -1319935374
+      Thicket: 1162188728
+      Vista0: 428975329
+      Vista1: 511796208
+      Wisp0: 1340901223
+      Wisp1: 723879856
+      Wisp2: 594465885
+      Wisp3: -1855553326
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

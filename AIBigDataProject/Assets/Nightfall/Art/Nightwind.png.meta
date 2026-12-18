@@ -1,0 +1,739 @@
+fileFormatVersion: 2
+guid: dd7a606eca6a1434e9d1d21dfe10fba5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4153239142100905241
+    second: Nightwind_0
+  - first:
+      213: -3317165201395597905
+    second: Nightwind_1
+  - first:
+      213: 6038052954114518720
+    second: Nightwind_2
+  - first:
+      213: -6970414589045538009
+    second: Nightwind_3
+  - first:
+      213: 8874686031548181874
+    second: Nightwind_4
+  - first:
+      213: -4531741169452554379
+    second: Nightwind_5
+  - first:
+      213: -5644375707778366508
+    second: Nightwind_6
+  - first:
+      213: -6841645521552091348
+    second: Nightwind_7
+  - first:
+      213: -705163921745108179
+    second: Nightwind_8
+  - first:
+      213: -1486922981224232899
+    second: Nightwind_9
+  - first:
+      213: 1840956478925187654
+    second: Nightwind_10
+  - first:
+      213: 2725178058323583205
+    second: Nightwind_11
+  - first:
+      213: -6104511455388831291
+    second: Nightwind_12
+  - first:
+      213: 5697238107240061711
+    second: Nightwind_13
+  - first:
+      213: 5425055371809632157
+    second: Nightwind_14
+  - first:
+      213: 895422042698574733
+    second: Nightwind_15
+  - first:
+      213: -7724082530356636563
+    second: Nightwind_16
+  - first:
+      213: 6305467506064701907
+    second: Nightwind_17
+  - first:
+      213: 1026547318278158287
+    second: Nightwind_18
+  - first:
+      213: -5305929414487445400
+    second: Nightwind_19
+  - first:
+      213: 4328830453870666404
+    second: Nightwind_20
+  - first:
+      213: 8468575146157917136
+    second: Nightwind_21
+  - first:
+      213: 5029171445520485208
+    second: Nightwind_22
+  - first:
+      213: 6443914681887803951
+    second: Nightwind_23
+  - first:
+      213: 2691751366570116642
+    second: Nightwind_24
+  - first:
+      213: -720520188253510823
+    second: Nightwind_25
+  - first:
+      213: -5353443594853472665
+    second: Nightwind_26
+  - first:
+      213: -6157492775736475944
+    second: Nightwind_27
+  - first:
+      213: 5668668322209593434
+    second: Nightwind_28
+  - first:
+      213: -8709326522386032149
+    second: Nightwind_29
+  - first:
+      213: 2281630693759538090
+    second: Nightwind_30
+  - first:
+      213: 714893756744764257
+    second: Nightwind_31
+  - first:
+      213: -4746936437923194942
+    second: Nightwind_32
+  - first:
+      213: 22804950806418912
+    second: Nightwind_33
+  - first:
+      213: 8942930333692905805
+    second: Nightwind_34
+  - first:
+      213: -991422697315975357
+    second: Nightwind_35
+  - first:
+      213: 1031007474277162629
+    second: Nightwind_36
+  - first:
+      213: 7334180547054094693
+    second: Nightwind_37
+  - first:
+      213: -379278446422937485
+    second: Nightwind_38
+  - first:
+      213: -5490029562953057425
+    second: Nightwind_39
+  - first:
+      213: 7990934670337688560
+    second: Nightwind_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fjord
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 240
+        width: 480
+        height: 270
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 051afad487d713947b6841cfed9c20f2
+      internalID: -176170067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lookout
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 375
+        width: 192
+        height: 135
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d86d2fb02472d784786432b04221372c
+      internalID: -380477716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sickle0
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 438
+        width: 80
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76d01023ed5d3794794c24656858dbc1
+      internalID: 3372344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sickle1
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 438
+        width: 80
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27a58f9cd5e619c44890d2f5e80885b0
+      internalID: -273648915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sickle2
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 438
+        width: 80
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 357980581b3674441af7d914305b8815
+      internalID: 1468325280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sickle3
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 438
+        width: 80
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4beb72f641663d438e7e2113fbbad07
+      internalID: 389150227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sickle4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 164
+        width: 80
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b017091f3f1025469e4c45b8d6e96b3
+      internalID: 400367710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sickle5
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 164
+        width: 80
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f98b15e64fe6fb4dbc0e1fca70fccf3
+      internalID: 1090917025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ripple
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 172
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e15cb648d8151e4fa2b16879b96349e
+      internalID: -1250166849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mist
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 188
+        width: 192
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c00295ec79a3f99468eae18fda3b207b
+      internalID: 1588464856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Starlit
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 200
+        width: 168
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31ce0d69e51d9cc4c916faf3152c586d
+      internalID: -1311073884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gust
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 202
+        width: 78
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aac725dfc50db81429364336634cf734
+      internalID: -1837093166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dust0
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 212
+        width: 56
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 012baf4564dbced4c9e133683b7bb457
+      internalID: 2012550057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dust1
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 212
+        width: 56
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f16c273025927c4ca004da3e17868a1
+      internalID: 1002299260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dust2
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 212
+        width: 56
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 728cd51480128a84d9debab3faad31f1
+      internalID: 1271408109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dust3
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 212
+        width: 56
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd39be2335a7cc5499cb6c2112abb705
+      internalID: -850472732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dust4
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 212
+        width: 56
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35d8cc7ad14c11a47a6beb1c90ade587
+      internalID: -1899745336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Comet
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 142
+        width: 58
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aea45ab3416e4384b97032ae5b148648
+      internalID: -1313146220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diamond
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 146
+        width: 12
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da164491f8d54414f8318ccbf7f085d1
+      internalID: 1834730354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chevron
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 146
+        width: 12
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8781063558ebed546bf14efbc4edd570
+      internalID: -228782257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shard
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 154
+        width: 24
+        height: 6
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c182bcb5a4f03141830200afd898402
+      internalID: 1566518542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a8a6abf7b5a31134ca90db8f76c734c2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Chevron: -228782257
+      Comet: -1313146220
+      Diamond: 1834730354
+      Dust0: 2012550057
+      Dust1: 1002299260
+      Dust2: 1271408109
+      Dust3: -850472732
+      Dust4: -1899745336
+      Fjord: -176170067
+      Gust: -1837093166
+      Lookout: -380477716
+      Mist: 1588464856
+      Ripple: -1250166849
+      Shard: 1566518542
+      Sickle0: 3372344
+      Sickle1: -273648915
+      Sickle2: 1468325280
+      Sickle3: 389150227
+      Sickle4: 400367710
+      Sickle5: 1090917025
+      Starlit: -1311073884
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
