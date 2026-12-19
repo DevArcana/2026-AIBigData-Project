@@ -38,10 +38,9 @@ namespace Nightfall
                     restored[heir]=7;
                     packTab=2;packIndex=heir;
                 }else if(!repeatLegacy){
-                    if(duplicatePattern)proofs++;
+                    if(duplicatePattern)GainProofs(1,"중복 도안");
                     else FindPattern(heir);
                     ForgetTrail();
-                    Notice(names[heir]+(duplicatePattern?"   중복 도안   증표 +1":" 도안   /   I  3  증표로 개방"),2.7f);
                 }
                 return;
             }
@@ -104,8 +103,11 @@ namespace Nightfall
                 Label("밝은 별부터 이어 주세요",240,230,Text,.61f);
                 Label("빛나는 별 클릭    /    SPACE · TAB    /    숫자 1 2 3",240,252,Sky,.56f);
             }else{
-                Label(Boss?"별빛을 숲으로 돌려보냈다":names[heir]+(duplicatePattern?"   중복 도안   증표 +1":"   도안 계승")+"    /    "+ProofCount,240,215,Gold,.64f);
-                Label(Boss?"I  가방     SPACE / TAB  이야기 계속":RouteAvailable((Gift)heir)?"별길 개방 완료":"I  가방   3  별자리   E  도안 개방",240,242,Teal,.61f);
+                bool learned=RouteAvailable((Gift)heir);
+                string outcome=learned?"   자동 해금":duplicatePattern?"   중복 도안   증표 +1":"   도안 계승";
+                Label(Boss?"별빛을 숲으로 돌려보냈다":names[heir]+outcome+"    /    "+(learned?"증표 4개 사용":ProofCount),240,215,Gold,.64f);
+                Label(Boss?"I  가방     SPACE / TAB  이야기 계속":learned?ActivationText(heir):
+                    NextPattern==heir?"증표 "+ProofsLeft+"개 더 모으면 자동 해금":"다음 해금   "+names[NextPattern]+"    /    I  3  순서 변경",240,242,Teal,.58f);
             }
         }
         void LegacyChoices(Color hue)

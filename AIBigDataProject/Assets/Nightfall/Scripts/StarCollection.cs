@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Nightfall
@@ -8,30 +9,52 @@ namespace Nightfall
         readonly int[] restored=new int[6], primary=new int[6];
         const int RouteLimit=3;
         const int PatternCost=4;
-        // A discovered pattern is a choice, not yet an equipped or usable route.
-        int patterns,proofs,provedWaves,piercedGuards;
+        // Shared proofs pay for the oldest pending pattern unless the player pins another.
+        readonly List<int> pendingPatterns=new(6);
+        readonly Queue<int> unlockShows=new(6);
+        int proofs,provedWaves,piercedGuards;
+        int NextPattern=>pendingPatterns.Count==0?-1:pendingPatterns[0];
+        bool AllPatternsKnown=>CountBits(routes)+pendingPatterns.Count==names.Length;
         bool crossedGuardian;
-        bool HasPattern(int g)=>(patterns&(1<<g))!=0;
+        bool HasPattern(int g)=>pendingPatterns.Contains(g);
         bool Discovered(int g)=>HasPattern(g)||RouteAvailable((Gift)g);
-        bool ReadyToLearn=>patterns!=0&&proofs>=PatternCost;
         string ProofCount=>proofs>=PatternCost?"증표 "+proofs+"개":"증표 "+proofs+"/"+PatternCost;
+        int ProofsLeft=>PatternCost-proofs;
+        void PrioritizePattern(int g)
+        {
+            if(g==NextPattern||!pendingPatterns.Remove(g))return;
+            pendingPatterns.Insert(0,g);
+            Sound(chime,1.25f);
+        }
         void FindPattern(int g)
         {
             if(Discovered(g))return;
-            patterns|=1<<g;
+            pendingPatterns.Add(g);
             packTab=2;packIndex=g;
+            ResolvePatterns();
         }
-        void UnlockPattern(int g)
+        void GainProofs(int amount,string source)
         {
-            if(!HasPattern(g)||proofs<PatternCost||LoadoutLocked){Sound(chime,.63f);return;}
-            proofs-=PatternCost;
-            LearnRoute(g);
-            if(HasPair)ProjectGuides();
-            Sound(chime,1.63f);
-            Notice(names[g]+(RouteActive((Gift)g)?"   별길 활성화":"   가방 보관   /   E  교체"),2.4f);
+            proofs+=amount;
+            proofMessage=source+"  +"+amount;
+            proofPulse=1.9f;
+            ResolvePatterns();
+        }
+        // Called for both arrival orders. Only the visual notification waits for gameplay.
+        void ResolvePatterns()
+        {
+            while(NextPattern>=0&&proofs>=PatternCost){
+                int g=NextPattern;
+                proofs-=PatternCost;
+                LearnRoute(g);
+                unlockShows.Enqueue(g);
+                proofMessage="해금에 증표 "+PatternCost+"개 사용";
+                proofPulse=2.25f;
+            }
         }
         // Count each of the 16 field waves, the two side paths and the final
         // seal once per run. Revisiting a vault or repeating a combo cannot farm it.
+        int WaveSlot=>(stage*Encounters+cleared)*2+waveIndex-1;
         void ProveRoute(bool seal)
         {
             int slot;
@@ -40,15 +63,14 @@ namespace Nightfall
                 slot=18;
             }else{
                 if(!restoringCut||!inside&&(!InWave||spawning))return;
-                slot=inside?16+stage:(stage*Encounters+cleared)*2+waveIndex-1;
+                slot=inside?16+stage:WaveSlot;
             }
             bool extra=!Boss&&!inside&&crossedGuardian&&(piercedGuards&(1<<slot))==0;
             int gain=(provedWaves&(1<<slot))==0?1:0;
             provedWaves|=1<<slot;
             if(extra){piercedGuards|=1<<slot;gain++;}
             if(gain==0||routes==63)return;
-            proofs+=gain;
-            if(!seal)Notice((extra?"수호자 관통  ":"")+ProofCount+(ReadyToLearn?"   I  3  별길 개방":""),1.6f);
+            GainProofs(gain,seal?"봉인 해제":extra?"수호자 관통":inside?"숨은 길":"세 별 연결");
         }
         int activeRoutes,ascended;
         public bool RouteActive(Gift sign)=>(activeRoutes&(1<<(int)sign))!=0;
@@ -98,13 +120,15 @@ namespace Nightfall
             System.Array.Clear(restored,0,restored.Length);
             System.Array.Clear(primary,0,primary.Length);
             activeRoutes=ascended=shieldLights=swordCharge=0;
-            patterns=proofs=provedWaves=piercedGuards=0;crossedGuardian=false;
+            proofs=provedWaves=piercedGuards=0;crossedGuardian=false;
+            pendingPatterns.Clear();unlockShows.Clear();
+            proofPulse=unlockTime=0;proofMessage=null;
             packTab=2;packIndex=0;
         }
         void LearnRoute(int g)
         {
             if(RouteAvailable((Gift)g))return;
-            patterns&=~(1<<g);
+            pendingPatterns.Remove(g);
             routes|=1<<g;
             if(ActiveCount<RouteLimit)activeRoutes|=1<<g;
             primary[g]=BrightestMissing(g);

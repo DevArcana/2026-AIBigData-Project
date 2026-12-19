@@ -126,9 +126,12 @@ namespace Nightfall
         }
         void Hint(string message,float alpha=1)
         {
-            if(alpha<=0)return;
-            Veil(240,252,26+message.Length*8,27,.74f*alpha);
-            Label(message,240,252,Tint(Text,alpha),.56f);
+            if(alpha<=0||string.IsNullOrEmpty(message)||UnlockAtFoot)return;
+            float width=0;
+            foreach(char c in message)width+=Advance(c);
+            float scale=Mathf.Min(.56f,270/width);
+            Veil(211,252,20+width*scale,27,.74f*alpha);
+            Label(message,211,252,Tint(Text,alpha),scale);
         }
         void Hud()
         {
@@ -229,7 +232,7 @@ namespace Nightfall
             MeteorView();KeeperView();DrawFX(true);DrawNumbers();
             if(ShowingTargets)FinishMarkers();
             recoil=Vector2.zero;drawWorld=false;
-            if(page==Phase.Action){FocusBorder();Hud();DamageCounter();}
+            if(page==Phase.Action){FocusBorder();Hud();DamageCounter();UnlockBanner();}
             if(crossing>0)Rect(0,0,480,270,Tint(Ink,.71f*crossing/.29f));
         }
     }

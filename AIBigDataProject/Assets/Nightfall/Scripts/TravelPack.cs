@@ -50,9 +50,7 @@ namespace Nightfall
             }
             if(c.number>=1&&c.number<=3){
                 ChangeTab(c.number-1);
-                // The HUD advertises I → 3. Take the player straight to an unspent pattern.
-                if(packTab==2&&patterns!=0&&!HasPattern(packIndex))
-                    for(int i=0;i<names.Length;i++)if(HasPattern(i)){packIndex=i;break;}
+                if(packTab==2&&NextPattern>=0)packIndex=NextPattern;
                 return;
             }
             if(c.select!=0){ChangeTab((packTab+c.select+3)%3);return;}
@@ -75,7 +73,7 @@ namespace Nightfall
             if(packTab!=2)return;
             bool press=c.interact&&!c.enter||c.attack&&c.pointerValid&&new Rect(349,72,108,25).Contains(c.pointer);
             if(HasPattern(packIndex)){
-                if(press)UnlockPattern(packIndex);
+                if(press)PrioritizePattern(packIndex);
                 return;
             }
             if(!RouteAvailable((Gift)packIndex))return;
@@ -137,7 +135,7 @@ namespace Nightfall
             Spark(24,19,.95f,Gold);
             Label("별지기의 가방",38,19,Text,.89f,false);
             Label("별가루 "+stardust,188,20,Gold,.55f);
-            Label("증표 "+proofs,268,20,ReadyToLearn?Gold:Sky,.55f);
+            Label(ProofCount,268,20,proofs>=PatternCost?Gold:Sky,.55f);
             Label("활성 "+ActiveCount+"/3",345,20,Teal,.55f);
             Label("별 "+starCount+"/18",425,20,Gold,.55f);
             for(int i=0;i<3;i++){
@@ -167,7 +165,7 @@ namespace Nightfall
                         SignIcon(i,36,y,.37f,hue);
                         Label(names[i],50,y,owned?Text:Sky,.59f,false);
                         Label(on?"활성":owned?"보관":HasPattern(i)?"도안":"잠김",123,y,on?Teal:HasPattern(i)?Gold:Sky,.5f);
-                        if(HasPattern(i))Label(proofs>=PatternCost?"개방":proofs+"/4",155,y,ReadyToLearn?Gold:Sky,.5f);
+                        if(HasPattern(i))Label(i==NextPattern?proofs+"/"+PatternCost:(pendingPatterns.IndexOf(i)+1)+"순위",155,y,i==NextPattern?Gold:Sky,.5f);
                         if(owned)Label(RestoredCount(i)+"/3",155,y,restored[i]==7?Gold:hue,.51f);
                     }else{
                         int id=GearId(packTab,i);
@@ -241,7 +239,7 @@ namespace Nightfall
             }else{
                 string tip=(Loot)id switch{
                     Loot.Telescope=>"전투 중 세 별을 잇는 즉시 복원 완료",
-                    Loot.Compass=>(routes|patterns)==63?"모든 도안을 모았습니다":"13 최후의 파수대 상자에서 도안 선택",
+            Loot.Compass=>AllPatternsKnown?"모든 도안을 모았습니다":"13 최후의 파수대 상자에서 도안 선택",
                     Loot.Heart=>"다음 회복까지  "+(2-pathPairs%2)+"회",
                     Loot.Song or Loot.Prism or Loot.Eclipse=>relayTime>0?"연계 가능   "+names[previousSign]+"  "+Mathf.CeilToInt(relayTime)+"초":"별길을 완성하면 7초간 연계 가능",
                     Loot.Crown=>"보호막   "+wards+"/3",
@@ -259,12 +257,12 @@ namespace Nightfall
             Label(names[g],198,85,hue,.79f,false);
             bool on=RouteActive(sign);
             string state=!known?"미획득":LoadoutLocked?"연결 중":on?ActiveCount==1?"최소 1개 유지":"E   해제":ActiveCount==3?"E   교체":"E   활성화";
-            if(HasPattern(g))state=LoadoutLocked?"연결 중":ReadyToLearn?"E  개방   -4":ProofCount;
+            if(HasPattern(g))state=NextPattern==g?"다음 해금  "+proofs+"/"+PatternCost:"E   우선 지정";
             Rect(349,74,108,21,PackSelect);
             Label(state,403,85,known?Teal:HasPattern(g)?Gold:Sky,.56f);
             if(Ascended(g))Label("각성",314,85,Gold,.55f);
             Label("우클릭  "+skills[g]+"  /  "+skillTips[g],198,104,known?Text:Sky,.59f,false);
-            Label(blessed?"축복   "+talents[g]+(sign==equipped?"   /   F "+arts[g]:""):known?"별길 전용   /   지속 효과 없음":HasPattern(g)?"도안 보유   /   증표 4개로 개방":"별길을 얻으면 첫 별이 켜집니다",198,119,blessed?Gold:Sky,.52f,false);
+            Label(blessed?"축복   "+talents[g]+(sign==equipped?"   /   F "+arts[g]:""):known?"별길 전용   /   지속 효과 없음":HasPattern(g)?"도안 보유   /   증표 4개로 자동 해금":"별길을 얻으면 첫 별이 켜집니다",198,119,blessed?Gold:Sky,.52f,false);
             float scale=.63f;
             for(int i=0;i<3;i++)scale=Mathf.Min(scale,35f/Mathf.Max(1,Mathf.Abs(chart[g,i].offset.x)));
             for(int i=1;i<3;i++){
@@ -290,8 +288,9 @@ namespace Nightfall
             }
             Thread(324,190,235,PackEdge);
             if(HasPattern(g)){
-                Label(ReadyToLearn?(ActiveCount==RouteLimit?"개방 시 보관   /   이후 E로 교체":"개방하면 바로 활성화됩니다"):"전투 중 세 별 연결   /   웨이브당 증표 1개",324,202,Gold,.54f);
-                Label("숨은 길에서도 획득   /   수호자 관통 시 추가",324,219,Teal,.5f);
+                Label(NextPattern==g?"증표 "+ProofsLeft+"개 더 모으면 자동 해금   /   "+(ActiveCount==RouteLimit?"가방 보관":"바로 활성화"):
+                    "해금 대기 "+(pendingPatterns.IndexOf(g)+1)+"순위   /   E로 첫 순서로 변경",324,202,Gold,.54f);
+                Label("웨이브마다 첫 연결 +1    /    수호자 관통 +1",324,219,Teal,.5f);
                 return;
             }
             if(full){

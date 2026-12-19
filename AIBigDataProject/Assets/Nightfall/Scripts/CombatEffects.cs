@@ -101,10 +101,7 @@ namespace Nightfall
             }
             Label("M 지도",32,247,Sky,.5f);
             Label(CanInteract?"I 가방":"TAB / I 가방",33,258,Teal,.5f);
-            if(patterns!=0&&!ShowingTargets){
-                Veil(429,253,98,23,.86f);
-                Label(ReadyToLearn?"I  3  별길 개방":ProofCount,429,253,ReadyToLearn?Gold:Sky,.52f);
-            }
+            PatternHud();
             if(noticeTime>0){
                 float a=Mathf.Clamp01(noticeTime*5);
                 Veil(240,42,230,30,.91f*a);
@@ -115,6 +112,92 @@ namespace Nightfall
                 Spark(122,36,.54f,Gold);
                 LitLabel(stardust.ToString(),137,36,Gold,.52f);
             }
+        }
+        float proofPulse,unlockTime;
+        string proofMessage;
+        const float UnlockDuration=2.65f;
+        bool ShowUnlock=>unlockShows.Count>0&&!ShowingTargets&&crossing<=0;
+        bool UnlockAtFoot=>ShowUnlock&&!Boss&&!CanInteract;
+        string ActivationText(int g)=>RouteActive((Gift)g)?"바로 사용   /   "+skills[g]:"가방 보관   /   I  3에서 교체";
+        void StepUnlockHud(float dt)
+        {
+            if(ShowingTargets||crossing>0)return;
+            proofPulse=Mathf.Max(0,proofPulse-dt);
+            if(unlockShows.Count==0)return;
+            if(unlockTime==0)Sound(chime,1.63f);
+            unlockTime+=dt;
+            if(unlockTime<UnlockDuration)return;
+            unlockShows.Dequeue();unlockTime=0;
+        }
+        void PatternHud()
+        {
+            const int left=355,mid=415;
+            bool complete=routes==63;
+            int g=NextPattern;
+            bool others=pendingPatterns.Count>1&&!ShowingTargets;
+            Color hue=g>=0?RouteColor((Gift)g):complete?Teal:Sky;
+            int top=others?218:231;
+            Rect(left,top,120,266-top,Tint(Ink,.89f));
+            Rect(left,top,1,266-top,hue);
+            if(others){
+                string line="대기";
+                for(int i=1;i<pendingPatterns.Count;i++)line+="  "+names[pendingPatterns[i]];
+                Label(line,mid,225,Sky,Mathf.Min(.5f,111f/(line.Length*15)));
+            }
+            if(complete){
+                Spark(368,242,.6f,Gold);
+                Label("별자리 해금  6/6",420,242,Gold,.56f);
+                Label("I   3    별길 교체",mid,256,Teal,.5f);
+                return;
+            }
+            Label(g>=0?names[g]+" 도안":"도안 없음",361,239,hue,.52f,false);
+            Label(ProofCount,449,239,Gold,.52f);
+            for(int i=0;i<PatternCost;i++){
+                int x=361+27*i;
+                Rect(x,246,24,3,i<proofs?Gold:PackEdge);
+                if(i<proofs&&proofPulse>0)Shine(x+12,247,.34f,Tint(Gold,.4f*proofPulse));
+            }
+            string tip=g>=0?ProofsLeft+"개 더 모으면 자동 해금":
+                proofs>=PatternCost?"도안 획득 시 즉시 해금":"상자와 계승에서 도안 획득";
+            if(proofPulse>0)tip=proofMessage;
+            else if(InWave&&!spawning&&!Boss&&!inside&&proofs<PatternCost)
+                tip=(provedWaves&(1<<WaveSlot))==0?"이번 웨이브 첫 연결 +1":
+                    WaveGuardian>=0&&(piercedGuards&(1<<WaveSlot))==0?"수호자 관통 시 추가 +1":"이번 웨이브 획득 완료";
+            Label(tip,mid,257,proofPulse>0?Gold:Text,.5f);
+            if(proofPulse>0)Spark(469,248,.6f+.21f*Beat,Gold);
+        }
+        void UnlockBanner()
+        {
+            if(!ShowUnlock)return;
+            int g=unlockShows.Peek();
+            Color hue=RouteColor((Gift)g);
+            float a=Mathf.Clamp01(Mathf.Min(unlockTime,UnlockDuration-unlockTime)*6);
+            float y=(UnlockAtFoot?245:76)+(1-a)*5;
+            float draw=Mathf.Clamp01(unlockTime*1.8f);
+            Rect(135,y-17,210,34,Tint(Ink,.94f*a));
+            Rect(240-101*a,y-17,202*a,1,Tint(Gold,a));
+            Rect(240-101*a,y+16,202*a,1,Tint(hue,a));
+            Rect(193,y-11,1,22,Tint(hue,.47f*a));
+            Shine(164,y,.9f,Tint(hue,.5f*a));
+            Vector2 prev=default;
+            for(int i=0;i<3;i++){
+                var point=MapPoint(g,i,164,y,.215f);
+                float t=Mathf.Clamp01(2*draw+1-i);
+                if(i>0){
+                    var end=Vector2.Lerp(prev,point,t);
+                    LinkLine(prev.x,prev.y,end.x,end.y,Tint(hue,a),1);
+                }
+                Icon("07_Star",point.x,point.y,.32f+.26f*t,Tint(Gold,a*(.2f+.8f*t)));
+                Spark(point.x,point.y,.64f*t,Tint(White,a));
+                prev=point;
+            }
+            for(int i=0;i<8;i++){
+                float angle=i*Mathf.PI*.25f+draw*.5f;
+                float d=draw*(i%2==0?28:21);
+                Spark(164+Mathf.Cos(angle)*d,y+Mathf.Sin(angle)*d,.7f,Tint(Gold,a*(1-draw)));
+            }
+            Label(names[g]+"자리 해금",269,y-6,Tint(Gold,a),.68f);
+            Label(ActivationText(g),269,y+7,Tint(Text,a),.52f);
         }
         void ChainMark(float x,float y)
         {

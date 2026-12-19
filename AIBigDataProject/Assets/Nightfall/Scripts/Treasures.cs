@@ -94,7 +94,7 @@ namespace Nightfall
             if(((lootBits|excluded)&(1<<id))!=0||t.sign>=0&&!RouteAvailable((Gift)t.sign))return false;
             if(type==GearType.Item&&t.relic||type==GearType.Relic&&!t.relic)return false;
             if(id==(int)Loot.Song&&(routes&(routes-1))==0)return false;
-            if(id==(int)Loot.Compass&&(stage==1&&cleared>=Encounters||(routes|patterns)==63))return false;
+            if(id==(int)Loot.Compass&&(stage==1&&cleared>=Encounters||AllPatternsKnown))return false;
             if(id==(int)Loot.Eclipse&&(stash.Count<4||!Own(Loot.Song)&&!Own(Loot.Prism)))return false;
             return true;
         }
