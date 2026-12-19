@@ -17,7 +17,7 @@ namespace Nightfall
         public AudioClip lullaby, roots, jumpTone, hitTone, dashTone, cutTone, chime;
         public Transform canvasRoot;
 
-        public enum Phase { Title, Almanac, Intro, Choose, Action, Mural, Guardian, Truth, Seed, End, Lost, Pause, Map, Reward, Pack, Lobby }
+        public enum Phase { Title, Almanac, Intro, Choose, Action, Mural, Guardian, Truth, Seed, End, Lost, Pause, Map, Reward, Pack, Lobby, Inherit, Descent, Rest }
         public enum Gift { Orion, Pegasus, Andromeda, Leo, Cygnus, Draco }
         [Serializable] public struct Night { public string date; public float age; }
         public struct Command
@@ -39,7 +39,13 @@ namespace Nightfall
         Night Current => nights[day];
         static readonly string[] names={"오리온","페가수스","안드로메다","사자","백조","용"};
         static readonly string[] icons={"Orion","Pegasus","Andromeda","Leo","Cygnus","Draco"};
-        static readonly string[] zones={"별 없는 숲","무너진 회랑","수호자의 제단"};
+        static readonly string[][] descent={
+            new[]{"별지기","바람이 멎었어. 샘 아래 길이 보여.","가장 깊은 뿌리에 별이 하나 남아 있어."}
+        };
+        static readonly string[][] rest={
+            new[]{"숲의 파수병","이 너머에 우리 왕이 잠들어 있다.","그분의 뿔에는 마지막 밤이 걸려 있지."},
+            new[]{"별지기","이 빛을 데려가면 숲은 어떻게 될까.","잠깐만 쉬어 가자.   /   생명 회복"}
+        };
         static readonly string[] talents={"검격 세 번마다 화살","추가 점프와 대시 한 번 더","대시로 적을 묶는다"};
         static readonly string[] powers={"빛의 화살 5발","상승 기류와 활공","별빛 사슬과 구속"};
         static readonly string[][] intro={
@@ -67,7 +73,10 @@ namespace Nightfall
             new[]{"오랜 시간이 흐른 뒤","별이 열리는 나무 아래 사슴이 잠들고","가지 끝엔 금빛 머리핀이 흔들린다."},
             new[]{"별이 잠든 곳","별은 사라지지 않았다.","다만, 잠들 곳을 찾았을 뿐이다."}
         };
-        string[][] Story => page==Phase.Intro?intro:page==Phase.Mural?mural:page==Phase.Guardian?guardian:page==Phase.Truth?truth:ending;
+        string[][] Story => page switch{
+            Phase.Intro=>intro,Phase.Mural=>mural,Phase.Guardian=>guardian,Phase.Truth=>truth,
+            Phase.Rest=>rest,Phase.Descent=>descent,_=>ending
+        };
         public static int Band(float age) => age<10?0:age<20?1:2;
         public bool Has(Gift g) => first==g || (stage>=1 && second==g);
 
@@ -100,7 +109,7 @@ namespace Nightfall
                 nights.Add(new Night{date=cols[0],age=age});
             }
             if(nights.Count!=31)throw new FormatException("Expected 31 lunar ages");
-            ReadStars();
+            ReadStars();PrepareOutlines();
             var today=DateTime.Now;
             day=today.Year==2026&&today.Month==12?today.Day-1:13;
             Set(Phase.Title); RenderFrame();
@@ -141,15 +150,18 @@ namespace Nightfall
                 equipped=choice==0?candidate:alternate;
                 if(stage==0)first=equipped;else second=equipped;
             }
-            if(stage<2)routes|=1<<(int)equipped;
+            if(stage==0)LearnRoute((int)equipped);
+            else if(stage==1)FindPattern((int)equipped);
             ResetRoom(); Set(Phase.Action);
+            if(stage==1&&!RouteActive(equipped))Notice(names[(int)equipped]+(HasPattern((int)equipped)?" 도안   /   I  3  증표로 개방":"   가방 보관   /   I   3   E  교체"),3);
         }
         void StoryNext(bool skip)
         {
             if(!skip && ++chapter<Story.Length){elapsed=0;return;}
             switch(page){
                 case Phase.Intro: Offer();break;
-                case Phase.Mural: stage=1;Offer();break;
+                case Phase.Descent: stage=1;Offer();break;
+                case Phase.Rest:case Phase.Mural: Set(Phase.Action);break;
                 case Phase.Guardian: stage=2; EnterRoom();break;
                 case Phase.Truth: Set(Phase.Seed);break;
                 case Phase.End: stage=0; Set(Phase.Lobby);break;
@@ -164,7 +176,7 @@ namespace Nightfall
                 c.cast=mouse.rightButton.wasPressedThisFrame;
                 c.aimHeld=mouse.rightButton.isPressed;
                 c.release=mouse.rightButton.wasReleasedThisFrame;
-                if(page==Phase.Action){
+                if(page==Phase.Action||page==Phase.Pack){
                     float wheel=mouse.scroll.ReadValue().y;
                     if(wheel!=0)c.cycleRoute=wheel>0?-1:1;
                 }
@@ -207,7 +219,7 @@ namespace Nightfall
         }
         internal void ProjectPointer(ref Command c)
         {
-            if(c.pointerValid && (page==Phase.Action||page==Phase.Title||page==Phase.Lobby||page==Phase.Reward||page==Phase.Lost)){
+            if(c.pointerValid && (page==Phase.Action||page==Phase.Title||page==Phase.Lobby||page==Phase.Reward||page==Phase.Inherit||page==Phase.Lost||page==Phase.Pack)){
                 var view=gameCamera.pixelRect;
                 c.pointerValid=view.Contains(c.pointer);
                 if(c.pointerValid){
@@ -228,8 +240,13 @@ namespace Nightfall
         {
             clock+=dt;elapsed+=dt;
             if(c.mute){muted=!muted;music.mute=muted;sfx.mute=muted;}
+            // Keep Tab's existing story skip and observatory book navigation.
+            if(c.tab&&(page==Phase.Title||page==Phase.Lost||page==Phase.Choose||page==Phase.Reward))c.enter=true;
             if(page==Phase.Title||page==Phase.Lost){MenuInput(c);return;}
             if(page==Phase.Lobby){
+                if(c.tab&&((panel==Panel.Home&&Nearby()!=Target.None)||panel==Panel.Camp||panel==Panel.Whale)){
+                    c.interact=true;c.tab=false;
+                }
                 if(c.jump&&panel!=Panel.Home)c.enter=true;
                 LobbyTick(dt,c);return;
             }
@@ -249,14 +266,17 @@ namespace Nightfall
                     if(c.number==1||c.number==2){choice=c.number-1;EnterRoom();break;}
                     if(direction!=0)choice=1-choice;
                     if(c.enter)EnterRoom();break;
-                case Phase.Reward:RewardInput(c);break;
-                case Phase.Pack:
-                    if(c.map){OpenMap();break;}
-                    if(c.bag||c.escape||c.enter||c.tab)Set(Phase.Action);
+                case Phase.Reward:
+                    if(c.bag)OpenPack();else RewardInput(c);
                     break;
+                case Phase.Inherit:
+                    if(c.bag)OpenPack();else InheritInput(dt,c);
+                    break;
+                case Phase.Pack:PackInput(c);break;
                 case Phase.Action:
-                    if(c.bag){CancelPendingInputs();Set(Phase.Pack);break;}
-                    if(c.map||c.escape||c.tab){
+                    if(c.bag||c.tab&&!CanInteract){OpenPack();break;}
+                    if(c.tab)c.interact=true;
+                    if(c.map||c.escape){
                         CancelPendingInputs();
                         if(c.map)OpenMap();else Set(Phase.Pause);
                         break;
@@ -265,13 +285,13 @@ namespace Nightfall
                 case Phase.Map:
                     MapInput(dt,c);break;
                 case Phase.Pause:
-                    if(c.bag){Set(Phase.Pack);break;}
+                    if(c.bag){OpenPack();break;}
                     if(c.map){OpenMap();break;}
                     if(c.escape||c.tab||c.enter)Set(Phase.Action);
                     else if(c.quit){stage=0;Set(Phase.Title);}
                     break;
                 case Phase.Seed:
-                    if(c.attack||c.jump){Sound(chime,1.5f);Set(Phase.End);}
+                    if(c.attack||c.jump||c.tab){Sound(chime,1.5f);Set(Phase.End);}
                     break;
                 default:
                     if(c.restart&&page==Phase.End)Retry();

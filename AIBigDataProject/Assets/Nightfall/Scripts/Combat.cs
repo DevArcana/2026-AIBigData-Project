@@ -12,6 +12,8 @@ namespace Nightfall
             public int lastDash=-1, lastCut=-1, max;
             public int dir=-1, hp;
             public bool ranged,follow,locked;
+            public bool elite,noDrops;
+            public int guardian=-1,volley;
             public Vector2 aim;
         }
         sealed class Bolt {public Vector2 pos,velocity;public Foe seek;public float ttl;public bool friendly, lance, arrow;}
@@ -108,7 +110,9 @@ namespace Nightfall
                 if(hurt>0)vx=-facing*94;
                 else if(rush<=0)vx=Mathf.MoveTowards(vx,desired,acceleration*dt);
                 float dx=rush>0?facing*((Boss?238:427)+(Boss?222:333)*rush/DashLength):vx;
-                hero.x=BoundX(hero.x+dx*dt);
+                float nextX=BoundX(hero.x+dx*dt);
+                if(hero.y+.1f>=RoadHeight(nextX))hero.x=nextX;
+                else{vx=0;rush=0;}
                 float old=hero.y;
                 if(rush<=0){
                     if(!c.held&&windLock<=0&&vy>165)vy=Mathf.MoveTowards(vy,165,3500*dt);
@@ -116,7 +120,7 @@ namespace Nightfall
                     vy=Mathf.Max(-383,vy-gravity*dt);if(glide>0&&c.held)vy=Mathf.Max(vy,-53);hero.y+=vy*dt;
                     if(hero.y>301){hero.y=301;vy=0;}
                 }
-                float floor=0;
+                float floor=RoadHeight(hero.x);
                 foreach(var p in ledges)
                     if(passThrough<=0&&Mathf.Abs(hero.x-p.x)<=42 && old>=p.y-.1f)floor=Mathf.Max(floor,p.y);
                 bool contact=hero.y<=floor && vy<=0;
@@ -186,15 +190,22 @@ namespace Nightfall
             if(f==null){
                 if(core<=0)return;
                 RecordHit(V(bossX,86),appliedDamage);
+                bool wasFurious=Furious;
                 bossLife-=appliedDamage;bossFlash=.104f;
+                // A brief window to finish the combo or extend the opening with a route.
+                if(!wasFurious&&Furious&&bossLife>0){
+                    core=Mathf.Min(core,.72f);
+                    Flash(V(bossX,74),Rose,2.4f);
+                    Notice("왕사슴 격노   /   별핵이 닫힙니다",1.16f);
+                }
                 Flash(V(bossX,Mathf.Clamp(hero.y+18,22,67)),Gold,1.14f);
-                if(bossLife==0){Set(Phase.Truth);Sound(chime,1.5f);}
+                if(bossLife==0){BeginInheritance((int)route);Sound(chime,1.5f);}
             }else{
                 RecordHit(V(f.x,Rise(f)+66),appliedDamage);
                 f.hp-=appliedDamage;f.flash=.096f;
                 Flash(V(f.x,Rise(f)+19),f.hp<=0?Gold:Teal,f.hp<=0?1.4f:.88f);
                 if(f.charge<=0&&f.wind<=0)f.x=Mathf.Clamp(f.x+Sign(f.x-hero.x)*3,20,Width-20);
-                if(f.hp<=0){foes.Remove(f);defeated++;flow=1.17f;}
+                if(f.hp<=0&&foes.Remove(f)){DropFor(f);defeated++;flow=1.17f;}
             }
             Sound(hitTone,1.25f);
         }
@@ -217,6 +228,7 @@ namespace Nightfall
                 hit=true;
             }
             if(hit){
+                if(StarlitDamage>0)swordCharge=0;
                 if(combo==2)GainStarlight();
                 chartWait=aerial?0:Mathf.Max(0,chartWait-1);
                 freeze=combo==2?.036f:.019f;shake=combo==2?1.15f:.54f;}
@@ -235,7 +247,7 @@ namespace Nightfall
             if(health<=0)Set(Phase.Lost);
         }
         static float Rise(Foe f)=>f.y+(f.rise<=0?0:Mathf.Sin(f.rise/.85f*Mathf.PI)*41);
-        float WindTime(Foe f)=>f.ranged?(f.follow?.34f:.54f):stage==0?.43f:.36f;
+        float WindTime(Foe f)=>f.guardian>=0?(f.follow?.34f:.66f):f.ranged?(f.follow?.34f:.54f):stage==0?.43f:.36f;
         float Reach=>stage==0?158:185;
         float RunSpeed=>stage==0?351:400;
         void Patrol(float dt)
@@ -256,11 +268,12 @@ namespace Nightfall
                 }
                 if(f.bind>0)continue;
                 if(f.charge>0){
-                    f.x=Mathf.Clamp(f.x+f.dir*RunSpeed*dt,18,Width-18);
+                    f.x=BoundX(f.x+f.dir*ChargeSpeed(f)*dt,9);
                     f.charge-=dt;
                     if(Mathf.Abs(hero.x-f.x)<21&&hero.y<29)Damage(f.dir);
-                    if(f.charge<=0 || f.x<=18 || f.x>=Width-18){
+                    if(f.charge<=0 || BoundX(f.x+f.dir,9)==f.x){
                         f.charge=0;f.rest=stage==0?.68f:.47f;
+                        GuardianLanding(f);
                         Dust(V(f.x,0),Pink,.74f);
                     }
                 }else if(f.wind>0){
@@ -273,12 +286,9 @@ namespace Nightfall
                     }
                     if(f.wind<=0){
                         if(f.ranged){
-                            bolts.Add(new Bolt{pos=V(f.x,22+Rise(f)),velocity=f.aim*211,ttl=2.3f});
-                            f.follow=!f.follow;
-                            if(f.follow){f.wind=WindTime(f);f.locked=false;}
-                            else f.rest=1.48f;
+                            FireVolley(f);
                         }else{
-                            f.charge=Reach/RunSpeed;
+                            f.charge=ChargeReach(f)/ChargeSpeed(f);
                             Dust(V(f.x,0),Pink,1);Flash(V(f.x+f.dir*12,18),Pink,.75f);
                         }
                         Sound(dashTone,f.ranged?1.1f:.8f);
@@ -286,7 +296,7 @@ namespace Nightfall
                 }else if(f.rest>0)f.rest-=dt;
                 else{
                     f.dir=(int)Sign(gap);
-                    if(f.ranged||Mathf.Abs(gap)<(stage==0?147:164)){
+                    if(f.ranged||Mathf.Abs(gap)<ChargeReach(f)-12){
                         f.wind=WindTime(f);f.aim=(hero+V(0,14)-V(f.x,22+Rise(f))).normalized;f.locked=false;
                     }else f.x+=f.dir*dt*(stage==0?74:98);
                 }
@@ -327,7 +337,7 @@ namespace Nightfall
             }
         }
         float CoreLength=>3.14f+(Has(Gift.Pegasus)?.34f:0)+(Has(Gift.Andromeda)?.34f:0);
-        int SwordPower=>(Rule==SkyRule.Full&&combo==2?2:1)+(aerial&&Own(Loot.Gale)?1:0)+
+        int SwordPower=>StarlitDamage+(Rule==SkyRule.Full&&combo==2?2:1)+(aerial&&Own(Loot.Gale)?1:0)+
             (!aerial&&combo==2&&Own(Loot.Blade)?2:0);
         bool Furious=>bossLife*2<=MaxLife;
         float WaveTime=>WaveCount==2?1.83f:1.41f;

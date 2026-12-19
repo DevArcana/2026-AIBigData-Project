@@ -30,7 +30,7 @@ namespace Nightfall
                 if(f.wind>0)Shine(x,y+2,.39f+wind*.37f,Tint(Rose,.68f));
                 return;
             }
-            float size=f.ranged?.64f:.61f;
+            float size=f.guardian>=0?.89f:f.elite?.74f:f.ranged?.64f:.61f;
             int pose=f.charge>0?2:f.wind>0?(f.ranged?3:1):f.flash>0?3:0;
             if(f.charge>0)ChargeView(x,1,f.dir,stags[pose],y,size);
             float stretch=f.wind>0?1-.08f*wind:1+.026f*Mathf.Sin(runTime*4+x*.021f);

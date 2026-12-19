@@ -21,7 +21,8 @@ namespace Nightfall
         {
             if(cover==CoverPanel.Options){x=240;y=102+i*26;w=196;}
             else if(cover==CoverPanel.Exit){x=188+104*i;y=161;w=96;}
-            else{x=240+(i-1)*106;y=page==Phase.Lost?223:218;w=97;}
+            else if(page==Phase.Lost){x=240+(i-1)*106;y=223;w=97;}
+            else{x=240;y=156+30*i;w=132;}
         }
         int MenuCount=>cover==CoverPanel.Options?5:cover==CoverPanel.Exit?2:3;
         void MenuInput(Command c)
@@ -138,8 +139,8 @@ namespace Nightfall
                 }
                 Thread(240,111,166,Gold);
                 LitLabel("W H E R E    S T A R S    S L E E P",240,122,Text,.48f);
-                Veil(240,238,480,83,.77f);
-                LitLabel("A D   선택      SPACE   결정",240,245,Text,.5f);
+                Veil(240,243,390,49,.81f);
+                LitLabel("W S   선택      SPACE / TAB   결정",240,246,Text,.52f);
             }else{
                 bool settings=cover==CoverPanel.Options;
                 Rect(0,0,480,270,Tint(Ink,.6f));
@@ -170,8 +171,8 @@ namespace Nightfall
             Draw(title,241,32,Ink,2,2);
             Draw(title,240,31,Text,2,2);
             Thread(240,50,201,Gold);
-            string place=inside?(stage==0?"고래의 샘":"달빛 금고"):zones[stage];
-            LitLabel(NightDate(day)+"    /    "+place+(Boss?"":"    "+cleared+" / 3 구역 정화"),240,64,Gold,.6f);
+            string place=inside?(stage==0?"고래의 샘":"달빛 금고"):AreaTitle(Here);
+            LitLabel(NightDate(day)+"    /    "+place+(Boss?"":"    "+cleared+" / "+Encounters+" 구역 정화"),240,64,Gold,.57f);
             Rect(95,80,290,121,Tint(Ink,.86f));
             Thread(240,80,290,PanelEdge);Thread(240,201,290,PanelEdge);
             for(int j=0;j<2;j++)Rect(192+96*j,90,1,65,Tint(Sky,.2f));
@@ -191,7 +192,7 @@ namespace Nightfall
                 Label(names[i],x,192,Text,.44f);
             }
             DrawMenu();
-            LitLabel("SPACE  선택     R  다른 밤     C  달력     ESC  관측소",240,249,Sky,.5f);
+            LitLabel("SPACE / TAB  선택     R  다른 밤     C  달력     ESC  관측소",240,249,Sky,.5f);
             Rect(0,0,480,270,Tint(Ink,Mathf.Clamp01(1-(elapsed-.42f)*4)));
         }
         void DrawStat(float x,float y,string caption,string value)

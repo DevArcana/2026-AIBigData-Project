@@ -129,6 +129,7 @@ namespace Nightfall
         void ObservatoryLobby()
         {
             hotspots.Clear();
+            if(panel==Panel.Route){JourneyMap(true);return;}
             LobbySky();LobbyTerrace();
             if(panel==Panel.Home){LobbyTools();return;}
             if(panel==Panel.Coordinates){

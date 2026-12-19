@@ -43,8 +43,9 @@ namespace Nightfall
             CancelPendingInputs();
             ClearGuides();freeWait=linkTime=relayTime=0;previousSign=-1;coreFire=0;
             energy=cutId=chainCount=0;lastEvade=-1;
-            route=equipped;coreMarked=coreExtended=coreRoute=false;
-            routeEffect=0;
+            route=RouteActive(equipped)||activeRoutes==0?equipped:ActiveAt(0);
+            coreMarked=coreExtended=coreRoute=false;
+            routeEffect=skyAfterglow=0;
             chartWait=noticeTime=flight=finisherTime=0;
             chartCenter=Vector2.zero;
             for(int i=0;i<3;i++)points[i]=Vector2.zero;
@@ -64,7 +65,7 @@ namespace Nightfall
         }
         void RelocateChart()
         {
-            finisherTime=routeEffect=0;ForgetTrail();
+            finisherTime=routeEffect=skyAfterglow=0;ForgetTrail();
         }
         Vector2 AimAt(Command c)
         {
@@ -91,10 +92,14 @@ namespace Nightfall
             }
             AimWeave(c,aim,ref dt);
         }
+        bool restoringCut;
         void StartCut(int index)
         {
             if(lit[index]||index>=released||Sealed&&index!=stars)return;
             target=index;approach=hero;flight=0;cutId++;
+            if(index==0)crossedGuardian=false;
+            // A finishing dash can itself kill the last enemy before landing.
+            restoringCut=index==2&&!Sealed&&(Boss||foes.Count>0);
             if(Mathf.Abs(points[index].x-hero.x)>1)facing=(int)Sign(points[index].x-hero.x);
             grounded=false;applied=true;aerial=true;
             slash=attackQueue=grace=vy=vx=0;
@@ -105,11 +110,13 @@ namespace Nightfall
             Vector2 end=points[target]-V(0,16);
             flight=Mathf.Min(1,flight+dt/Mathf.Clamp((end-approach).magnitude/1220,.054f,.156f));
             hero=Vector2.Lerp(approach,end,flight*(1.45f-.45f*flight));
+            hero.y=Mathf.Max(hero.y,RoadHeight(hero.x));
             if(!Boss){
                 for(int i=foes.Count-1;i>=0;i--){
                     var f=foes[i];
                     if(f.lastCut==cutId||Mathf.Abs(hero.x-f.x)>25||Mathf.Abs(hero.y-Rise(f))>29)continue;
                     f.lastCut=cutId;
+                    if(f.guardian>=0)crossedGuardian=true;
                     if(Has(Gift.Andromeda))f.bind=Mathf.Max(.8f,f.bind);
                     Wound(f,stars==2?3:stars==0&&Own(Loot.Sheath)?3:2);
                 }
@@ -127,32 +134,46 @@ namespace Nightfall
         void CompleteRoute(int s)
         {
             burst=points[s];freeze=.039f;pulse=.65f;
-            completedFigures++;
+            completedFigures++;RevealFigure(burst);
             if(Sealed){
                 core=CoreLength;chargeTime=wave=tell=rain=0;bossFlash=.25f;
                 Notice("별핵 노출   /   F  "+arts[(int)equipped]);
+                ProveRoute(true);
             }else{
                 bool gold=goldGuide==(int)route;
                 bool relay=relayTime>0&&previousSign>=0;
                 bool mixed=relay&&previousSign!=(int)route;
                 FinishBenefits(gold,mixed,relay&&!mixed);
                 previousSign=(int)route;relayTime=RelayWindow;
-                if(Boss)return;
+                int g=(int)route;
+                bool collected=false;
+                float reduction=0;
+                if(restoringCut){
+                    collected=CollectStars(g);
+                    reduction=StarBenefit(g);
+                    if(Ascended(g))Fire(hero+V(0,18),2);
+                }
+                if(Boss){
+                    if(collected)Notice(names[g]+"   별 복원   "+RestoredCount(g)+"/3");
+                    return;
+                }
                 paths++;flow=1.69f;immune=Mathf.Max(.31f,immune);
-                if(!inside&&cleared==3)exitOpen=true;
+                if(!inside&&cleared==Encounters)exitOpen=true;
                 chartCenter=(points[0]+points[1]+points[2])/3;
                 RememberChart();
                 float wait=gold?GoldCooldown:ChartCooldown;
                 if(mixed&&Own(Loot.Song))wait-=1;
-                chartWait=wait*(Own(Loot.Charm)?.7f:1);
+                chartWait=Mathf.Max(.14f,(wait-reduction)*(Own(Loot.Charm)?.7f:1));
                 string effect=mixed&&gold&&Own(Loot.Eclipse)?"일식 폭발":mixed&&Own(Loot.Song)?"노래  -1초":
                     relay&&!mixed&&Own(Loot.Prism)?"프리즘 추가타":gold?"금빛 완성":"완성";
-                Notice(names[(int)route]+"  "+effect+(energy==3?"     F  "+arts[(int)equipped]:""),.86f);
+                if(collected)effect=restored[g]==7?"복원 3/3   I 가방":"별 복원  "+RestoredCount(g)+"/3";
+                Notice(names[g]+"  "+effect+(energy==3?"     F  "+arts[(int)equipped]:""),collected?1.4f:.86f);
+                ProveRoute(false);
             }
         }
         void StepSkyCombat(float dt)
         {
-            noticeTime-=dt;finisherTime-=dt;routeEffect-=dt;freeWait-=dt;relayTime-=dt;
+            noticeTime-=dt;finisherTime-=dt;routeEffect-=dt;skyAfterglow-=dt;freeWait-=dt;relayTime-=dt;
             if(Middle&&!aiming&&(linkTime-=dt)<=0)ForgetTrail();
             chartWait=Mathf.Max(0,chartWait-dt);
             if(specialQueue<=0)return;

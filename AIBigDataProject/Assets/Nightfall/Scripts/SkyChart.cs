@@ -15,8 +15,8 @@ namespace Nightfall
         }
         public struct StarRecord
         {
-            public string name, hr;
-            public float ra, dec;
+            public string name, hr, spectral;
+            public float ra, dec, magnitude;
             public Vector2 offset;
         }
         public readonly StarRecord[,] chart=new StarRecord[6,3];
@@ -38,7 +38,7 @@ namespace Nightfall
                 return age<18?SkyRule.Full:SkyRule.Echo;
             }
         }
-        public int MaxLife=>Rule==SkyRule.Full?22:18;
+        public int MaxLife=>Rule==SkyRule.Full?44:36;
         float LinkRange=>Rule==SkyRule.Link?67:49;
         float DashPeriod=>(Boss?(Rule==SkyRule.Wind?.49f:.68f):(Rule==SkyRule.Wind?.34f:.47f))*(Own(Loot.Boots)?.75f:1);
         int WaveCount=>Furious||Rule==SkyRule.Echo?2:1;
@@ -79,10 +79,13 @@ namespace Nightfall
                 float mean=0;
                 for(int i=0;i<3;i++){
                     var a=rows[g*3+i+1].Trim().Split(',');
-                    if(a.Length!=6 || a[0]!=icons[g] || int.Parse(a[1],Inv)!=i+1)throw new FormatException("Star group "+g);
+                    if(a.Length!=8 || a[0]!=icons[g] || int.Parse(a[1],Inv)!=i+1)throw new FormatException("Star group "+g);
                     float ra=float.Parse(a[4],Inv),dec=float.Parse(a[5],Inv);
                     if(!(ra>=0&&ra<360&&dec>=-90&&dec<=90))throw new FormatException("Invalid position "+a[2]);
-                    chart[g,i]=new StarRecord{name=a[2].ToUpperInvariant(),hr=a[3],ra=ra,dec=dec};
+                    if(!float.TryParse(a[6],NumberStyles.Float,Inv,out float mag) || !(mag>=-2 && mag<=10) ||
+                       a[7].Length==0 || "OBAFGKM".IndexOf(a[7][0])<0)throw new FormatException("Star light "+a[3]);
+                    chart[g,i]=new StarRecord{name=a[2].ToUpperInvariant(),hr=a[3],ra=ra,dec=dec,
+                        magnitude=mag,spectral=a[7]};
                     mean+=dec/3;
                 }
                 // Local equirectangular projection. East left, north up, same pixels/degree on both axes.

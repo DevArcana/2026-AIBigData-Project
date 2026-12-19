@@ -10,12 +10,12 @@ namespace Nightfall
             float t=scroll/(Width-480);
             Icon(grove?"Sky0":"Sky1",240,135);
             Icon(grove?"Sky1":"Sky0",240,135,1,Tint(White,t*t*.78f));
-            float moon=363-scroll*.095f;
+            float moon=363-scroll*.035f;
             float moonY=54+lift*.044f;
             Shine(moon,moonY,2.1f,Tint(Gold,.26f));
             if(Rule==SkyRule.Full)Icon("MoonCrown",moon,moonY,.74f,Tint(Pink,.73f));
             Icon("Moon"+(Mathf.RoundToInt(Current.age/29.53f*16)%16),moon,moonY,.95f,Rule==SkyRule.Full?Pink:Text);
-            float whale=94+scroll*.097f+Mathf.Sin(runTime*.52f)*12;
+            float whale=94+scroll*.045f+Mathf.Sin(runTime*.52f)*12;
             Icon("02_Whale",whale,60+Mathf.Sin(runTime*.87f)*5,.72f,Tint(White,.71f));
             for(int i=0;i<18;i++){
                 float x=(i*131-scroll*.042f+960)%480;
@@ -27,7 +27,8 @@ namespace Nightfall
             }
             NightBreeze(runTime,scroll,grove);
             // Mid-ground landmarks move more slowly than the platforms and the rooted enemies.
-            for(int i=-1;i<=7;i++){
+            int start=Mathf.FloorToInt(scroll*.714f/354)-1;
+            for(int i=start;i<=start+4;i++){
                 float x=50+i*354-scroll*.714f;
                 if(x< -146||x>626)continue;
                 float y=lift*.65f;
@@ -35,7 +36,7 @@ namespace Nightfall
                     Icon("Belfry",x-68,136+y,.92f,Tint(White,.87f));
                     Shine(x-68,87+y,.94f,Tint(Gold,.38f+.17f*Mathf.Sin(runTime*2+i)));
                 }
-                if((grove && i%3==1)||i==4||(!grove&&i==3)){
+                if((grove&&i%3==1&&Here<5&&cleared<2)||Here==11&&i%3==1){
                     Draw(art["Falls"],x+49,60+y,Tint(White,.69f),1.13f,1.53f);
                     for(int k=0;k<15;k++){
                         float v=x+k*47%91+2,w=13+y+(runTime*(85+k%4*20)+k*102)%194;
@@ -57,22 +58,25 @@ namespace Nightfall
         {
             int left=Mathf.FloorToInt(scroll/160);
             for(int i=left-1;i<=left+4;i++){
-                float x=80+i*160;
-                Icon(stage==0?"Road0":"Road1",x,249);
+                float x=80+i*160,h=RoadHeight(x);
+                if(h>0)Rect(x-80,248-h,160,h+31,Ink);
+                if(h>RoadHeight(x-160))Icon("Chevron",x-68,203-h,.77f,Teal);
+                Icon(stage==0?"Road0":"Road1",x,249-h);
                 if(i%3==0){
-                    Icon("Beacon",x+16,184,.95f);
-                    Shine(x+16,168,1.08f,Tint(Gold,.38f+.14f*Beat));
+                    Icon("Beacon",x+16,184-h,.95f);
+                    Shine(x+16,168-h,1.08f,Tint(Gold,.38f+.14f*Beat));
                 }
-                Sway("Flora",x-40,205,.69f,15,6*Mathf.Sin(runTime*2.64f+i),stage==0?White:Sky,i%2==1);
-                Sway("Flora",x+56,209,.49f,11,5*Mathf.Sin(runTime*2.5f+i+1),stage==0?White:Sky);
+                Sway("Flora",x-40,205-h,.69f,15,6*Mathf.Sin(runTime*2.64f+i),stage==0?White:Sky,i%2==1);
+                Sway("Flora",x+56,209-h,.49f,11,5*Mathf.Sin(runTime*2.5f+i+1),stage==0?White:Sky);
             }
-            foreach(float x in springs)if(Visible(x)){
-                Shine(x,214,1.35f,Tint(Teal,.47f));
-                Icon("Slipstream",x,198-6*Beat,.64f,Tint(Teal,.79f));
+            foreach(float x in springs)if(Visible(x)&&SpringLive(x)){
+                float h=RoadHeight(x);
+                Shine(x,214-h,1.35f,Tint(Teal,.47f));
+                Icon("Slipstream",x,198-h-6*Beat,.64f,Tint(Teal,.79f));
                 for(int k=0;k<10;k++){
                     float t=(runTime*(.7f+.13f*(k%5))+k*.38f)%1;
                     float u=x-29+k*13%58;
-                    Rect(u,215-t*102,.75f,8,Tint(Teal,(1-t)*.8f));
+                    Rect(u,215-h-t*102,.75f,8,Tint(Teal,(1-t)*.8f));
                 }
             }
             foreach(var p in ledges)if(Visible(p.x)){
@@ -84,16 +88,24 @@ namespace Nightfall
                 Shine(p.x,y,1,Tint(Pink,.53f));Icon("HeartBud",p.x,y,.79f);
                 Icon("09_Heart",p.x,y-19,.65f);
             }
-            if(inside)return;
+        }
+        void RoadSignals()
+        {
+            RegionLandmarks();
             ArenaView();
             Portal(Door);
-            if(Visible(Door.x)){
-                float y=132-Door.y;
+            if(!InWave&&Door.x-scroll>52&&Door.x-scroll<428){
+                float y=Mathf.Max(64-lift,132-Door.y);
                 Veil(Door.x,y,94,18,.78f);
                 Label("SPACE  숨은 길",Door.x,y,Teal,.55f);
             }
             if(Visible(Gate)){
-                Icon("06_Gate",Gate,183);
+                if(stage==0){
+                    Draw(art["Ripple"],Gate,218,ChainColor,1.65f,.34f);
+                    Draw(art["Ripple"],Gate,215-7*Beat,Teal,1.27f,.25f);
+                    Rect(Gate-30,218,60,52,Ink);
+                    for(int i=0;i<7;i++)Spark(Gate-24+i*8,203+(runTime*18+i*7)%63,.5f,Gold);
+                }else Icon("06_Gate",Gate,183);
                 if(exitOpen){Shine(Gate,191,1.58f,Teal);Icon("Mark",Gate,137-4*Beat,1,Gold);}
             }
         }
@@ -112,19 +124,17 @@ namespace Nightfall
                     Spark(p.x,220-p.y,.98f,White);
                 }
             }
-            if(Middle&&CanFinish&&!(aiming&&freeAim)){
+            if(ShowingTargets){
                 var from=points[stars-1];
                 for(int i=0;i<6;i++){
                     if(!GuideOpen(i))continue;
                     Vector2 p=tips[i];
                     bool chosen=hoverGuide==i;
                     var c=RouteColor((Gift)i);
-                    LinkLine(from.x,220-from.y,p.x,220-p.y,Tint(c,chosen?.89f:.45f),chosen?1.36f:.8f);
-                    Shine(p.x,220-p.y,chosen?1.26f:.76f,Tint(c,chosen?.68f:.36f));
-                    Icon("Diamond",p.x,220-p.y,chosen?1.87f:1.33f,goldGuide==i?Gold:c);
-                    SignIcon(i,p.x,220-p.y,chosen?.47f:.34f,White);
-                    if(goldGuide==i)Spark(p.x+8,211-p.y,.86f,Gold);
-                    if(chosen||manual&&i==(int)route)Icon("Mark",p.x,202-p.y-2*Beat,.65f,Gold);
+                    LinkLine(from.x,220-from.y,p.x,220-p.y,Tint(Ink,.83f),chosen?3.9f:2.9f);
+                    LinkLine(from.x,220-from.y,p.x,220-p.y,chosen?White:Tint(c,.93f),chosen?1.85f:1.13f);
+                    var trail=Vector2.Lerp(from,p,Mathf.Repeat(clock*1.85f,.96f));
+                    Spark(trail.x,220-trail.y,chosen?.79f:.57f,White);
                 }
             }
             if(aiming&&!freeAim&&hoverGuide<0){
@@ -148,30 +158,34 @@ namespace Nightfall
                     Spark(q.x,220-q.y,.41f,White);
                 }
                 if(free){Shine(p.x,220-p.y,1.1f,Teal);Icon("07_Star",p.x,220-p.y,.87f);}
-                if(aiming){
+                if(aiming&&free){
                     float x=Mathf.Clamp(p.x,scroll+54,scroll+426),y=220-p.y;
                     float ty=y+lift<97?y+24:y-30;
                     Veil(x,ty,116,24,.92f);
-                    LitLabel(free?(secondAim?"두 번째 별":"첫 별  발도"):names[hoverGuide]+"  "+skills[hoverGuide],x,ty,free?White:ink,.53f);
+                    LitLabel(secondAim?"두 번째 별":"첫 별  발도",x,ty,White,.53f);
                 }
             }
             if(pulse>0)StarPulse();
         }
         void TravelHud()
         {
-            if(exitOpen && AtGate)Hint("SPACE / E   다음으로   >");
-            else if(exitOpen&&Gate-hero.x<245)Hint("오른쪽 문으로 이동   >");
+            int box=NearbyChest;
+            if(box>=0)Hint("SPACE / TAB / E   "+chestNames[(int)ChestAt(box)]+" 열기");
+            else if(exitOpen && AtGate)Hint(stage==0?"SPACE / TAB / E   마른 샘으로 내려가기":"SPACE / TAB / E   왕사슴에게");
+            else if(!InWave&&cleared>0&&WaitingChest(cleared-1)&&Mathf.Abs(hero.x-ChestX(cleared-1))<260)
+                Hint(Mathf.Abs(hero.x-ChestX(cleared-1))<43?"아래에 보상 상자   /   S + SPACE":hero.x>ChestX(cleared-1)?"<   보상 상자":"보상 상자   >");
+            else if(exitOpen&&Gate-hero.x<245)Hint(stage==0?"마른 샘으로 이동   >":"오른쪽 문으로 이동   >");
             else if(Cooling)Hint("공중 검격 적중 또는 정밀 회피로 별길 즉시 회복");
             else if(aiming&&freeAim&&!secondAim)Hint("놓으면 발도   /   적을 관통하며 이동");
             else if(Middle&&CanFinish)Hint(hoverGuide>=0?"2 / 3    "+names[hoverGuide]+"   /   "+skillTips[hoverGuide]:
                 "2 / 3   빛나는 끝별을 겨누고 우클릭   /   CTRL 새로 시작");
             else if(Middle&&HasPair)Hint("이을 수 있는 별이 없어요   /   우클릭 새로 시작");
             else if(Middle)Hint("1 / 3   원하는 위치에 우클릭으로 두 번째 별 놓기");
-            else if(cleared==3&&!exitOpen)Hint("별 세 개를 이어 문을 여세요");
+            else if(cleared==Encounters&&!exitOpen)Hint("별 세 개를 이어 문을 여세요");
+            else if(Storm&&strikeX>=0)Hint("번개   /   빛나는 바닥에서 벗어나세요");
             else if(InWave)Hint("우클릭 발도   /   세 별을 이어 기술 발동");
             else if(hero.x<255&&runTime<5)Hint("A D 이동   SPACE 점프   좌클릭 검격   SHIFT 대시");
-            else if(stage==0&&hero.x>595&&hero.x<807)Hint("상승 기류를 타고  SHIFT    공중 대시");
-            else if(!inside)Hint("오른쪽으로 이동    /    전투 구역  "+cleared+" / 3");
+            else if(!inside)Hint(TravelHint());
         }
     }
 }

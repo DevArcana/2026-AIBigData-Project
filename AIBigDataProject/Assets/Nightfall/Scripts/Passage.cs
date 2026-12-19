@@ -7,8 +7,8 @@ namespace Nightfall
         public bool inside;
         public int wards;
         public bool shrineTaken;
-        public Vector2 Door=>stage==0?V(780,111):V(854,114);
-        Vector2 Bridge=>stage==0?V(1008,128):V(1063,187);
+        public Vector2 Door=>stage==0?V(1560,117):V(1204,96);
+        Vector2 Bridge=>stage==0?V(1840,163):V(2184,142);
         Vector2 Altar=>V(505,stage==0?81:115);
         readonly List<Foe> roadway=new List<Foe>(),vault=new List<Foe>();
         Vector2[] savedLedges,savedFlowers;
@@ -18,13 +18,19 @@ namespace Nightfall
         Vector2 pullOrigin;
         bool UnderDoor=>!Boss&&!inside&&!InWave&&!Riding&&Mathf.Abs(hero.x-Door.x)<65&&hero.y<Door.y+48;
         bool VaultExit=>inside&&!Riding&&crossing<=0&&(hero.x<=65||hero.x>=Width-65);
-        bool CanInteract=>pull<=0 && (UnderDoor || VaultExit || AtGate&&exitOpen);
+        bool CanInteract=>pull<=0 && (NearbyChest>=0 || UnderDoor || VaultExit || AtGate&&exitOpen);
         bool EnterPassage(float dt,Command c)
         {
             if(pull<=0){
+                if(c.interact&&NearbyChest>=0){
+                    TakeChest(NearbyChest);
+                    return true;
+                }
                 if(c.interact && AtGate && exitOpen){
+                    Gather(0,true);
                     health=Mathf.Min(5,health+1);
-                    Set(stage==0?Phase.Mural:Phase.Guardian);
+                    CancelPendingInputs();
+                    Set(stage==0?Phase.Descent:Phase.Guardian);
                     return true;
                 }
                 if(c.interact && VaultExit){
@@ -56,6 +62,7 @@ namespace Nightfall
         }
         void Transfer(bool enter,bool far=false)
         {
+            Gather(0,true);
             if(enter){
                 roadway.Clear();roadway.AddRange(foes);foes.Clear();
                 savedLedges=ledges;savedSprings=springs;savedFlowers=flowers;
@@ -91,7 +98,7 @@ namespace Nightfall
             if(!shrineTaken && (hero+V(0,17)-Altar).sqrMagnitude<38*38 && (slash>0||rush>0)){
                 shrineTaken=true;wards=Mathf.Min(3,wards+1);wardTime=1.7f;
                 Sound(chime,1.55f);Flash(Altar,Gold,1.61f);
-                OpenReward(false);return;
+                OpenReward(0);return;
             }
             if(!Riding && hero.x>=Width-27)Transfer(false,true);
             else if(!Riding && hero.x<=22)Transfer(false);
@@ -143,10 +150,10 @@ namespace Nightfall
         }
         void VaultHud()
         {
-            if(UnderDoor)Hint("SPACE / E   숨은 길로 들어가기");
+            if(UnderDoor)Hint("SPACE / TAB / E   숨은 길로 들어가기");
             else if(wardTime>0)Hint("달빛 보호막   /   피해 한 번 흡수");
             else if(inside){
-                if(VaultExit)Hint("SPACE / E   돌아가기");
+            if(VaultExit)Hint("SPACE / TAB / E   돌아가기");
                 else if(hero.x<185)Hint("<   돌아가기      금빛 수정을 베세요   >");
                 else if(hero.x>705)Hint("오른쪽 문으로 이동   >");
                 else if(!shrineTaken)Hint("금빛 수정에  "+AttackKey+"  또는  SHIFT");

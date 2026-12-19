@@ -28,8 +28,8 @@ namespace Nightfall
         {
             var pos=hero+V(0,16);
             var dest=pos+Vector2.ClampMagnitude(at-pos,ReachSky);
-            return V(BoundX(Mathf.Clamp(dest.x,scroll+13,scroll+467),3),
-                Mathf.Clamp(dest.y,Mathf.Max(17,lift-16),Mathf.Min(283,lift+166)));
+            float x=BoundX(Mathf.Clamp(dest.x,scroll+13,scroll+467),3);
+            return V(x,Mathf.Clamp(dest.y,Mathf.Max(RoadHeight(x)+17,lift-16),Mathf.Min(283,lift+166)));
         }
 
         // Use the actual two landing points as an oriented baseline. The catalogue
@@ -48,7 +48,7 @@ namespace Nightfall
             float bottom=Mathf.Max(17,lift-5),top=Mathf.Min(283,lift+162);
             tipMin=tipMax=points[1];
             for(int i=0;i<6;i++){
-                if(!RouteAvailable((Gift)i))continue;
+                if(!RouteActive((Gift)i))continue;
                 float best=float.NegativeInfinity;
                 // Prefer catalogue order. The team rules allow cutting stars in
                 // any order, so test the other edges when the usual one won't fit.
@@ -60,7 +60,7 @@ namespace Nightfall
                     float across=(edge.x*tail.y-edge.y*tail.x)/edge.sqrMagnitude;
                     for(int side=1;side>=-1;side-=2){
                         var p=points[1]+along*v+side*across*normal;
-                        if(p.x<left||p.x>right||p.y<bottom||p.y>top)continue;
+                        if(p.x<left||p.x>right||p.y<bottom||p.y>top||p.y<RoadHeight(p.x)+17)continue;
                         float dist=(p-points[1]).sqrMagnitude;
                         if(dist<22*22||dist>ReachSky*ReachSky||(p-points[0]).sqrMagnitude<18*18)continue;
                         float gap=62;

@@ -100,12 +100,12 @@ namespace Nightfall
                 Icon(icons[g],x-42,87,.43f,active?White:Sky);
                 Label((i+1)+"   "+names[g],x+14,87,active?Gold:Sky,.68f);
                 Constellation(g,x,122,.49f,active);
-                Label("별길   "+skills[g],x,155,RouteColor((Gift)g),.57f);
+                Label((stage==0||RouteAvailable((Gift)g)?"별길   ":"도안   ")+skills[g],x,155,RouteColor((Gift)g),.57f);
                 Label("F  "+powers[g],x,174,active?Teal:Sky,.58f);
                 Label(talents[g],x,191,active?Text:Sky,.55f);
             }
-            Label("우클릭으로 두 점을 자유롭게 찍고   >   끝별을 골라 기술 발동",240,224,Text,.54f);
-            Label("1 / 2   바로 선택      A D   이동      SPACE   확정",240,248,Gold,.59f);
+            Label(stage==0?"우클릭으로 두 점을 자유롭게 찍고   >   끝별을 골라 기술 발동":"축복과 F 즉시 적용    /    새 별길은 가방에서 증표 4개로 개방",240,224,Text,.54f);
+            Label("1 / 2   바로 선택      A D   이동      SPACE / TAB   확정",240,248,Gold,.59f);
         }
         void Atmosphere()
         {

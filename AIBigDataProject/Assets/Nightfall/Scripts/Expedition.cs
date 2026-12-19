@@ -9,25 +9,31 @@ namespace Nightfall
         public int waveIndex { get; private set; }
         public bool InWave=>waveIndex!=0;
         float arenaX,spawnDelay;
+        float reviveLeft,reviveAt,marksFade;
+        bool revived;
         bool spawning;
         int waveSize;
         readonly Vector2[] beacons=new Vector2[4];
-        float ArenaCenter(int i)=>stage==0?(i==0?335:i==1?1300:2260):(i==0?365:i==1?1420:2650);
+        float ArenaCenter(int i)=>regions[ArenaRegion(i)].arena;
         float BoundX(float x,float margin=0)=>!InWave?Mathf.Clamp(x,12+margin,Width-12-margin):
             Mathf.Clamp(x,arenaX-HalfArena+margin,arenaX+HalfArena-margin);
         void ResetExpedition()
         {
             cleared=waveIndex=waveSize=0;spawning=false;spawnDelay=0;
+            reviveLeft=marksFade=0;revived=false;
+            ResetFieldRewards();
         }
         void PrepareWave(int waveNo)
         {
             waveIndex=waveNo;spawning=true;spawnDelay=waveNo==1?.56f:.68f;
-            waveSize=2+(cleared==2||stage==1&&waveNo==2?1:0)+(stage==1&&cleared==2&&waveNo==2?1:0);
+            waveSize=cleared==2?(stage==1&&waveNo==2?4:3):2;
+            if(stage==1&&cleared==0&&waveNo==2)waveSize=3;
+            if(WaveGuardian>=0)waveSize=2;
             for(int i=0;i<waveSize;i++){
                 float x=arenaX+((i+.5f)/waveSize-.5f)*343;
                 if(waveNo==1&&waveSize==2)x+=43;
                 if(Mathf.Abs(x-hero.x)<56)x+=x<hero.x?-60:60;
-                bool flying=i==waveSize-1&&(waveNo==2||cleared!=0);
+                bool flying=i==waveSize-1&&(waveNo==2||cleared!=0)&&ArenaRegion(cleared)!=11;
                 beacons[i]=V(BoundX(x,34),flying?71+14*stage:0);
             }
             Sound(chime,.73f);
@@ -35,13 +41,18 @@ namespace Nightfall
         void EncounterTick(float dt)
         {
             if(!InWave){
-                if(cleared>=3||hero.x<ArenaCenter(cleared)-148)return;
+                if(cleared>=Encounters||hero.x<ArenaCenter(cleared)-148)return;
                 arenaX=ArenaCenter(cleared);PrepareWave(1);
                 // Do not let a pre-arena target cross the newly raised barrier.
                 if(Middle&&HasPair)ProjectGuides();
             }
             hero.x=BoundX(hero.x);
             foreach(var f in foes)f.x=BoundX(f.x,9);
+            if(reviveLeft>0&&(reviveLeft-=dt)<=0){
+                Pack(reviveAt,false);
+                var shade=foes[foes.Count-1];shade.noDrops=true;shade.hp=shade.max=3;shade.rest=.62f;
+                Flash(V(reviveAt,28),ChainColor,1.2f);
+            }
             if(spawning){
                 spawnDelay-=dt;
                 if(spawnDelay>0)return;
@@ -49,30 +60,44 @@ namespace Nightfall
                 for(int i=0;i<waveSize;i++){
                     var p=beacons[i];
                     bool ranged=p.y>0 || i==waveSize-1 && (stage==1||cleared>0||waveIndex==2);
-                    Pack(p.x,ranged,p.y);
+                    if(Here==11)ranged=i==0||i==waveSize-1;
+                    if(i==0&&WaveGuardian>=0)SpawnGuardian(p.x,WaveGuardian);
+                    else Pack(p.x,ranged,p.y);
                     var foe=foes[foes.Count-1];
-                    foe.rest=.42f+.13f*i;
-                    foe.hp=foe.max+=cleared+stage+(waveIndex==2?1:0);
+                    foe.rest=Here==11?(ranged?1.02f:.39f):.42f+.13f*i;
+                    if(foe.guardian<0){
+                        foe.elite=i==0&&waveIndex==2&&cleared==0;
+                        foe.hp=foe.max+=cleared+stage+(waveIndex==2?1:0)+(foe.elite?2:0);
+                    }
                     Flash(p+V(0,21),ChainColor,.89f);
                 }
-            }else if(foes.Count==0 && !Riding){
+            }else if(foes.Count==0&&!Riding&&reviveLeft<=0){
                 bolts.Clear();
                 if(waveIndex==1){PrepareWave(2);return;}
+                int legacy=WaveGuardian;
                 cleared++;waveIndex=0;flow=1.6f;
-                exitOpen=cleared==3&&memories.Count>0;
+                if(legacy==(int)Gift.Orion)marksFade=1.68f;
+                exitOpen=cleared==Encounters&&memories.Count>0;
                 chartWait=0;immune=Mathf.Max(immune,.7f);
                 Sound(chime,1.42f);
-                OpenReward(true);
+                LeaveChest(cleared-1);
+                if(legacy>=0)BeginInheritance(legacy);
             }
         }
         void ArenaView()
         {
+            if(reviveLeft>0){
+                Draw(art["Ripple"],reviveAt,218,ChainColor,.87f,.15f);
+                Shine(reviveAt,202,1.45f,Tint(ChainColor,.75f));
+                LitLabel("다시 깨어나는 뿌리",reviveAt,154,ChainColor,.52f);
+                for(int j=0;j<7;j++)Spark(reviveAt-21+7*j,214-(runTime*34+j*11)%40,.54f,ChainColor);
+            }
             if(!InWave){
-                if(cleared<3){
+                if(cleared<Encounters){
                     float x=ArenaCenter(cleared)-148;
                     if(Visible(x)){
                         Shine(x,180,1.32f,Tint(Gold,.45f));Icon("Diamond",x,180-4*Beat,1.38f,Gold);
-                        Veil(x,151,98,23,.94f);LitLabel("전투 구역  "+(cleared+1),x,151,Gold,.52f);
+                        Veil(x,151,98,23,.94f);LitLabel(HasGuardian(ArenaRegion(cleared))?"보스 구역":"전투 구역",x,151,Gold,.52f);
                     }
                 }
                 return;
