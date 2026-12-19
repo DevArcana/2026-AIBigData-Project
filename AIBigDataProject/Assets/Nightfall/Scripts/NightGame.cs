@@ -153,7 +153,7 @@ namespace Nightfall
             if(stage==0)LearnRoute((int)equipped);
             else if(stage==1)FindPattern((int)equipped);
             ResetRoom(); Set(Phase.Action);
-            if(stage==1&&!RouteActive(equipped))Notice(names[(int)equipped]+(HasPattern((int)equipped)?" 도안   /   I  3  증표로 개방":"   가방 보관   /   I   3   E  교체"),3);
+            if(stage==1&&HasPattern((int)equipped))Notice(names[(int)equipped]+" 도안   /   증표 4개로 자동 해금",2);
         }
         void StoryNext(bool skip)
         {
@@ -274,6 +274,7 @@ namespace Nightfall
                     break;
                 case Phase.Pack:PackInput(c);break;
                 case Phase.Action:
+                    StepUnlockHud(dt);
                     if(c.bag||c.tab&&!CanInteract){OpenPack();break;}
                     if(c.tab)c.interact=true;
                     if(c.map||c.escape){

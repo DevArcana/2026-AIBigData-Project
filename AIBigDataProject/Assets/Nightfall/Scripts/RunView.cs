@@ -39,13 +39,14 @@ namespace Nightfall
                 else PocketIcon(id,x,119,.76f);
                 Label(unlockChoice?names[id]+" · "+skills[id]:t.name,x,149,Text,.59f);
                 Label(unlockChoice?skillTips[id]:t.tip,x,171,color,.46f);
-                Label(unlockChoice?"개방 비용   증표 "+PatternCost:g<0?"공통":names[g]+(g==rewardSign?"  추천":""),x,190,g==rewardSign&&!unlockChoice?Gold:Sky,.46f);
+                string requirement=proofs>=PatternCost?"선택 즉시 해금":NextPattern<0?"증표 "+ProofsLeft+"개 더 필요":"해금 대기 "+(pendingPatterns.Count+1)+"순위";
+                Label(unlockChoice?requirement:g<0?"공통":names[g]+(g==rewardSign?"  추천":""),x,190,unlockChoice||g==rewardSign?Gold:Sky,.5f);
             }
             if(fieldReward&&!unlockChoice){
                 Label("I  가방    /    별가루  "+stardust,121,221,Gold,.6f);
                 Rect(260,209,196,24,PackSelect);
                 Label(redrawn?"다시 뽑기 완료":"R  다시 뽑기   /   별가루 "+RedrawCost,358,221,CanRedraw?Teal:Sky,.56f);
-            }else Label(unlockChoice?"전투 중 세 별 연결   /   웨이브마다 증표 1개   /   I  가방에서 개방":"이번 여정에만 적용   ·   I  가방",240,222,Sky,.54f);
+            }else Label(unlockChoice?ProofCount+"   /   웨이브 첫 연결 +1   /   4개로 자동 해금":"이번 여정에만 적용   ·   I  가방",240,222,Sky,.54f);
             Label("A D  이동    SPACE / TAB  선택    숫자 / 클릭  바로 선택",240,248,Gold,.56f);
         }
     }
