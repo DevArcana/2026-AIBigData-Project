@@ -80,7 +80,7 @@ namespace Nightfall
             Flag(547,130,"땅으로",Target.Gate);
             KeyCap(562,"M","여정");
             KeyCap(58,"A","");KeyCap(75,"D","이동");KeyCap(120,"SPACE","점프 / 상호작용",35);
-            KeyCap(240,"SHIFT","대시",34);KeyCap(315,"C","밤 고르기");KeyCap(397,"B","수첩");KeyCap(458,"ENTER","바로 출발",35);
+            KeyCap(240,"SHIFT","대시",34);KeyCap(315,"C","밤 고르기");KeyCap(397,"B","수첩");KeyCap(448,"ENTER","출발",35);KeyCap(515,"T","연습");
             if(toastLeft>0){
                 Veil(240,223,295,26,1);LText(toast,320,297,Honey,.58f);
             }

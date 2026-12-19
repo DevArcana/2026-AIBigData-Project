@@ -38,7 +38,7 @@ namespace Nightfall
                 return age<18?SkyRule.Full:SkyRule.Echo;
             }
         }
-        public int MaxLife=>Rule==SkyRule.Full?44:36;
+        public int MaxLife=>Mathf.CeilToInt((Rule==SkyRule.Full?44:36)*BossMultiplier);
         float LinkRange=>Rule==SkyRule.Link?67:49;
         float DashPeriod=>(Boss?(Rule==SkyRule.Wind?.49f:.68f):(Rule==SkyRule.Wind?.34f:.47f))*(Own(Loot.Boots)?.75f:1);
         int WaveCount=>Furious||Rule==SkyRule.Echo?2:1;

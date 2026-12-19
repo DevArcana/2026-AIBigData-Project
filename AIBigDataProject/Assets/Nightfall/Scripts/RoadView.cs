@@ -61,13 +61,13 @@ namespace Nightfall
                 float x=80+i*160,h=RoadHeight(x);
                 if(h>0)Rect(x-80,248-h,160,h+31,Ink);
                 if(h>RoadHeight(x-160))Icon("Chevron",x-68,203-h,.77f,Teal);
-                Icon(stage==0?"Road0":"Road1",x,249-h);
-                if(i%3==0){
+                if(!training)Icon(stage==0?"Road0":"Road1",x,249-h);
+                if(!training&&i%3==0){
                     Icon("Beacon",x+16,184-h,.95f);
                     Shine(x+16,168-h,1.08f,Tint(Gold,.38f+.14f*Beat));
                 }
-                Sway("Flora",x-40,205-h,.69f,15,6*Mathf.Sin(runTime*2.64f+i),stage==0?White:Sky,i%2==1);
-                Sway("Flora",x+56,209-h,.49f,11,5*Mathf.Sin(runTime*2.5f+i+1),stage==0?White:Sky);
+                if(!training)Sway("Flora",x-40,205-h,.69f,15,6*Mathf.Sin(runTime*2.64f+i),stage==0?White:Sky,i%2==1);
+                if(!training)Sway("Flora",x+56,209-h,.49f,11,5*Mathf.Sin(runTime*2.5f+i+1),stage==0?White:Sky);
             }
             foreach(float x in springs)if(Visible(x)&&SpringLive(x)){
                 float h=RoadHeight(x);

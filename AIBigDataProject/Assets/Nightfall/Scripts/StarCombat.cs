@@ -136,7 +136,8 @@ namespace Nightfall
             burst=points[s];freeze=.039f;pulse=.65f;
             completedFigures++;RevealFigure(burst);
             if(Sealed){
-                core=CoreLength;chargeTime=wave=tell=rain=0;bossFlash=.25f;
+                ResetKeeper();bolts.RemoveAll(b=>!b.friendly);
+                core=CoreLength;bossFlash=.25f;
                 Notice("별핵 노출   /   F  "+arts[(int)equipped]);
                 ProveRoute(true);
             }else{

@@ -37,6 +37,7 @@ namespace Nightfall
         int ArenaRegion(int i)=>encounters[stage,i];
         int RegionAt(float x)
         {
+            if(training)return 0;
             if(Boss)return 15;
             int id=stage==0?1:8;
             int last=id+6;
@@ -106,7 +107,7 @@ namespace Nightfall
             },
             _=>0
         };
-        float RoadHeight(float x)=>inside||Boss?0:GroundStep(stage,Mathf.FloorToInt(x/Slab));
+        float RoadHeight(float x)=>training||inside||Boss?0:GroundStep(stage,Mathf.FloorToInt(x/Slab));
         bool SpringLive(float x)=>inside||stage!=0||x<2720||cleared<Encounters;
         void BuildRegionTerrain()
         {

@@ -8,7 +8,7 @@ namespace Nightfall
         const float VaultWidth=976, Sector=80;
         // Keep the vault and the road on the same horizontal axis, even when
         // the scene has temporarily swapped the road geometry for the vault.
-        float RoadWidth=>Boss?480:stage==0?6720:6880;
+        float RoadWidth=>training?1344:Boss?480:stage==0?6720:6880;
         float AtlasX(float x,bool vault)=>vault?Mathf.Lerp(Door.x,Bridge.x,x/VaultWidth):x;
         readonly bool[] seenRoad=new bool[86],seenVault=new bool[13];
         readonly List<Vector2> memories=new List<Vector2>();

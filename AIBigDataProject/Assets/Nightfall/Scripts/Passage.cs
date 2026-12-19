@@ -18,9 +18,13 @@ namespace Nightfall
         Vector2 pullOrigin;
         bool UnderDoor=>!Boss&&!inside&&!InWave&&!Riding&&Mathf.Abs(hero.x-Door.x)<65&&hero.y<Door.y+48;
         bool VaultExit=>inside&&!Riding&&crossing<=0&&(hero.x<=65||hero.x>=Width-65);
-        bool CanInteract=>pull<=0 && (NearbyChest>=0 || UnderDoor || VaultExit || AtGate&&exitOpen);
+        bool CanInteract=>training?AtTrainingChest:pull<=0 && (NearbyChest>=0 || UnderDoor || VaultExit || AtGate&&exitOpen);
         bool EnterPassage(float dt,Command c)
         {
+            if(training){
+                if(c.interact&&AtTrainingChest){OpenTrainingChest();return true;}
+                return false;
+            }
             if(pull<=0){
                 if(c.interact&&NearbyChest>=0){
                     TakeChest(NearbyChest);
@@ -66,6 +70,7 @@ namespace Nightfall
             if(enter){
                 roadway.Clear();roadway.AddRange(foes);foes.Clear();
                 savedLedges=ledges;savedSprings=springs;savedFlowers=flowers;
+                inside=true; // Vault packs use their own habitats during construction.
                 ledges=stage==0?
                     new[]{V(141,48),V(247,100),V(352,96),V(505,62),V(640,93),V(764,48),V(873,86)}:
                     new[]{V(136,60),V(262,114),V(374,52),V(505,96),V(622,146),V(767,102),V(885,52)};

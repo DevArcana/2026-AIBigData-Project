@@ -28,7 +28,7 @@ namespace Nightfall
         {
             if(foe.noDrops)return;
             if(!inside&&InWave&&Here==8&&!revived){
-                revived=true;reviveAt=foe.x;reviveLeft=1.25f;
+                revivedSkin=foe.skin;revived=true;reviveAt=foe.x;reviveLeft=1.25f;
             }
             Vector2 origin=V(foe.x,Rise(foe)+24);
             pickups.Add(new Pickup{origin=origin,id=DustDrop});
