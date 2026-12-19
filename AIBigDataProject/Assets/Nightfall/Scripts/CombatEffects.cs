@@ -81,8 +81,8 @@ namespace Nightfall
             LitLabel(Cooling?"회복":CanFinish?(manual?"Q":"선택"):Sealed?"봉인":"자유",318,15,CanFinish?Gold:Sky,.49f);
             int slot=0;
             for(int i=0;i<6;i++){
-                if(!RouteAvailable((Gift)i))continue;
-                float x=343+slot++*15;
+                if(!RouteActive((Gift)i))continue;
+                float x=350+slot++*24;
                 bool active=route==(Gift)i&&(!HasTrail||CanFinish);
                 if(active){Shine(x,15,.78f,Tint(hue,.47f));Rect(x-8,24,16,1,hue);}
                 SignIcon(i,x,15,active?.35f:.29f,active?RouteColor((Gift)i):Tint(Sky,HasPair&&!GuideOpen(i)?.26f:.75f));
@@ -93,17 +93,27 @@ namespace Nightfall
             if(!Boss){
                 Rect(354,45,108,2,Blue);
                 Rect(354,45,108*(1-chartWait/ChartCooldown),2,chartWait>0?Sky:hue);
-                Label("M 지도",29,247,Sky,.44f);Label("I 장비",29,258,Teal,.44f);
                 if(relayTime>0&&(Own(Loot.Song)||Own(Loot.Prism)||Own(Loot.Eclipse))){
                     Veil(58,55,112,20,.84f);
                     LitLabel(names[previousSign]+" 연계 "+Mathf.CeilToInt(relayTime)+"초",58,54,RouteColor((Gift)previousSign),.49f);
                     Rect(13,61,89*relayTime/RelayWindow,1.25f,RouteColor((Gift)previousSign));
                 }
             }
+            Label("M 지도",32,247,Sky,.5f);
+            Label(CanInteract?"I 가방":"TAB / I 가방",33,258,Teal,.5f);
+            if(patterns!=0&&!ShowingTargets){
+                Veil(429,253,98,23,.86f);
+                Label(ReadyToLearn?"I  3  별길 개방":ProofCount,429,253,ReadyToLearn?Gold:Sky,.52f);
+            }
             if(noticeTime>0){
                 float a=Mathf.Clamp01(noticeTime*5);
                 Veil(240,42,230,30,.91f*a);
                 Label(notice,240,42,Tint(Gold,a),.55f);
+            }
+            if(!Boss){
+                Veil(131,36,43,21,.83f);
+                Spark(122,36,.54f,Gold);
+                LitLabel(stardust.ToString(),137,36,Gold,.52f);
             }
         }
         void ChainMark(float x,float y)

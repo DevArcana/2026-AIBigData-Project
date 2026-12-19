@@ -150,7 +150,7 @@ namespace Nightfall
         void Tale()
         {
             bool end=page==Phase.End,seed=page==Phase.Seed,truthful=page==Phase.Truth||seed;
-            Back(end?0:page==Phase.Intro?0:page==Phase.Mural?1:2,truthful||end);
+            Back(end||page==Phase.Intro?0:page==Phase.Mural||page==Phase.Descent?1:2,truthful||end);
             if(end){
                 if(chapter==2){
                     Veil(240,23,342,65,.75f);
@@ -164,9 +164,14 @@ namespace Nightfall
                 for(int i=0;i<12;i++)Spark(160+i*33%170,45+(clock*18+i*40)%94,.5f,Gold);
             }else{
                 Draw(keeper[seed?1:(int)(clock*7)%8],150,220,White,1.35f,1.35f);
-                
                 if(page==Phase.Intro){
                     Icon("02_Whale",292,99+4*Beat,1.6f,White,true);Shine(189,103,1.5f,Tint(Gold,.7f));Spark(189,103,1.1f,Text);
+                }else if(page==Phase.Descent){
+                    Draw(art["Ripple"],304,212,Ice,2,.47f);
+                    Icon("06_Gate",304,173,1.12f,ChainColor);
+                    for(int i=0;i<7;i++)Spark(277+i*9,93+Mathf.Repeat(clock*38+23*i,107),.66f,Gold);
+                }else if(page==Phase.Rest){
+                    Icon("Guardian2",320,181,.86f,Gold);Icon("HeartBud",240,179-4*Beat,.88f);
                 }else if(page==Phase.Mural){
                     Box(202,46,192,123,Hex(0x907f75));
                     Icon("Guardian2",304,109,.84f,Gold);
@@ -204,6 +209,7 @@ namespace Nightfall
                 case Phase.Action:RoomView();break;
                 case Phase.Map:Atlas();break;
                 case Phase.Reward:RewardView();break;
+                case Phase.Inherit:InheritView();break;
                 case Phase.Pack:PackView();break;
                 case Phase.Lost:NightResult();break;
                 case Phase.Pause:
@@ -212,8 +218,8 @@ namespace Nightfall
                     Label("잠시 쉬어 가기",240,43,Gold,.8f);
                     Label(DateStamp+"   /   "+TodayTitle,240,65,Text,.58f);
                     Label(TodayRule,240,84,Teal,.57f);
-                    Label("TAB  계속   M  지도   I  장비   V  소리   Q  처음으로",240,119,Text,.54f);
-                    Label(AttackKey+" / J   검격      SHIFT / K   대시      SPACE / E   문",240,136,Sky,.5f);
+                    Label("TAB  계속   M  지도   I  가방   V  소리   Q  처음으로",240,119,Text,.54f);
+                    Label(AttackKey+" / J  검격    SHIFT / K  대시    SPACE / TAB / E  문",240,136,Sky,.5f);
                     Label("A D  이동     SPACE  점프     S + SPACE  발판 아래로",240,152,Sky,.5f);
                     Label("우클릭 / L   별 베기     Q / 휠   끝별 전환     F   "+arts[(int)equipped],240,170,Gold,.51f);
                     Label(names[(int)route]+"    "+skillTips[(int)route],240,188,RouteColor(route),.56f);

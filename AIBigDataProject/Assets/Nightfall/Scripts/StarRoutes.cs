@@ -29,7 +29,7 @@ namespace Nightfall
         {
             if(Cooling||target>=0||cutQueue>=0)return;
             if(Sealed?stars>0:!CanFinish)return;
-            int options=Sealed?routes:finishMask;
+            int options=Sealed?activeRoutes:finishMask;
             if((options&(options-1))==0)return;
             int id=(int)route;
             do{id=(id+(step>0?1:5))%6;}while((options&(1<<id))==0);
@@ -42,7 +42,7 @@ namespace Nightfall
         void EndCoreFlight()
         {
             CancelPendingInputs();target=-1;
-            coreFire=0;pulse=routeEffect=0;manual=coreRoute=coreMarked=coreExtended=false;
+            coreFire=0;pulse=routeEffect=skyAfterglow=0;manual=coreRoute=coreMarked=coreExtended=false;
         }
         Foe ArrowTarget(Vector2 start)
         {

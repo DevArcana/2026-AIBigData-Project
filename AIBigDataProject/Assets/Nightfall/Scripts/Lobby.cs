@@ -5,7 +5,7 @@ namespace Nightfall
 {
     public sealed partial class NightGame
     {
-        enum Panel { Home, Scope, Book, Coordinates, Camp, Whale, Quit }
+        enum Panel { Home, Scope, Book, Coordinates, Camp, Whale, Quit, Route }
         enum Target { None, Scope, Fire, Gate, Whale, Book, Sound, Screen, Close,
                       Earlier, Later, Date, Accept, Coordinates, Cycle, Rest, Quit }
         struct Hotspot
@@ -191,6 +191,11 @@ namespace Nightfall
 
         void LobbyTick(float dt,Command c)
         {
+            if(panel==Panel.Route){
+                if(c.map||c.escape||c.enter||c.tab||c.attack)panel=Panel.Home;
+                return;
+            }
+            if(panel==Panel.Home&&c.map){panel=Panel.Route;return;}
             pointer=c.pointerValid?c.pointer:V(-1,-1);
             toastLeft-=dt;
             if(c.special){Activate(Target.Screen);return;}

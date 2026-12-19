@@ -100,7 +100,57 @@ namespace Nightfall
 
         void BeginFocus()
         {
-            if(focusMode!=0)focusLeft=FocusDuration;
+            if(focusMode!=0){focusLeft=FocusDuration;focusStrength=1;}
+        }
+        bool ShowingTargets=>Middle&&CanFinish&&!Cooling&&!(aiming&&freeAim);
+        void FocusVignette()
+        {
+            bool lastSeal=Sealed&&stars==2&&released==3&&target<0;
+            if((!ShowingTargets&&!lastSeal)||focusMode==0)return;
+            // Cover scenery in screen space. Enemy tells, projectiles, targets and HUD stay bright.
+            var saved=recoil;
+            drawWorld=false;recoil=Vector2.zero;
+            float shade=lastSeal?.62f:.38f+.62f*focusStrength;
+            Rect(0,0,480,270,Tint(Ink,.27f*shade));
+            for(int i=0;i<14;i++){
+                float dx=9*i,dy=5*i;
+                Color c=Tint(Ink,shade*(.12f-.006f*i));
+                Rect(0,0,480,dy+5,c);Rect(0,265-dy,480,dy+5,c);
+                Rect(0,dy+5,dx+9,260-2*dy,c);Rect(471-dx,dy+5,dx+9,260-2*dy,c);
+            }
+            drawWorld=true;recoil=saved;
+        }
+        void FinishMarkers()
+        {
+            // Draw the selected target last, even when two projected tips are close.
+            for(int pass=0;pass<2;pass++)for(int i=0;i<tips.Length;i++){
+                bool chosen=hoverGuide==i;
+                if(!GuideOpen(i)||chosen!=(pass==1))continue;
+                var p=tips[i];
+                StarReticle(p.x,220-p.y,RouteColor((Gift)i),chosen,goldGuide==i,i);
+                if(chosen||manual&&i==(int)route)Icon("Mark",p.x,198-p.y-2*Beat,.76f,Gold);
+            }
+        }
+        void StarReticle(float x,float y,Color hue,bool chosen,bool gold,int sign)
+        {
+            float pulse=.5f+.5f*Mathf.Sin(clock*8+sign*.71f);
+            float r=chosen?14:10;
+            Color rim=chosen?White:gold?Gold:hue;
+            Shine(x,y,(chosen?1.6f:1.15f)+pulse*.27f,Tint(hue,chosen?.98f:.77f));
+            for(int j=0;j<4;j++){
+                float a=j*Mathf.PI*.5f;
+                Vector2 axis=V(Mathf.Cos(a),Mathf.Sin(a)),side=V(-axis.y,axis.x);
+                var tip=V(x,y)+axis*(r+3+pulse*3);
+                var p=V(x,y)+axis*r;var q=V(x,y)+side*r;
+                LinkLine(p.x,p.y,q.x,q.y,Ink,4.5f);
+                LinkLine(p.x,p.y,q.x,q.y,rim,chosen?2.3f:1.34f);
+                Spark(tip.x,tip.y,.29f+pulse*(chosen?.61f:.33f),rim);
+            }
+            float d=r*1.19f;
+            Draw(art["08_Pixel"],x,y,Ink,d,d,45);
+            if(sign>=0)SignIcon(sign,x,y,chosen?.49f:.36f,White);
+            else Icon("07_Star",x,y,.92f,Gold);
+            if(gold)Spark(x+r*.65f,y-r*.63f,.8f+Beat*.43f,Gold);
         }
         void EndFocus(){focusLeft=lens=focusStrength=0;}
         void ApplyFocus(float dt,ref float step,Command c)

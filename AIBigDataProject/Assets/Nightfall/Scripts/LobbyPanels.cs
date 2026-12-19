@@ -65,7 +65,7 @@ namespace Nightfall
         {
             bool over=Hit(94,29,168,36,Target.Scope);
             Stamp("MoonDial",33,30);Stamp(PhaseSprite(day),33,30,.24f);
-            LText("별빛 관측소",55,23,over?Honey:Ivory,.94f,false);
+            LText("00  고래등 관측소",55,23,over?Honey:Ivory,.86f,false);
             LText(NightDate(day),55,40,Text,.49f,false);
             Stamp("Diamond",103,40,.36f,Honey);LText(NightName(day),110,40,Honey,.49f,false);
             Tool(535,70,Target.Book,"Notes");
@@ -77,7 +77,8 @@ namespace Nightfall
             for(int i=-1;i<=1;i++)Fill(271+i*4,y-1,2,2,Honey);
             Flag(128,164,"망원경",Target.Scope);
             Flag(349,202,"모닥불",Target.Fire);
-            Flag(547,130,"숲으로",Target.Gate);
+            Flag(547,130,"땅으로",Target.Gate);
+            KeyCap(562,"M","여정");
             KeyCap(58,"A","");KeyCap(75,"D","이동");KeyCap(120,"SPACE","점프 / 상호작용",35);
             KeyCap(240,"SHIFT","대시",34);KeyCap(315,"C","밤 고르기");KeyCap(397,"B","수첩");KeyCap(458,"ENTER","바로 출발",35);
             if(toastLeft>0){

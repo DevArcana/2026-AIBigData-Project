@@ -46,16 +46,30 @@ namespace Nightfall
                 float t=1-Mathf.Max(0,f.wind)/WindTime(f);
                 if(f.wind>0 && f.bind<=0){
                     if(f.ranged){
-                        var a=V(x,y+2);var b=a+V(f.aim.x,-f.aim.y)*Mathf.Min(290,Mathf.Abs(hero.x-x)+54);
-                        LinkLine(a.x,a.y,b.x,b.y,Tint(Pink,.24f+.48f*t),.84f);
+                        int width=FanWidth(f);
+                        float reach=Mathf.Min(290,(hero-V(x,Rise(f))).magnitude+54);
+                        for(int j=-width;j<=width;j++){
+                            var d=VolleyDirection(f,j)*reach;
+                            LinkLine(x,y+2,x+d.x,y+2-d.y,Tint(Pink,.24f+.48f*t),.84f);
+                        }
                         Shine(x,y+2,.42f+t*.45f,Tint(Rose,.43f));Spark(x,y+2,1.5f*t,Text);
-                    }else Telegraph(x,Mathf.Clamp(x+f.dir*Reach,0,Width),22,t);
+                    }else Telegraph(x,BoundX(x+f.dir*ChargeReach(f),9),22,t);
                 }
+                GuardianAura(f,x,y);
                 Spirit(f,x,y,t);
                 if(f.bind>0){Rect(x-17,y+8,34,2,Teal);Spark(x,y+8,1,Teal);}
                 if(f.burn>0)Spark(x,y-18-3*Beat,.88f,RouteColor(Gift.Draco));
                 if(f.mark>0)ChainMark(x,y-19);
                 if(f.charge<=0){
+                    if(f.guardian>=0){
+                        y-=21;
+                        SignIcon(f.guardian,x,y-47,.51f,RouteColor((Gift)f.guardian));
+                        Rect(x-37,y-35,74,5,Ink);
+                        Rect(x-36,y-34,72,3,Blue);
+                        Rect(x-36,y-34,72f*f.hp/f.max,3,RouteColor((Gift)f.guardian));
+                        Rect(x-.5f,y-34,1,3,Ink);
+                        continue;
+                    }else if(f.elite)y-=18;
                     int max=f.max;
                     Rect(x-max*2.5f-1,y-34,5*max+1,3,Tint(Ink,.76f));
                     for(int j=0;j<f.hp;j++)Rect(x-max*2.5f+j*5,y-33.3f,4,1.4f,Pink);
@@ -89,6 +103,7 @@ namespace Nightfall
                 }
                 Shine(x,y,1.16f,Tint(Gold,.48f+.11f*Beat));
                 Icon("07_Star",x,y,.84f);
+                if(j==2)StarReticle(x,y,Gold,true,true,-1);
                 if(!grounded&&j==nearest){
                     Icon("Mark",x,y-17-2*Beat,.65f,Teal);AttackMark(x,y-30);
                 }else{
@@ -124,12 +139,13 @@ namespace Nightfall
             bool nearDoorLabel=!Boss && !inside && Mathf.Abs(Door.x-scroll-240)<98;
             if(InWave){
                 Veil(234,16,140,26,.96f);
-                LitLabel("구역 "+(cleared+1)+"   웨이브 "+waveIndex+"/2   "+(spawning?"준비":foes.Count+"마리"),234,16,Gold,.49f);
+                string heading=WaveGuardian>=0?names[WaveGuardian]+"의 파수꾼":AreaTitle(Here);
+                LitLabel(heading+"   "+waveIndex+"/2",234,16,Gold,.49f);
             }
             else if(inside)Label(stage==0?"고래의 샘":"달빛 금고",240,16,Gold,.6f);
-            else if(!nearDoorLabel && (runTime<2.9f || page==Phase.Pause)){
-                float a=page==Phase.Pause?1:Mathf.Clamp01((2.9f-runTime)*1.55f);
-                Label(zones[stage],240,17,Tint(Text,a),.61f);
+            else if(!nearDoorLabel){
+                Veil(235,16,148,26,.88f);
+                LitLabel(AreaTitle(Here),235,16,areaTime>0?Gold:Text,.56f);
             }
             for(int k=0;k<wards;k++){Icon("Diamond",109+12*k,15,.82f,Gold);Spark(109+12*k,15,.4f,Teal);}
             if(!Cooling&&(!HasTrail||CanFinish))MiniChart();
@@ -175,7 +191,7 @@ namespace Nightfall
         void RoomView()
         {
             BeginWorldView();
-            if(Boss)Back(stage);else if(inside)VaultSky();else Landscape();
+            if(Boss)Back(stage);else if(inside)VaultSky();else{Landscape();RegionSky();}
             recoil=V(Mathf.Sin(runTime*131),Mathf.Cos(runTime*107))*shake;
             Atmosphere();
             viewShake=recoil;
@@ -183,8 +199,11 @@ namespace Nightfall
             if(Boss){
                 foreach(var p in ledges)Icon("04_Ledge",p.x,229-p.y);
             }else Road();
+            ConstellationSky();
+            FocusVignette();
+            if(!Boss&&!inside)RoadSignals();
             DrawFX(false);
-            if(Boss)Shrine();else Enemies();
+            if(Boss)Shrine();else{Enemies();FieldLootView();}
             if(Sealed||Boss&&!coreRoute&&!aiming)StarEffects();
             else{if(inside)VaultView();ChartView();}
             RouteView();FinisherView();
@@ -208,6 +227,7 @@ namespace Nightfall
                 Spark(a.pos.x,220-a.pos.y,.9f,a.friendly?Text:Pink);
             }
             MeteorView();KeeperView();DrawFX(true);DrawNumbers();
+            if(ShowingTargets)FinishMarkers();
             recoil=Vector2.zero;drawWorld=false;
             if(page==Phase.Action){FocusBorder();Hud();DamageCounter();}
             if(crossing>0)Rect(0,0,480,270,Tint(Ink,.71f*crossing/.29f));
