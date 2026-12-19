@@ -100,7 +100,7 @@ namespace Nightfall
             if(linked<3){
                 var s=chart[heir,succession[linked]];
                 Label((linked+1)+" / 3     "+s.name+"     "+s.magnitude.ToString("0.00",Inv)+"등",240,211,Gold,.65f);
-                Label("밝은 별부터 이어 주세요",240,230,Text,.61f);
+                Label(Boss?"밝은 별부터 이어 주세요":repeatLegacy?"세 별을 이으면 각성 또는 유물을 선택할 수 있어요":"밝은 별 3개를 이어 도안을 계승하세요",240,230,Text,.58f);
                 Label("빛나는 별 클릭    /    SPACE · TAB    /    숫자 1 2 3",240,252,Sky,.56f);
             }else{
                 bool learned=RouteAvailable((Gift)heir);

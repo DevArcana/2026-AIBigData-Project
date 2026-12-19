@@ -25,7 +25,7 @@ namespace Nightfall
             public int move, select, vertical, number, cycleRoute;
             public bool drop, enter, tab, escape, restart, data, jump, held, attack, dash, mute, up, interact, quit, fullscreen;
             public bool map, special, cast, aimHeld, release, keyboardAim, pointerValid;
-            public bool book,talk,bag,free;
+            public bool book,talk,bag,free,tutorial,growth;
             public Vector2 pointer;
         }
         public readonly List<Night> nights = new List<Night>();
@@ -127,6 +127,7 @@ namespace Nightfall
         }
         void Set(Phase next)
         {
+            if(next==Phase.Lobby||next==Phase.Title)training=false;
             if(next==Phase.Lobby)ResetLobby();
             if(next==Phase.Title||next==Phase.Lost)ResetMenu();
             if(next!=Phase.Action)EndFocus();
@@ -152,6 +153,7 @@ namespace Nightfall
             }
             if(stage==0)LearnRoute((int)equipped);
             else if(stage==1)FindPattern((int)equipped);
+            if(stage==0&&firstFlight){StartFlight();return;}
             ResetRoom(); Set(Phase.Action);
             if(stage==1&&HasPattern((int)equipped))Notice(names[(int)equipped]+" 도안   /   증표 4개로 자동 해금",2);
         }
@@ -204,6 +206,7 @@ namespace Nightfall
                 c.escape=k.escapeKey.wasPressedThisFrame;c.restart=k.rKey.wasPressedThisFrame;
                 c.book=k.bKey.wasPressedThisFrame;c.talk=k.hKey.wasPressedThisFrame;
                 c.data=k.cKey.wasPressedThisFrame;c.tab=k.tabKey.wasPressedThisFrame;c.mute=k.vKey.wasPressedThisFrame;
+                c.tutorial=k.tKey.wasPressedThisFrame;c.growth=k.gKey.wasPressedThisFrame;
                 c.map=k.mKey.wasPressedThisFrame;c.special=k.fKey.wasPressedThisFrame;
                 c.keyboardAim=k.lKey.isPressed||k.lKey.wasReleasedThisFrame||k.lKey.wasPressedThisFrame;
                 if(c.keyboardAim){
@@ -239,6 +242,12 @@ namespace Nightfall
         public void Tick(float dt,Command c)
         {
             clock+=dt;elapsed+=dt;
+            if(training&&c.tutorial){EndFlight();return;}
+            if(training&&page==Phase.Action&&lesson==9){
+                if(c.enter||c.tab||c.jump||c.attack||c.interact)EndFlight();
+                return;
+            }
+            if(page==Phase.Lobby&&panel==Panel.Home&&c.tutorial){firstFlight=true;Begin(day);Offer();return;}
             if(c.mute){muted=!muted;music.mute=muted;sfx.mute=muted;}
             // Keep Tab's existing story skip and observatory book navigation.
             if(c.tab&&(page==Phase.Title||page==Phase.Lost||page==Phase.Choose||page==Phase.Reward))c.enter=true;

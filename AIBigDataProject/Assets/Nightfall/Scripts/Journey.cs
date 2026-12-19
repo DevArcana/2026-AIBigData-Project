@@ -23,7 +23,9 @@ namespace Nightfall
             ResetPassage();
             scroll=lift=look=flow=windLock=walkTime=gateNotice=0;
             paths=dashId=0;airStock=AirStock;
-            ResetAtlas();ResetExpedition();ResetRegions();
+            ResetAtlas();ResetExpedition();
+            if(training){springs=System.Array.Empty<float>();flowers=System.Array.Empty<Vector2>();ledges=System.Array.Empty<Vector2>();return;}
+            ResetRegions();
             if(Boss){ledges=new[]{V(112,42),V(368,42)};return;}
             if(stage==1)hero.y=RoadHeight(hero.x);
             BuildRegionTerrain();
@@ -32,6 +34,12 @@ namespace Nightfall
         {
             int hp=height>0?2:ranged?3:stage==0?3:4;
             foes.Add(new Foe{x=x,home=x,altitude=height,y=height,ranged=ranged,hp=hp,max=hp,rest=x<200?.3f:.06f});
+            if(inside){
+                var f=foes[foes.Count-1];
+                SetSkin(f,stage==0?(ranged?13:4):(ranged?26:28));
+                f.altitude=f.y=height;
+                f.hp=f.max+=2;
+            }
         }
         void TravelCamera(float dt)
         {
@@ -65,6 +73,7 @@ namespace Nightfall
         }
         void FieldInteractions(float dt)
         {
+            if(training){TravelCamera(dt);FlightTick(dt);return;}
             Gather(dt);
             RegionTick(dt);
             if(page!=Phase.Action)return;

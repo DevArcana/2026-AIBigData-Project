@@ -47,6 +47,7 @@ namespace Nightfall
             foreach(var s in world)art.Add(s.name,s);
             ReadLobbySheets();
             ReadNightArt();
+            LoadPackArt();
             foreach(Transform t in canvasRoot)pool.Add(t.GetComponent<SpriteRenderer>());
         }
         SpriteRenderer Draw(Sprite s,float x,float y,Color color,float sx=1,float sy=1,float angle=0)
@@ -158,7 +159,7 @@ namespace Nightfall
                     Label(names[(int)first]+"  +  "+names[(int)second]+(Shower?"    유성 조각 "+fragments+"개":""),240,32,Teal,.54f);
                 }
                 Icon("Bloom",254,116,.87f);
-                Icon("Guardian2",354,132,.72f);
+                Draw(portraits[4][5],352,168,White,.88f,.88f);
                 Icon("Pin",255+Mathf.Round(2*Mathf.Sin(clock)),109,.74f);
                 Shine(260,106,1,Tint(Gold,.6f));
                 for(int i=0;i<12;i++)Spark(160+i*33%170,45+(clock*18+i*40)%94,.5f,Gold);
@@ -171,14 +172,15 @@ namespace Nightfall
                     Icon("06_Gate",304,173,1.12f,ChainColor);
                     for(int i=0;i<7;i++)Spark(277+i*9,93+Mathf.Repeat(clock*38+23*i,107),.66f,Gold);
                 }else if(page==Phase.Rest){
-                    Icon("Guardian2",320,181,.86f,Gold);Icon("HeartBud",240,179-4*Beat,.88f);
+                    Draw(twoStars,320,183,White,.91f,.91f);Icon("HeartBud",240,179-4*Beat,.88f);
                 }else if(page==Phase.Mural){
                     Box(202,46,192,123,Hex(0x907f75));
-                    Icon("Guardian2",304,109,.84f,Gold);
+                    Draw(portraits[4][0],304,154,Gold,.78f,.78f);
                     Icon("02_Whale",260,62,.68f,Text);
                     Icon("Pin",363,76,.66f);
                 }else{
-                    Icon(truthful?"Guardian2":"Guardian0",322,158,1.23f);
+                    if(truthful)Draw(portraits[4][5],316,181,White,1.26f,1.26f);
+                    else Draw(motherFace,317,102,White,.93f,.93f);
                     if(seed){Shine(182,192,1.2f,Tint(Gold,.78f));Spark(182,192,1.6f,Text);}
                 }
             }

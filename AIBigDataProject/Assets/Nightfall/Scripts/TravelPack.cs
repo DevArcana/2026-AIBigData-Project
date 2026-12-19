@@ -24,7 +24,7 @@ namespace Nightfall
         int FirstRow=>Mathf.Clamp(packIndex-VisibleRows+1,0,Mathf.Max(0,ListSize-VisibleRows));
         void OpenPack()
         {
-            packReturn=page;
+            showGrowth=false;packReturn=page;
             swapSlot=-1;
             CancelPendingInputs();
             packIndex=Mathf.Clamp(packIndex,0,Mathf.Max(0,ListSize-1));
@@ -39,6 +39,8 @@ namespace Nightfall
         }
         void PackInput(Command c)
         {
+            if(showGrowth){if(c.escape||c.growth||c.bag||c.tab||c.enter)showGrowth=false;return;}
+            if(c.growth){showGrowth=true;return;}
             if(swapSlot>=0){SwapInput(c);return;}
             if(c.escape||c.bag||c.tab){
                 Set(packReturn);return;
@@ -126,6 +128,7 @@ namespace Nightfall
 
         void PackView()
         {
+            if(showGrowth){Icon("Fjord",240,135);GrowthGuide(false);return;}
             int routesKnown=CountBits(routes),starCount=0;
             for(int g=0;g<6;g++){
                 starCount+=RestoredCount(g);
@@ -178,7 +181,7 @@ namespace Nightfall
                 if(packTab==2)SignDetail(packIndex);else GearDetail(GearId(packTab,packIndex));
             }
             Thread(240,240,443,PackEdge);
-            Label("A D  분류    W S / 휠  목록    1 2 3  바로가기    TAB / I  "+(packReturn==Phase.Action?"닫기":"돌아가기"),240,254,Text,.54f);
+            Label("A D  분류   W S  목록   1 2 3  탭   G  성장 안내   I  "+(packReturn==Phase.Action?"닫기":"돌아가기"),240,254,Text,.54f);
             if(swapSlot>=0)SwapView();
         }
         void EmptyPocket()

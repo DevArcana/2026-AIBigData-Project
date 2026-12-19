@@ -43,14 +43,6 @@ namespace Nightfall
                 Spark(coreX,coreY,.47f+hot*.48f,Text);
             }
         }
-        void CrownBearer()
-        {
-            int pose=core>0?1:chargeTime>0?2:tell>0?(pattern==0?1:3):0;
-            float sy=1.22f+.017f*Mathf.Sin(runTime*3);
-            if(chargeTime>0)ChargeView(bossX,2,bossDir,stags[6],171,1.24f);
-            Draw(art[stags[4+pose]],bossX,220-46*sy,bossFlash>0?Teal:tell>0?Pink:White,bossDir*1.24f,sy);
-            if(core<=0)Shine(bossX+bossDir*(pose==1?31:13),pose==1?153:131,1.45f,Tint(Furious?Rose:Gold,tell>0?.84f:.24f));
-        }
         void AnimateNeedle(Bolt b,float x,float y)
         {
             var dir=b.velocity.normalized;

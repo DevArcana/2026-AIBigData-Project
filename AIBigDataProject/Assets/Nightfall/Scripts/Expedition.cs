@@ -15,7 +15,7 @@ namespace Nightfall
         int waveSize;
         readonly Vector2[] beacons=new Vector2[4];
         float ArenaCenter(int i)=>regions[ArenaRegion(i)].arena;
-        float BoundX(float x,float margin=0)=>!InWave?Mathf.Clamp(x,12+margin,Width-12-margin):
+        float BoundX(float x,float margin=0)=>!InWave&&!PracticeDuel?Mathf.Clamp(x,12+margin,Width-12-margin):
             Mathf.Clamp(x,arenaX-HalfArena+margin,arenaX+HalfArena-margin);
         void ResetExpedition()
         {
@@ -26,15 +26,13 @@ namespace Nightfall
         void PrepareWave(int waveNo)
         {
             waveIndex=waveNo;spawning=true;spawnDelay=waveNo==1?.56f:.68f;
-            waveSize=cleared==2?(stage==1&&waveNo==2?4:3):2;
-            if(stage==1&&cleared==0&&waveNo==2)waveSize=3;
-            if(WaveGuardian>=0)waveSize=2;
+            waveSize=WaveGuardian>=0?2:waveNo==2||cleared==2||stage==1?4:3;
             for(int i=0;i<waveSize;i++){
                 float x=arenaX+((i+.5f)/waveSize-.5f)*343;
-                if(waveNo==1&&waveSize==2)x+=43;
+                if(WaveGuardian>=0)x=arenaX+(i==0?132:-60);
                 if(Mathf.Abs(x-hero.x)<56)x+=x<hero.x?-60:60;
-                bool flying=i==waveSize-1&&(waveNo==2||cleared!=0)&&ArenaRegion(cleared)!=11;
-                beacons[i]=V(BoundX(x,34),flying?71+14*stage:0);
+                bool flying=(i!=0||WaveGuardian<0)&&Flies(SpawnSkin(i));
+                beacons[i]=V(BoundX(x,34),flying?51:0);
             }
             Sound(chime,.73f);
         }
@@ -50,7 +48,7 @@ namespace Nightfall
             foreach(var f in foes)f.x=BoundX(f.x,9);
             if(reviveLeft>0&&(reviveLeft-=dt)<=0){
                 Pack(reviveAt,false);
-                var shade=foes[foes.Count-1];shade.noDrops=true;shade.hp=shade.max=3;shade.rest=.62f;
+                var shade=foes[foes.Count-1];SetSkin(shade,revivedSkin);shade.noDrops=true;shade.hp=shade.max=3;shade.rest=.62f;
                 Flash(V(reviveAt,28),ChainColor,1.2f);
             }
             if(spawning){
@@ -66,8 +64,9 @@ namespace Nightfall
                     var foe=foes[foes.Count-1];
                     foe.rest=Here==11?(ranged?1.02f:.39f):.42f+.13f*i;
                     if(foe.guardian<0){
+                        SetSkin(foe,SpawnSkin(i));
                         foe.elite=i==0&&waveIndex==2&&cleared==0;
-                        foe.hp=foe.max+=cleared+stage+(waveIndex==2?1:0)+(foe.elite?2:0);
+                        foe.hp=foe.max=Mathf.CeilToInt((foe.max+cleared+stage+(waveIndex==2?1:0)+(foe.elite?2:0))*1.35f);
                     }
                     Flash(p+V(0,21),ChainColor,.89f);
                 }
@@ -87,6 +86,7 @@ namespace Nightfall
         void ArenaView()
         {
             if(reviveLeft>0){
+                Draw(creatureFX[revivedSkin==27?5:4][Mathf.Clamp((int)((1.25f-reviveLeft)*6.4f),0,7)],reviveAt,197,White,.67f,.67f);
                 Draw(art["Ripple"],reviveAt,218,ChainColor,.87f,.15f);
                 Shine(reviveAt,202,1.45f,Tint(ChainColor,.75f));
                 LitLabel("다시 깨어나는 뿌리",reviveAt,154,ChainColor,.52f);
